@@ -1,0 +1,25 @@
+{
+  "name": "Plâtre Expert – Plâtre et staff à Tétouan",
+  "short_name": "Plâtre Expert",
+  "description": "Experts en plâtre et staff à Tétouan et Casablanca. Moulures, faux plafonds, enduits décoratifs.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f01879",
+  "orientation": "portrait",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23f01879'/><text x='50%25' y='58%25' font-family='Inter,sans-serif' font-size='92' font-weight='900' fill='white' text-anchor='middle'>P</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23f01879'/><text x='50%25' y='58%25' font-family='Inter,sans-serif' font-size='260' font-weight='900' fill='white' text-anchor='middle'>P</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

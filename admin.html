@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Plâtre Expert · Administración</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter','Segoe UI',system-ui,sans-serif;
+  background:linear-gradient(135deg,#f8fafc 0%,#fff0f7 50%,#e8f7fb 100%);
+  min-height:100vh;padding:40px 20px;color:#12233d;
+}
+.wrap{max-width:480px;margin:0 auto;background:#fff;border-radius:22px;padding:40px 34px;box-shadow:0 30px 80px rgba(13,27,46,.12);border:1px solid #e3e8f0}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;font:900 28px/1 'Inter',sans-serif;margin-bottom:8px}
+.logo b:first-child{color:#f01879}
+.logo b:last-child{color:#29b6d8;margin-left:4px}
+.tag{text-align:center;color:#64748b;font-size:14px;margin-bottom:32px}
+h1{font:800 24px/1.2 'Inter',sans-serif;margin-bottom:22px;text-align:center}
+.field{margin-bottom:16px}
+.field label{display:block;font:600 13px 'Inter',sans-serif;margin-bottom:6px;color:#475569}
+.field input{
+  width:100%;padding:13px 14px;border:1.5px solid #e3e8f0;border-radius:11px;
+  font:500 14px 'Inter',sans-serif;color:#12233d;background:#fff;transition:.2s;
+}
+.field input:focus{outline:0;border-color:#f01879;box-shadow:0 0 0 4px rgba(240,24,121,.12)}
+.btn{
+  width:100%;padding:14px;border-radius:11px;font:700 15px 'Inter',sans-serif;
+  cursor:pointer;border:0;background:linear-gradient(135deg,#f01879,#ff5aa0);color:#fff;
+  box-shadow:0 10px 28px rgba(240,24,121,.35);transition:.2s;margin-top:6px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(240,24,121,.45)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.msg{font-size:13px;margin-top:14px;min-height:18px;text-align:center}
+.msg.err{color:#e11d48}.msg.ok{color:#16a34a}.msg.warn{color:#b45309}
+.link{text-align:center;margin-top:18px;font-size:13px;color:#64748b}
+.link a{color:#f01879;font-weight:700;text-decoration:none}
+.link a:hover{text-decoration:underline}
+.note{margin-top:18px;padding:12px;background:#fff7ed;border-left:3px solid #f59e0b;border-radius:8px;font-size:12px;color:#92400e;line-height:1.5}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="logo"><b>Plâtre</b><b>Expert</b></div>
+  <p class="tag">Panel de administración</p>
+
+  <div id="viewLogin">
+    <h1>Iniciar sesión</h1>
+    <form id="loginForm">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn" id="loginBtn">Entrar</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+    <div class="note">
+      ℹ️ Accede con la cuenta admin de tu proyecto Supabase para poder publicar los cambios (logo, biblioteca, extras, pop-ups) en la web pública.
+    </div>
+  </div>
+
+  <div id="viewDashboard" class="hidden">
+    <h1>✅ Sesión iniciada</h1>
+    <p style="text-align:center;color:#64748b;margin-bottom:24px">Ya puedes usar el botón 🎨 flotante de la web para gestionar el logo, biblioteca, extras y pop-ups.</p>
+    <a href="index.html" class="btn" style="display:block;text-align:center;text-decoration:none">↩ Volver a la web</a>
+    <button class="btn" id="logoutBtn" style="background:#fff;color:#e11d48;border:1.5px solid #fecdd3;box-shadow:none;margin-top:12px">Cerrar sesión</button>
+  </div>
+
+  <div class="link">
+    <a href="index.html">← Ver la web pública</a>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   PLÂTRE EXPERT — Admin login (Supabase)
+============================================================ */
+const SB_URL_DEFAULT = 'https://qeycohtusmucrgmnzjqf.supabase.co';
+
+function findCreds(text){
+  if(!text) return null;
+  const urls = text.match(/https:\/\/[a-z0-9-]+\.supabase\.co/ig)||[];
+  let url = null;
+  for(const u of urls){ if(!/^https:\/\/x+\.supabase\.co/i.test(u) && !/(tu|your|example)[-.]/i.test(u)){ url=u; break; }}
+  if(!url) url = SB_URL_DEFAULT;
+  const keys = text.match(/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}/g)||[];
+  for(const k of keys){
+    try{
+      const p = JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+      if(p.role==='anon') return {url:url.replace(/\/+$/,''),key:k};
+    }catch(e){}
+  }
+  return null;
+}
+
+let cfg = null;
+async function getCreds(){
+  if(cfg) return cfg;
+  try{
+    const c = JSON.parse(localStorage.getItem('platre_sb_cfg')||'null');
+    if(c && c.key) { cfg = c; return c; }
+  }catch(e){}
+  // escanear scripts de la propia página y del index
+  let txt = '';
+  Array.from(document.scripts).forEach(s=>{ if(s.textContent) txt += s.textContent+'\n'; });
+  try{
+    const r = await fetch(new URL('index.html',location.href).href,{cache:'no-cache'});
+    txt += await r.text();
+  }catch(e){}
+  const f = findCreds(txt);
+  if(f){ cfg = f; try{localStorage.setItem('platre_sb_cfg',JSON.stringify(f));}catch(e){} return f; }
+  // último recurso: la URL por defecto con la key del logo.js
+  try{
+    const r = await fetch(new URL('logo.js',location.href).href,{cache:'no-cache'});
+    const t = await r.text();
+    const g = findCreds(t);
+    if(g){ cfg = g; try{localStorage.setItem('platre_sb_cfg',JSON.stringify(g));}catch(e){} return g; }
+  }catch(e){}
+  return null;
+}
+
+function getSession(){
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k = localStorage.key(i), v = localStorage.getItem(k);
+      if(!v || v.indexOf('access_token')<0 || v.length>30000) continue;
+      const o = JSON.parse(v);
+      const s = o && (o.currentSession || o.session || o);
+      if(s && s.access_token) return {key:k, session:s};
+    }
+  }catch(e){}
+  return null;
+}
+
+const viewLogin = document.getElementById('viewLogin');
+const viewDash = document.getElementById('viewDashboard');
+const loginMsg = document.getElementById('loginMsg');
+const loginBtn = document.getElementById('loginBtn');
+
+function showMsg(txt,cls){
+  loginMsg.textContent = txt;
+  loginMsg.className = 'msg '+(cls||'');
+}
+
+function renderState(){
+  const s = getSession();
+  if(s && s.session && s.session.access_token){
+    viewLogin.classList.add('hidden');
+    viewDash.classList.remove('hidden');
+  }else{
+    viewLogin.classList.remove('hidden');
+    viewDash.classList.add('hidden');
+  }
+}
+
+document.getElementById('loginForm').addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  loginBtn.disabled = true;
+  showMsg('Conectando…','');
+  const fd = new FormData(e.target);
+  const email = fd.get('email');
+  const password = fd.get('password');
+  try{
+    const c = await getCreds();
+    if(!c){ showMsg('No se encontró la configuración de Supabase. Revisa logo.js','err'); loginBtn.disabled=false; return; }
+    const r = await fetch(c.url+'/auth/v1/token?grant_type=password',{
+      method:'POST',
+      headers:{apikey:c.key,'Content-Type':'application/json'},
+      body:JSON.stringify({email,password})
+    });
+    if(!r.ok){
+      const t = await r.text();
+      showMsg('Credenciales incorrectas: '+r.status,'err');
+      loginBtn.disabled=false;
+      return;
+    }
+    const j = await r.json();
+    // Guardar sesión
+    try{
+      localStorage.setItem('sb-'+c.url+'-auth-token', JSON.stringify({
+        access_token:j.access_token,
+        refresh_token:j.refresh_token,
+        expires_at: Math.floor(Date.now()/1000) + (j.expires_in||3600),
+        user:j.user,
+        currentSession:{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user}
+      }));
+    }catch(err){}
+    showMsg('✅ Sesión iniciada. Redirigiendo…','ok');
+    setTimeout(()=>{location.href='index.html';},900);
+  }catch(err){
+    showMsg('Error de conexión: '+err.message,'err');
+    loginBtn.disabled=false;
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  try{
+    const c = await getCreds();
+    const s = getSession();
+    if(c && s && s.session){
+      await fetch(c.url+'/auth/v1/logout',{
+        method:'POST',
+        headers:{apikey:c.key,Authorization:'Bearer '+s.session.access_token}
+      }).catch(()=>{});
+      try{localStorage.removeItem(s.key);}catch(e){}
+    }
+  }catch(e){}
+  renderState();
+});
+
+renderState();
+</script>
+</body>
+</html>
