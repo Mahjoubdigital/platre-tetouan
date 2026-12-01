@@ -1,4 +1,4 @@
-const CACHE = 'platre-expert-v4';
+const CACHE = 'platre-expert-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -23,9 +23,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // Imágenes y API de Supabase (otro origen): red directa, sin caché SW.
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/sw.js')) return;
 
   if (req.mode === 'navigate') {
     e.respondWith(
@@ -39,7 +38,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Recursos propios: network-first con respaldo en caché (nunca guarda errores).
   e.respondWith(
     fetch(req)
       .then((r) => {
