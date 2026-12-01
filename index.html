@@ -101,37 +101,40 @@ section{padding:90px 0}
 .section-head h2{font:900 clamp(30px,4vw,44px)/1.1 'Inter',sans-serif;letter-spacing:-1px;margin-bottom:14px}
 .section-head p{font-size:17px;color:var(--muted)}
 
-/* SERVICES */
+/* SERVICES — imagen arriba, SIN iconos */
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
 .svc-card{
-  background:var(--card);border-radius:20px;padding:28px;
+  background:var(--card);border-radius:20px;padding:0;
   border:1px solid var(--line);cursor:pointer;transition:.25s;position:relative;overflow:hidden;
 }
 .svc-card::before{
-  content:'';position:absolute;inset:0;opacity:0;transition:.25s;
-  background:var(--grad);z-index:0;
+  content:'';position:absolute;inset:0;opacity:0;transition:.25s;z-index:3;
+  background:linear-gradient(135deg,rgba(240,24,121,.88) 0%,rgba(41,182,216,.88) 100%);
 }
-.svc-card>*{position:relative;z-index:1;transition:.25s}
+.svc-card>*{position:relative;z-index:2;transition:.25s}
 .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
 .svc-card:hover::before{opacity:1}
 .svc-card:hover *{color:#fff!important}
-.svc-icon{
-  width:56px;height:56px;border-radius:14px;background:#fff0f7;
-  display:grid;place-items:center;font-size:26px;margin-bottom:18px;color:var(--pink);transition:.25s;
-}
-.svc-card:hover .svc-icon{background:rgba(255,255,255,.2);color:#fff}
-.svc-card h3{font:800 18px/1.2 'Inter',sans-serif;margin-bottom:10px}
-.svc-card p{color:var(--muted);font-size:14.5px}
-/* Banner de imagen en la parte superior de la tarjeta */
 .svc-media{
-  height:0;overflow:hidden;
-  background:#e3e8f0 center/cover no-repeat;
-  border-radius:20px 20px 0 0;
+  height:170px;
+  background:
+    radial-gradient(circle at 25% 18%, rgba(255,255,255,.35), transparent 55%),
+    radial-gradient(circle at 82% 88%, rgba(255,255,255,.20), transparent 55%),
+    linear-gradient(135deg,#f01879 0%,#29b6d8 100%);
 }
-.svc-card:has(.svc-media[style*="background-image"]) .svc-media{
-  margin:-28px -28px 20px;
+.svc-card:nth-child(3n) .svc-media{
+  background:
+    radial-gradient(circle at 75% 15%, rgba(255,255,255,.30), transparent 55%),
+    linear-gradient(135deg,#29b6d8 0%,#f01879 100%);
 }
-.svc-card:has(.svc-media[style*="background-image"]) .svc-icon{display:none}
+.svc-card:nth-child(4n) .svc-media{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.28), transparent 60%),
+    linear-gradient(160deg,#ff5aa0 0%,#29b6d8 100%);
+}
+.svc-card h3{font:800 18px/1.2 'Inter',sans-serif;padding:20px 24px 0}
+.svc-card p{color:var(--muted);font-size:14.5px;padding:10px 24px 24px}
+
 /* GALLERY */
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .gal-item{
@@ -639,15 +642,15 @@ const I18N = {
 
 /* ---------- DATOS DE SERVICIOS ---------- */
 const SERVICES = [
-  {id:'platre_traditionnel',title:'svc.s1.t',desc:'svc.s1.d',icon:'🏛️',bullets:['Préparation soignée des supports','Enduit en plusieurs couches','Finition lisse ou talochée','Matériaux de premières marques']},
-  {id:'staff_moulures',title:'svc.s2.t',desc:'svc.s2.d',icon:'🎨',bullets:['Création sur mesure','Corniches classiques et modernes','Rosaces sculptées','Pose par artisans experts']},
-  {id:'faux_plafonds',title:'svc.s3.t',desc:'svc.s3.d',icon:'💡',bullets:['Plafonds BA13 et design','Éclairage LED intégré','Formes complexes et courbes','Isolation phonique et thermique']},
-  {id:'enduits_decoratifs',title:'svc.s4.t',desc:'svc.s4.d',icon:'✨',bullets:['Tadelakt traditionnel','Stuc et effet marbre','Effet pierre et béton ciré','Couleurs personnalisées']},
-  {id:'cloisons',title:'svc.s5.t',desc:'svc.s5.d',icon:'🧱',bullets:['Cloisons en placoplatre','Doublage isolant','Séparations amovibles','Finitions parfaites']},
-  {id:'ravalement',title:'svc.s6.t',desc:'svc.s6.d',icon:'🏢',bullets:['Nettoyage haute pression','Réparation des fissures','Enduit de façade','Peinture extérieure durable']},
-  {id:'corniches',title:'svc.s7.t',desc:'svc.s7.d',icon:'📐',bullets:['Styles marocains et européens','Corniches LED intégrées','Sur mesure selon vos plans','Finitions impeccables']},
-  {id:'rosaces',title:'svc.s8.t',desc:'svc.s8.d',icon:'🌸',bullets:['Rosaces centrales','Motifs floraux et géométriques','Différentes tailles disponibles','Installation rapide et propre']},
-  {id:'isolation',title:'svc.s9.t',desc:'svc.s9.d',icon:'🌡️',bullets:['Isolation par l\'intérieur','ITE (isolation extérieure)','Économies d\'énergie','Matériaux certifiés']}
+  {id:'platre_traditionnel',title:'svc.s1.t',desc:'svc.s1.d',bullets:['Préparation soignée des supports','Enduit en plusieurs couches','Finition lisse ou talochée','Matériaux de premières marques']},
+  {id:'staff_moulures',title:'svc.s2.t',desc:'svc.s2.d',bullets:['Création sur mesure','Corniches classiques et modernes','Rosaces sculptées','Pose par artisans experts']},
+  {id:'faux_plafonds',title:'svc.s3.t',desc:'svc.s3.d',bullets:['Plafonds BA13 et design','Éclairage LED intégré','Formes complexes et courbes','Isolation phonique et thermique']},
+  {id:'enduits_decoratifs',title:'svc.s4.t',desc:'svc.s4.d',bullets:['Tadelakt traditionnel','Stuc et effet marbre','Effet pierre et béton ciré','Couleurs personnalisées']},
+  {id:'cloisons',title:'svc.s5.t',desc:'svc.s5.d',bullets:['Cloisons en placoplatre','Doublage isolant','Séparations amovibles','Finitions parfaites']},
+  {id:'ravalement',title:'svc.s6.t',desc:'svc.s6.d',bullets:['Nettoyage haute pression','Réparation des fissures','Enduit de façade','Peinture extérieure durable']},
+  {id:'corniches',title:'svc.s7.t',desc:'svc.s7.d',bullets:['Styles marocains et européens','Corniches LED intégrées','Sur mesure selon vos plans','Finitions impeccables']},
+  {id:'rosaces',title:'svc.s8.t',desc:'svc.s8.d',bullets:['Rosaces centrales','Motifs floraux et géométriques','Différentes tailles disponibles','Installation rapide et propre']},
+  {id:'isolation',title:'svc.s9.t',desc:'svc.s9.d',bullets:['Isolation par l\'intérieur','ITE (isolation extérieure)','Économies d\'énergie','Matériaux certifiés']}
 ];
 
 /* ---------- DATOS DE GALERÍA ---------- */
@@ -670,7 +673,6 @@ function renderServices(){
     card.dataset.service = s.id;
     card.innerHTML = `
       <div class="svc-media"></div>
-      <div class="svc-icon">${s.icon}</div>
       <h3 data-i18n="${s.title}"></h3>
       <p data-i18n="${s.desc}"></p>
     `;
@@ -717,8 +719,6 @@ function applyI18n(){
     if(typeof val === 'string') el.innerHTML = val;
   });
   document.getElementById('langSelect').value = currentLang;
-  // notificar a widgets.js del cambio de idioma
-  try { document.dispatchEvent(new CustomEvent('platre:lang', { detail: currentLang })); } catch(e){}
 }
 
 document.getElementById('langSelect').addEventListener('change',e=>{
@@ -748,10 +748,16 @@ function openServiceModal(s){
     : `Bonjour, je souhaite un devis pour le service : ${svcName}`;
   cta.href = waLink(msg);
   const hero = modal.querySelector('.modal-hero');
-  const slotEl = document.querySelector(`[data-arij-slot="${s.id}"] img, [data-service="${s.id}"] img`);
+  const slotEl = document.querySelector(`[data-arij-slot="${s.id}"] img, [data-service="${s.id}"] .svc-media`);
   hero.innerHTML = '';
-  if(slotEl && slotEl.src){
-    const img = document.createElement('img'); img.src = slotEl.src; hero.appendChild(img);
+  if(slotEl){
+    let bg = '';
+    if(slotEl.tagName === 'IMG') bg = slotEl.src;
+    else bg = getComputedStyle(slotEl).backgroundImage;
+    if(bg && bg !== 'none'){
+      if(slotEl.tagName === 'IMG'){ const img = document.createElement('img'); img.src = bg; hero.appendChild(img); }
+      else { hero.style.backgroundImage = bg; hero.style.backgroundSize='cover'; hero.style.backgroundPosition='center'; }
+    }
   }
   modal.classList.add('active');
 }
@@ -813,8 +819,15 @@ renderGallery();
 applyI18n();
 </script>
 
-<!-- Sistema de administración (logo.js) + widgets (asistente + PWA) -->
+<!-- CONFIG SUPABASE (clave pública anon) -->
+<script>
+  var SUPABASE_URL = 'https://ihtjowseaienwqvgqaat.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodGpvd3NlYWllbndxdmdxYWF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjc5MDEsImV4cCI6MjExMTY0MzkwMX0.TSLjUE9JgVJO0SDXo-vWCrev3k6tmvPAc-Xhks_t3II';
+</script>
+
+<!-- Asistente inteligente + PWA optimizado -->
 <script src="./widgets.js" defer></script>
+<!-- Panel de administración -->
 <script src="./logo.js" defer></script>
 
 </body>
