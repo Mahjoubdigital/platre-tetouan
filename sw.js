@@ -1,4 +1,4 @@
-const CACHE = 'platre-expert-v8';
+const CACHE = 'platre-expert-v9';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
