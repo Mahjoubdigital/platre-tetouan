@@ -830,8 +830,7 @@ if(!IS_ADMIN){
   window.addEventListener('scroll',function(){if(scT)return;scT=setTimeout(function(){scT=null;run();},400);},{passive:true});
   document.addEventListener('click',function(){setTimeout(run,30);setTimeout(run,220);},true);
   window.addEventListener('storage',function(e){if(e.key===KEY||e.key===SLOTS_KEY||e.key===EXTRAS_KEY||e.key===SVC_KEY||e.key==='platre_ping')run();});
-  if(bc)bc.onmessage=run;
-  return;
+   if(bc)bc.onmessage=run;
 }
 
 /* ============================================================
