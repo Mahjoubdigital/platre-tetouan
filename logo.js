@@ -300,12 +300,14 @@ if(!IS_ADMIN){
       'html:not(.al-logo-ready) [class*="logo" i],html:not(.al-logo-ready) [class*="brand" i]{background-color:transparent!important;background-image:none!important}';
     (document.head||document.documentElement).appendChild(st);
   })();
-  (function injectMobileCSS(){
+    (function injectMobileCSS(){
     if(document.getElementById('al-mobile'))return;
     var st=document.createElement('style');st.id='al-mobile';
     st.textContent=
-      '@media (max-width:700px){#servicios [data-arij-slot],#galeria [data-arij-slot]{display:block!important;min-height:150px!important;visibility:visible!important;opacity:1!important}'+
-      '#servicios [data-arij-slot] img,#galeria [data-arij-slot] img{display:block!important;min-height:150px!important;visibility:visible!important;opacity:1!important;object-fit:cover!important}}';
+      '@media (max-width:700px){'+
+      '[data-arij-slot]:not([data-arij-slot="__logo"]){display:block!important;visibility:visible!important;opacity:1!important;min-height:120px!important}'+
+      '[data-arij-slot]:not([data-arij-slot="__logo"]) img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:cover!important;width:100%!important;height:100%!important;min-height:120px!important}'+
+      '}';
     (document.head||document.documentElement).appendChild(st);
   })();
   function markReady(){document.documentElement.classList.add('al-logo-ready');}
