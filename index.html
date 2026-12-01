@@ -17,7 +17,7 @@
   --mag:#f01879; --mag2:#ff5aa0; --cyan:#29b6d8; --blue:#1f6fd6;
   --marble:#b98b5e; --sand:#e8d9c3; --plaster:#f8f4ed;
   --ink:#0d1b2e; --ink2:#12233d; --muted:#64748b; --line:#e7e0d4;
-  --ok:#16a34a; --warn:#f59e0b; --danger:#e11d48;
+  --ok:#16a34a; --warn:#f59e0b; --danger:#e11d48; --info:#29b6d8;
   --grad:linear-gradient(115deg,#f01879 0%,#ff5aa0 38%,#29b6d8 100%);
   --grad2:linear-gradient(120deg,#b98b5e 0%,#f01879 55%,#1f6fd6 100%);
   --sh1:0 4px 16px rgba(13,27,46,.07);
@@ -41,7 +41,7 @@ section{scroll-margin-top:calc(var(--nav) + 14px)}
 ::-webkit-scrollbar-track{background:#efe7db}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--mag),var(--cyan));border-radius:20px;border:3px solid #efe7db}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--mag2),var(--blue))}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
 .aurora{position:fixed;inset:-25vh -10vw;z-index:0;pointer-events:none;filter:blur(70px);opacity:.5}
 .aurora i{position:absolute;display:block;border-radius:50%;animation:drift 26s ease-in-out infinite}
 .aurora i:nth-child(1){width:46vw;height:46vw;left:-6vw;top:2vh;background:radial-gradient(circle,rgba(240,24,121,.55),transparent 68%)}
@@ -50,7 +50,7 @@ section{scroll-margin-top:calc(var(--nav) + 14px)}
 @keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(5vw,4vh,0) scale(1.12)}66%{transform:translate3d(-4vw,-3vh,0) scale(.94)}}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 14px rgba(240,24,121,.6)}
 header{position:fixed;top:0;left:0;right:0;z-index:110;background:rgba(248,244,237,.82);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid rgba(231,224,212,.9);transition:box-shadow .3s,background .3s}
-header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,237,.95)}
+header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,237,.96)}
 .nav{display:flex;align-items:center;gap:18px;height:var(--nav);width:min(1200px,100%);margin:0 auto;padding:0 22px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.2px;flex:none}
 .brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(13,27,46,.22)}
@@ -83,7 +83,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .hero-facts div span{font-size:12.5px;color:var(--muted)}
 .hero-art{position:relative;aspect-ratio:1/1;border-radius:32px;overflow:hidden;background:var(--grad);box-shadow:var(--sh3)}
 .slot-media{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat}
-.hero-art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.34),transparent 55%),linear-gradient(180deg,transparent 45%,rgba(13,27,46,.42))}
+.hero-art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.32),transparent 55%),linear-gradient(180deg,transparent 45%,rgba(13,27,46,.4))}
 .hero-badge{position:absolute;z-index:3;left:22px;right:22px;bottom:22px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.96);border-radius:18px;padding:15px 18px;box-shadow:var(--sh2)}
 .hero-badge .ic{width:46px;height:46px;flex:none;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-size:21px}
 .hero-badge b{display:block;font-size:15px;font-weight:800;line-height:1.25}
@@ -103,7 +103,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .svc-media{height:172px;background:var(--grad);background-size:cover;background-position:center;position:relative}
 .svc:nth-child(3n) .svc-media{background:linear-gradient(125deg,#29b6d8,#1f6fd6 55%,#f01879)}
 .svc:nth-child(4n) .svc-media{background:linear-gradient(140deg,#b98b5e,#f01879 60%,#ff5aa0)}
-.svc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,27,46,.28))}
+.svc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(13,27,46,.26))}
 .svc-body{padding:19px 22px 24px}
 .svc h3{font-size:17.5px;font-weight:800;line-height:1.25;margin-bottom:8px}
 .svc p{font-size:14.3px;color:var(--muted)}
@@ -133,7 +133,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .stat b{display:block;font-size:26px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:11.6px;color:#9fb2c8}
 .materials{position:relative;z-index:2;padding:78px 0;text-align:center;overflow:hidden;background:var(--grad2)}
-.materials .slot-media{opacity:.28;mix-blend-mode:overlay}
+.materials .slot-media{opacity:.3;mix-blend-mode:overlay}
 .materials .container{position:relative;z-index:2}
 .materials h3{font-size:clamp(24px,3.2vw,34px);font-weight:900;color:#fff;letter-spacing:-.6px;margin-bottom:12px}
 .materials p{color:rgba(255,255,255,.92);max-width:600px;margin:0 auto 24px;font-size:16px}
@@ -221,7 +221,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .adm{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,27,46,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.24s}
 .adm.on{opacity:1;visibility:visible}
-.adm-panel{background:#fff;border-radius:22px;width:min(1000px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh3);transform:translateY(16px) scale(.985);transition:.28s}
+.adm-panel{background:#fff;border-radius:22px;width:min(1020px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh3);transform:translateY(16px) scale(.985);transition:.28s}
 .adm.on .adm-panel{transform:none}
 .adm-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .adm-top h3{font-size:17px;font-weight:900;margin-inline-end:auto}
@@ -244,18 +244,24 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .item .bd{padding:10px 11px}
 .item .nm{font-size:12.4px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .mt{font-size:11px;color:#94a3b8;margin:3px 0 8px}
-.item select{width:100%;font-size:11.4px;font-weight:700;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;margin-bottom:8px}
+.item select,.slotcard select{width:100%;font-size:11.4px;font-weight:700;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;margin-bottom:8px}
 .item .row{display:flex;gap:6px}
+.slotwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:12px;margin-top:14px}
+.slotcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.slotcard .pv{height:96px;background:#f4f1ea center/cover no-repeat;display:grid;place-items:center;color:#b6a894;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.slotcard .sb{padding:9px 10px}
+.slotcard .sl{font-size:12px;font-weight:800;margin-bottom:2px}
+.slotcard .sh{font-size:10.6px;color:#94a3b8;margin-bottom:7px}
 .mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:11.8px;font-weight:800;cursor:pointer;transition:.16s}
 .mini:hover{border-color:var(--mag);color:var(--mag)}
 .mini.danger{color:var(--danger);border-color:#fecdd3}
 .mini.go{background:var(--grad);color:#fff;border-color:transparent}
-.empty{padding:34px;text-align:center;color:#94a3b8;border:1px dashed var(--line);border-radius:15px;font-size:13.4px;margin-top:16px}
+.empty{padding:30px;text-align:center;color:#94a3b8;border:1px dashed var(--line);border-radius:15px;font-size:13.2px;margin-top:16px}
 .note{background:#f8fafc;border-inline-start:3px solid var(--warn);border-radius:10px;padding:11px 13px;font-size:12.4px;color:#475569;margin-top:14px}
 .log{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:216px;overflow:auto;white-space:pre-wrap;margin-top:13px}
 .bar{height:8px;border-radius:99px;background:#efe7db;overflow:hidden;margin-top:13px}
 .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
-.sql{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:11.6px/1.6 ui-monospace,Menlo,monospace;max-height:190px;overflow:auto;white-space:pre;margin-top:11px}
+.sql{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:11.6px/1.6 ui-monospace,Menlo,monospace;max-height:210px;overflow:auto;white-space:pre;margin-top:11px}
 .row-btn{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hint{font-size:12.2px;color:var(--muted);margin-top:9px}
@@ -263,8 +269,9 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .locked{padding:26px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:#fffafc}
 .locked b{display:block;font-size:15px;margin-bottom:6px}
 .locked p{font-size:12.8px;color:var(--muted)}
+.subhead{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;margin:22px 0 2px}
 .toasts{position:fixed;inset-inline-end:18px;bottom:96px;z-index:300;display:flex;flex-direction:column;gap:9px;max-width:min(360px,92vw)}
-.toast{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--cyan);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh2);animation:tin .26s ease}
+.toast{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--info);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh2);animation:tin .26s ease}
 .toast.ok{border-inline-start-color:var(--ok)}.toast.err{border-inline-start-color:var(--danger)}.toast.warn{border-inline-start-color:var(--warn)}
 .toast button{background:none;border:0;color:var(--mag);font-weight:800;font-size:12.4px;cursor:pointer;text-decoration:underline}
 .toast .xx{margin-inline-start:auto;color:#94a3b8;text-decoration:none;font-size:15px}
@@ -299,12 +306,14 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   .toasts{inset-inline:12px;bottom:84px;max-width:none}
   .pwa{padding:9px 12px;gap:9px}
   .pwa small{display:none}
+  .slotwrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:460px){
   .svc-grid,.gal-grid{grid-template-columns:1fr}
   .svc-media{height:168px}
   .foot{grid-template-columns:1fr}
   form.card{padding:22px}
+  .slotwrap{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -513,7 +522,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
             <div class="field"><label>Contraseña</label><input type="password" id="pw" autocomplete="current-password"></div>
           </div>
           <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button></div>
-          <p class="hint" id="loginHint">Usuario creado en Supabase → Authentication → Users. El botón 🎨 del sitio solo aparece después de entrar.</p>
+          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. El botón 🎨 solo aparece tras entrar.</p>
         </div>
         <div id="pubBox" style="display:none">
           <p class="hint ok" id="sesLine"></p>
@@ -526,7 +535,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="bar"><i id="pubBar"></i></div>
           <div class="log" id="pubLog">Listo.</div>
         </div>
-        <div class="note">Las imágenes se guardan <b>dentro de la tabla <code>site_media</code></b>: no hace falta bucket de Storage. Solo esta tabla y sus dos políticas:</div>
+        <div class="note">Las imágenes se guardan <b>dentro de la tabla <code>site_media</code></b>. <b>No hace falta bucket de Storage.</b> Ejecuta este SQL una sola vez en Supabase → SQL Editor:</div>
         <div class="sql" id="sqlBox"></div>
       </div>
 
@@ -538,19 +547,23 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="row-btn">
             <button class="mini go" id="assignAll">✨ Completar huecos libres</button>
             <button class="mini" id="clearSlots">↺ Vaciar asignaciones</button>
-            <button class="mini" id="recover">🛟 Recuperar imágenes del panel anterior</button>
+            <button class="mini" id="recover">🛟 Recuperar del panel anterior</button>
           </div>
+          <p class="subhead">Huecos de la web</p>
+          <p class="hint">Asigna aquí la portada, el equipo, el banner, cada servicio y cada foto de la galería. Se ve al instante.</p>
+          <div class="slotwrap" id="slotWrap"></div>
+          <p class="subhead">Biblioteca</p>
           <div class="lib" id="lib"></div>
-          <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos para asignarlas a la portada, servicios y galería.</div>
+          <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos para asignarlas.</div>
           <p class="hint" id="libStat"></p>
-          <div class="note">Las fotos se ven al instante en esta página. Para que las vean <b>todos los dispositivos</b>, entra en <b>🔐 Acceso</b> y pulsa «Publicar todo». Si Supabase falla, en <b>⬇ Exportar</b> tienes un index.html con las fotos dentro.</div>
+          <div class="note">Para que las vean <b>todos los móviles y visitantes</b>: pestaña <b>🔐 Acceso</b> → «Publicar todo en la web». Si Supabase fallara, en <b>⬇ Exportar</b> tienes un index.html con las fotos dentro.</div>
         </div>
       </div>
 
       <div class="adm-pane" data-pane="logo">
         <div class="locked" id="logoLock"><b>🔒 Zona protegida</b><p>Entra en la pestaña «Acceso» para cambiar el logo.</p></div>
         <div id="logoBody" style="display:none">
-          <div class="dz" id="logoDz" tabindex="0" role="button"><b>Sube tu logo (PNG / SVG / JPG)</b><p>Se aplica a la cabecera, al pie y al icono de la app</p></div>
+          <div class="dz" id="logoDz" tabindex="0" role="button"><b>Sube tu logo (PNG / SVG / JPG)</b><p>Se aplica a la cabecera y al pie</p></div>
           <input type="file" id="logoFile" hidden accept="image/*">
           <div class="grid2" style="margin-top:16px">
             <div class="field"><label>Tamaño del logo: <b id="logoSizeOut">42</b> px</label><input type="range" id="logoSize" min="28" max="72" value="42" style="width:100%;accent-color:var(--mag)"></div>
@@ -586,18 +599,34 @@ const WA='212670964030', MAIL='contact@professionnelsmaroc.click';
 const FALLBACK_LOGO="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E";
 const SQL=`create table if not exists public.site_media (
   id text primary key,
-  data jsonb,
-  updated_at timestamptz default now()
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
 );
 alter table public.site_media enable row level security;
 
 drop policy if exists "Public read" on public.site_media;
 create policy "Public read" on public.site_media
-  for select using (true);
+  for select to anon, authenticated using (true);
 
 drop policy if exists "Auth write" on public.site_media;
-create policy "Auth write" on public.site_media
-  for all to authenticated using (true) with check (true);`;
+drop policy if exists "Auth insert" on public.site_media;
+create policy "Auth insert" on public.site_media
+  for insert to authenticated with check (true);
+
+drop policy if exists "Auth update" on public.site_media;
+create policy "Auth update" on public.site_media
+  for update to authenticated using (true) with check (true);
+
+drop policy if exists "Auth delete" on public.site_media;
+create policy "Auth delete" on public.site_media
+  for delete to authenticated using (true);
+
+grant usage on schema public to anon, authenticated;
+grant select on public.site_media to anon, authenticated;
+grant insert, update, delete on public.site_media to authenticated;
+
+insert into public.site_media (id, data) values ('slots','{}'::jsonb)
+on conflict (id) do nothing;`;
 const waLink=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 
@@ -678,6 +707,20 @@ async function sbUpsert(rows,tok){
 
 const AUTH={ok:false,email:''};
 let verifying=false;
+function setAuth(ok,email){
+  AUTH.ok=!!ok;AUTH.email=email||'';
+  $('#admFab').classList.toggle('on',AUTH.ok);
+  $('#loginBox').style.display=AUTH.ok?'none':'block';
+  $('#pubBox').style.display=AUTH.ok?'block':'none';
+  $('#imgsLock').style.display=AUTH.ok?'none':'block';
+  $('#imgsBody').style.display=AUTH.ok?'block':'none';
+  $('#logoLock').style.display=AUTH.ok?'none':'block';
+  $('#logoBody').style.display=AUTH.ok?'block':'none';
+  const pill=$('#sesPill');
+  pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';
+  pill.className='pill '+(AUTH.ok?'ok':'warn');
+  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · las publicaciones se guardan en la tabla site_media.';
+}
 async function verifySession(){
   if(verifying)return AUTH.ok;
   verifying=true;
@@ -693,20 +736,6 @@ async function verifySession(){
     setAuth(true,cur.email);return true;
   }catch(e){setAuth(false);return false;}
   finally{verifying=false;}
-}
-function setAuth(ok,email){
-  AUTH.ok=!!ok;AUTH.email=email||'';
-  $('#admFab').classList.toggle('on',AUTH.ok);
-  $('#loginBox').style.display=AUTH.ok?'none':'block';
-  $('#pubBox').style.display=AUTH.ok?'block':'none';
-  $('#imgsLock').style.display=AUTH.ok?'none':'block';
-  $('#imgsBody').style.display=AUTH.ok?'block':'none';
-  $('#logoLock').style.display=AUTH.ok?'none':'block';
-  $('#logoBody').style.display=AUTH.ok?'block':'none';
-  const pill=$('#sesPill');
-  pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';
-  pill.className='pill '+(AUTH.ok?'ok':'warn');
-  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · las publicaciones se guardan en la tabla site_media.';
 }
 
 const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null)};
@@ -739,7 +768,8 @@ function paint(){
       if(u){if(el.getAttribute('src')!==u)el.src=u;el.classList.add('has-img');}
       else{el.removeAttribute('src');el.classList.remove('has-img');}
     }else{
-      el.style.backgroundImage=u?'url("'+u+'")':'';
+      const v=u?'url("'+u+'")':'';
+      if(el.style.backgroundImage!==v)el.style.backgroundImage=v;
       el.classList.toggle('has-img',!!u);
     }
   });
@@ -768,7 +798,7 @@ async function loadRemote(){
         await dbPut(recs);
       }
     }
-    paint();renderLib();return true;
+    paint();renderLib();renderSlots();return true;
   }catch(e){return false;}
 }
 
@@ -796,6 +826,7 @@ function renderGallery(){
     const d=it[LANG]||it.fr;
     const f=document.createElement('figure');f.className='gal rv';
     const im=document.createElement('img');im.dataset.slot=it.id;im.alt=d[0];im.loading='lazy';im.decoding='async';
+    im.addEventListener('error',()=>im.classList.remove('has-img'));
     const ph=document.createElement('div');ph.className='ph';ph.textContent=t('gal.ph');
     const cap=document.createElement('figcaption');cap.innerHTML='<span></span><small></small>';
     cap.querySelector('span').textContent=d[0];cap.querySelector('small').textContent=d[1];
@@ -983,8 +1014,8 @@ function setTab(name){
 }
 function openAdm(){
   adm.classList.add('on');document.body.style.overflow='hidden';
-  renderLib();setTab(AUTH.ok?'imgs':'pub');
-  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok)setTab('imgs');});}
+  renderLib();renderSlots();setTab(AUTH.ok?'imgs':'pub');
+  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok){setTab('imgs');renderSlots();}});}
 }
 function closeAdm(){if(!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
 $('#admX').addEventListener('click',closeAdm);
@@ -993,6 +1024,7 @@ $('#openAdmin').addEventListener('click',openAdm);
 $('#admFab').addEventListener('click',openAdm);
 $$('.adm-tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function guard(){if(AUTH.ok)return true;setTab('pub');toast('Inicia sesión para usar el panel','warn');return false;}
+function afterAssign(){LS.set('platre_slots',M.local);paint();renderLib();renderSlots();}
 
 $('#loginBtn').addEventListener('click',async()=>{
   const email=$('#em').value.trim(),password=$('#pw').value,hint=$('#loginHint');
@@ -1004,7 +1036,7 @@ $('#loginBtn').addEventListener('click',async()=>{
     if(!r.ok){hint.className='hint err';hint.textContent='No se pudo entrar ('+r.status+'): '+txt.slice(0,160);$('#loginBtn').disabled=false;return;}
     const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
     $('#pw').value='';hint.className='hint ok';hint.textContent='Sesión iniciada ✓';
-    await verifySession();setTab('imgs');toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
+    await verifySession();setTab('imgs');renderSlots();toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
   }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
   $('#loginBtn').disabled=false;
 });
@@ -1018,6 +1050,39 @@ function logReset(txt){$('#pubLog').textContent=txt;}
 function bar(p){$('#pubBar').style.width=Math.max(0,Math.min(100,p))+'%';}
 
 function usedSlots(id){return Object.keys(M.local).filter(k=>M.local[k]===id);}
+function imgOptions(sel,current){
+  sel.innerHTML='';
+  const o0=document.createElement('option');o0.value='';o0.textContent='— Sin imagen —';sel.appendChild(o0);
+  Object.values(M.images).filter(r=>r&&r.url).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(r=>{
+    const o=document.createElement('option');o.value=r.id;o.textContent=r.name||r.id;sel.appendChild(o);
+  });
+  sel.value=current||'';
+}
+function renderSlots(){
+  const wrap=$('#slotWrap');if(!wrap)return;
+  wrap.innerHTML='';
+  SLOTS.forEach(s=>{
+    const card=document.createElement('div');card.className='slotcard';
+    const pv=document.createElement('div');pv.className='pv';
+    const u=urlFor(s.id);
+    if(u)pv.style.backgroundImage='url("'+u+'")';else pv.textContent='vacío';
+    card.appendChild(pv);
+    const sb=document.createElement('div');sb.className='sb';
+    const sl=document.createElement('div');sl.className='sl';sl.textContent=s.label;sb.appendChild(sl);
+    const sh=document.createElement('div');sh.className='sh';sh.textContent='Recomendado '+s.hint;sb.appendChild(sh);
+    const sel=document.createElement('select');
+    imgOptions(sel,M.local[s.id]||'');
+    sel.addEventListener('change',()=>{
+      if(!guard()){sel.value=M.local[s.id]||'';return;}
+      const id=sel.value;
+      Object.keys(M.local).forEach(k=>{if(M.local[k]===id)delete M.local[k];});
+      if(id)M.local[s.id]=id;else delete M.local[s.id];
+      afterAssign();
+      toast(id?s.label+' ✓':s.label+' vacío','ok');
+    });
+    sb.appendChild(sel);card.appendChild(sb);wrap.appendChild(card);
+  });
+}
 function renderLib(){
   const list=Object.values(M.images).filter(r=>r&&r.url).sort((a,b)=>(b.ts||0)-(a.ts||0));
   const grid=$('#lib');grid.innerHTML='';
@@ -1029,14 +1094,14 @@ function renderLib(){
     const nm=document.createElement('div');nm.className='nm';nm.textContent=r.name||r.id;nm.title=r.name||r.id;bd.appendChild(nm);
     const mt=document.createElement('div');mt.className='mt';mt.textContent=Math.round((r.size||0)/1024)+' KB'+(r.w?' · '+r.w+'×'+r.h:'');bd.appendChild(mt);
     const sel=document.createElement('select');
-    const o0=document.createElement('option');o0.value='';o0.textContent='— Sin usar —';sel.appendChild(o0);
-    SLOTS.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.label+' · '+s.hint;sel.appendChild(o);});
+    const o0=document.createElement('option');o0.value='';o0.textContent='— Asignar a hueco —';sel.appendChild(o0);
+    SLOTS.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.label;sel.appendChild(o);});
     const us=usedSlots(r.id);sel.value=us[0]||'';
     sel.addEventListener('change',()=>{
       if(!guard()){sel.value=us[0]||'';return;}
       usedSlots(r.id).forEach(k=>delete M.local[k]);
       if(sel.value)M.local[sel.value]=r.id;
-      LS.set('platre_slots',M.local);paint();renderLib();
+      afterAssign();
       toast(sel.value?'Asignada a '+SLOTS.find(s=>s.id===sel.value).label+' ✓':'Imagen sin usar','ok');
     });
     bd.appendChild(sel);
@@ -1048,13 +1113,13 @@ function renderLib(){
       if(!guard())return;
       const backup=Object.assign({},M.local);
       delete M.images[r.id];usedSlots(r.id).forEach(k=>delete M.local[k]);
-      LS.set('platre_slots',M.local);dbDel(r.id);paint();renderLib();
-      toast('Imagen eliminada','warn',()=>{M.images[r.id]=r;M.local=backup;LS.set('platre_slots',M.local);dbPut(r);paint();renderLib();});
+      afterAssign();dbDel(r.id);
+      toast('Imagen eliminada','warn',()=>{M.images[r.id]=r;M.local=backup;dbPut(r);afterAssign();});
     };
     row.append(dl,del);bd.appendChild(row);card.appendChild(bd);grid.appendChild(card);
   });
   const assigned=Object.keys(M.local).filter(k=>M.local[k]&&M.images[M.local[k]]).length;
-  $('#libStat').textContent=list.length+' imágenes · '+assigned+'/'+SLOTS.length+' huecos asignados · se ven al instante en esta página.';
+  $('#libStat').textContent=list.length+' imágenes · '+assigned+'/'+SLOTS.length+' huecos con imagen · vista previa inmediata.';
 }
 async function addFiles(files){
   if(!guard())return;
@@ -1067,7 +1132,7 @@ async function addFiles(files){
       M.images[rec.id]=rec;await dbPut(rec);ok++;
     }catch(e){bad++;}
   }
-  renderLib();paint();
+  renderLib();renderSlots();paint();
   toast(ok+' imagen'+(ok>1?'es':'')+' añadida'+(ok>1?'s':'')+' ✓'+(bad?' · '+bad+' no compatibles':''),ok?'ok':'err');
 }
 const dz=$('#dz'),files=$('#files');
@@ -1082,14 +1147,14 @@ $('#assignAll').addEventListener('click',()=>{
   const free=Object.values(M.images).filter(r=>r&&!usedSlots(r.id).length).sort((a,b)=>(a.ts||0)-(b.ts||0));
   let i=0,n=0;
   SLOTS.forEach(s=>{if(!M.local[s.id]&&i<free.length){M.local[s.id]=free[i++].id;n++;}});
-  LS.set('platre_slots',M.local);paint();renderLib();
+  afterAssign();
   toast(n?n+' huecos completados ✓':'No hay imágenes libres para asignar',n?'ok':'warn');
 });
 $('#clearSlots').addEventListener('click',()=>{
   if(!guard())return;
   const backup=Object.assign({},M.local);
-  M.local={};LS.set('platre_slots',M.local);paint();renderLib();
-  toast('Asignaciones vaciadas','warn',()=>{M.local=backup;LS.set('platre_slots',M.local);paint();renderLib();});
+  M.local={};afterAssign();
+  toast('Asignaciones vaciadas','warn',()=>{M.local=backup;afterAssign();});
 });
 $('#recover').addEventListener('click',async()=>{
   if(!guard())return;
@@ -1099,7 +1164,7 @@ $('#recover').addEventListener('click',async()=>{
   if(recs.length)await dbPut(recs);
   const legacy=LS.get('arij_slots',{});
   Object.keys(legacy).forEach(k=>{if(SLOTS.some(s=>s.id===k)&&!M.local[k]&&M.images[legacy[k]])M.local[k]=legacy[k];});
-  LS.set('platre_slots',M.local);paint();renderLib();
+  afterAssign();
   toast(n?n+' imágenes recuperadas ✓':'No hay imágenes antiguas que recuperar',n?'ok':'warn');
 });
 
@@ -1165,14 +1230,14 @@ $('#pubBtn').addEventListener('click',async()=>{
     await sbUpsert([{id:'slots',data:slots,updated_at:new Date().toISOString()}],tok);
     done++;bar(done/total*100);log('✓ asignaciones ('+Object.keys(slots).length+' huecos)');
     await sbUpsert([{id:'logo',data:M.logo||{},updated_at:new Date().toISOString()}],tok);
-    bar(100);log('☁ Publicado ✓ Todos los dispositivos verán las imágenes.');
+    bar(100);log('☁ Publicado ✓ Todos los móviles y visitantes verán las imágenes.');
     M.remote=normSlots(slots);LS.set('platre_remote_slots',M.remote);
-    toast('Publicado en la web ✓','ok');paint();
+    toast('Publicado en la web ✓','ok');paint();renderSlots();
   }catch(err){
     const m=String(err.message||err);
     log('❌ '+m);
     if(/404|42P01|relation/.test(m))log('→ Falta la tabla. Pulsa «Copiar SQL» y ejecútalo en Supabase → SQL Editor.');
-    else if(/401|403|JWT|permission|row-level/.test(m))log('→ Sesión o políticas: vuelve a entrar y revisa la política "Auth write" del SQL.');
+    else if(/401|403|JWT|permission|row-level/.test(m))log('→ Sesión o políticas: vuelve a entrar y ejecuta el SQL (políticas + grants).');
     else if(/Failed to fetch|NetworkError|load failed/i.test(m))log('→ Sin conexión con Supabase (proyecto pausado o red). Reintenta.');
     log('→ Alternativa garantizada: pestaña ⬇ Exportar → «Descargar index.html con imágenes».');
     toast('No se pudo publicar en Supabase','err');
@@ -1181,13 +1246,13 @@ $('#pubBtn').addEventListener('click',async()=>{
 });
 $('#sqlBtn').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(SQL);toast('SQL copiado ✓ Pégalo en Supabase → SQL Editor','ok');}
-  catch(e){blobDownload(SQL,'platre-supabase.sql','text/plain');toast('SQL descargado','ok');}
+  catch(e){blobDownload(SQL,'supabase.sql','text/plain');toast('SQL descargado','ok');}
 });
 $('#diagBtn').addEventListener('click',async()=>{
   logReset('Diagnóstico…');
   try{
     const r=await fetch(SB+'/rest/v1/site_media?select=id&id=eq.slots',{headers:hdr(),cache:'no-store'});
-    if(r.ok)log('✅ Lectura pública de site_media correcta.');
+    if(r.ok)log('✅ Lectura pública de site_media correcta (los móviles podrán ver las imágenes).');
     else log('❌ Lectura: '+r.status+' '+(await r.text()).slice(0,140)+' → ejecuta el SQL.');
   }catch(e){log('❌ Red: '+e.message+' → proyecto pausado o sin conexión.');}
   const ok=await verifySession();
@@ -1195,9 +1260,9 @@ $('#diagBtn').addEventListener('click',async()=>{
   if(ok){
     const tok=await token(false);
     try{await sbUpsert([{id:'healthcheck',data:{ts:Date.now()},updated_at:new Date().toISOString()}],tok);log('✅ Escritura permitida. Ya puedes publicar.');}
-    catch(e){log('❌ Escritura: '+e.message+' → revisa la política "Auth write".');}
+    catch(e){log('❌ Escritura: '+e.message+' → ejecuta el SQL (políticas + grants).');}
   }
-  log('ℹ️ Este panel no usa bucket de Storage: solo la tabla site_media.');
+  log('ℹ️ No se usa bucket de Storage: solo la tabla site_media.');
 });
 $('#sqlBox').textContent=SQL;
 
@@ -1236,8 +1301,8 @@ $('#impFile').addEventListener('change',async()=>{
     const recs=Object.values(j.images);
     recs.forEach(r=>M.images[r.id]=r);
     await dbPut(recs);
-    if(AUTH.ok){M.local=j.slots||M.local;LS.set('platre_slots',M.local);if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}}
-    paint();renderLib();toast('Copia restaurada ✓','ok');
+    if(AUTH.ok){M.local=j.slots||M.local;if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}}
+    afterAssign();toast('Copia restaurada ✓','ok');
   }catch(e){toast('Archivo de copia no válido','err');}
 });
 
@@ -1251,7 +1316,7 @@ $('#impFile').addEventListener('change',async()=>{
   applyLang();
   const mine=await dbAllFrom('platre-media');
   mine.forEach(r=>{if(r&&r.url)M.images[r.id]=r;});
-  paint();renderLib();
+  paint();renderLib();renderSlots();
   await loadRemote();
   verifySession();
   [1200,3000,6000].forEach(ms=>setTimeout(paint,ms));
