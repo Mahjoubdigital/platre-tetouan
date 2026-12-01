@@ -62,7 +62,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .menu a:hover,.menu a[aria-current="true"]{opacity:1;color:var(--mag)}
 .menu a:hover::after,.menu a[aria-current="true"]::after{width:100%}
 .nav-tools{display:flex;align-items:center;gap:10px;margin-inline-start:8px}
-.lang{appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;color:var(--ink2);cursor:pointer;box-shadow:var(--sh1)}
+.lang{appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--ink2);cursor:pointer;box-shadow:var(--sh1)}
 .lang:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;font-weight:800;font-size:14px;padding:12px 21px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
 .btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(240,24,121,.34)}
@@ -158,9 +158,9 @@ footer li{list-style:none;margin-bottom:9px}
 footer a{font-size:14px;transition:.2s}
 footer a:hover{color:#fff}
 .foot p{font-size:14px;margin-top:14px;max-width:330px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.8px;color:#7e93a9}
-.foot-bottom button{background:none;border:0;color:#7e93a9;cursor:pointer;font-size:12.8px;text-decoration:underline}
-.foot-bottom button:hover{color:var(--mag2)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.8px;color:#7e93a9}
+.pro-link{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cfe0ef;border-radius:999px;padding:8px 15px;font-size:12.6px;font-weight:700;cursor:pointer;transition:.2s}
+.pro-link:hover{border-color:var(--mag2);color:#fff;background:rgba(240,24,121,.16)}
 .ov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(13,27,46,.66);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.25s}
 .ov.on{opacity:1;visibility:visible}
 .ov .box{background:#fff;border-radius:24px;width:min(600px,100%);max-height:88vh;overflow:auto;box-shadow:var(--sh3);transform:translateY(18px) scale(.98);transition:.3s;position:relative}
@@ -207,17 +207,18 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .chat-f input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 15px;font-size:13.4px}
 .chat-f input:focus{outline:0;border-color:var(--mag)}
 .chat-f button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:16px;cursor:pointer}
-.pwa{position:fixed;inset-inline-start:20px;bottom:92px;z-index:148;display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 15px;box-shadow:var(--sh2);max-width:352px}
-.pwa.on{display:flex}
-.pwa .ic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:18px}
-.pwa b{display:block;font-size:13px;font-weight:800}
-.pwa small{display:block;font-size:11.4px;color:var(--muted);margin:2px 0 7px}
-.pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer}
-.pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer}
-.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
+.pwa{position:fixed;top:calc(var(--nav) + 12px);left:50%;transform:translateX(-50%) translateY(-10px);z-index:148;display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--sh2);width:min(540px,calc(100vw - 24px));opacity:0;transition:opacity .3s,transform .3s}
+.pwa.on{display:flex;opacity:1;transform:translateX(-50%)}
+.pwa .ic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:17px}
+.pwa .tx{flex:1;min-width:0}
+.pwa b{display:block;font-size:12.8px;font-weight:800;line-height:1.3}
+.pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
+.pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
+.pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
+.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
+.adm-fab.on{display:flex}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
-.adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn)}
-.adm-fab.ok i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .adm{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,27,46,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.24s}
 .adm.on{opacity:1;visibility:visible}
 .adm-panel{background:#fff;border-radius:22px;width:min(1000px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh3);transform:translateY(16px) scale(.985);transition:.28s}
@@ -259,6 +260,9 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hint{font-size:12.2px;color:var(--muted);margin-top:9px}
 .hint.ok{color:var(--ok)}.hint.warn{color:#b45309}.hint.err{color:var(--danger)}
+.locked{padding:26px;text-align:center;border:1px dashed var(--line);border-radius:16px;background:#fffafc}
+.locked b{display:block;font-size:15px;margin-bottom:6px}
+.locked p{font-size:12.8px;color:var(--muted)}
 .toasts{position:fixed;inset-inline-end:18px;bottom:96px;z-index:300;display:flex;flex-direction:column;gap:9px;max-width:min(360px,92vw)}
 .toast{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--cyan);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh2);animation:tin .26s ease}
 .toast.ok{border-inline-start-color:var(--ok)}.toast.err{border-inline-start-color:var(--danger)}.toast.warn{border-inline-start-color:var(--warn)}
@@ -288,12 +292,13 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   .svc h3{font-size:15.4px}.svc p{font-size:13.2px}
   .stats{grid-template-columns:1fr;gap:10px}
   .grid2{grid-template-columns:1fr}
-  .pwa{inset-inline:12px;top:calc(var(--nav) + 10px);bottom:auto;max-width:none}
   .adm-fab{inset-inline-start:12px;bottom:14px;padding:10px 14px;font-size:12.6px}
   .fab{width:54px;height:54px;font-size:22px;inset-inline-end:14px;bottom:14px}
   .chat{inset-inline-end:12px;bottom:78px;height:min(560px,calc(100vh - 104px))}
   .teaser{display:none}
   .toasts{inset-inline:12px;bottom:84px;max-width:none}
+  .pwa{padding:9px 12px;gap:9px}
+  .pwa small{display:none}
 }
 @media (max-width:460px){
   .svc-grid,.gal-grid{grid-template-columns:1fr}
@@ -321,7 +326,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
     </nav>
     <div class="nav-tools">
       <select class="lang" id="lang" aria-label="Langue">
-        <option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="en">🇬🇧 EN</option><option value="ar">🇲🇦 AR</option>
+        <option value="fr">FR</option><option value="es">ES</option><option value="en">EN</option><option value="ar">AR</option>
       </select>
       <a class="btn btn-p" id="navCta" href="#" target="_blank" rel="noopener" data-i18n="cta.quote">Demander un devis</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
@@ -452,7 +457,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
     </div>
     <div class="foot-bottom">
       <span>© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
-      <button id="openAdmin" data-i18n="foot.pro">Espace professionnel</button>
+      <button class="pro-link" id="openAdmin" title="Ctrl + Shift + A">🔐 <span data-i18n="foot.pro">Espace professionnel</span></button>
     </div>
   </div>
 </footer>
@@ -480,11 +485,12 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 
 <div class="pwa" id="pwa">
   <div class="ic">📱</div>
-  <div style="flex:1"><b id="pwaT"></b><small id="pwaS"></small><button class="in" id="pwaGo"></button></div>
+  <div class="tx"><b id="pwaT"></b><small id="pwaS"></small></div>
+  <button class="in" id="pwaGo"></button>
   <button class="xx" id="pwaX" aria-label="Fermer">×</button>
 </div>
 
-<button class="adm-fab" id="admFab" title="Panel de administración">🎨 <span id="admFabLabel">Admin</span> <i></i></button>
+<button class="adm-fab" id="admFab" title="Panel de administración">🎨 <span>Panel</span> <i></i></button>
 
 <div class="adm" id="adm" role="dialog" aria-modal="true">
   <div class="adm-panel">
@@ -494,45 +500,20 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
       <button class="x" style="position:static;background:#f1f5f9;color:#475569" id="admX" aria-label="Cerrar">×</button>
     </div>
     <div class="adm-tabs" role="tablist">
-      <button role="tab" data-tab="imgs" aria-selected="true">🖼 Imágenes</button>
+      <button role="tab" data-tab="pub" aria-selected="true">🔐 Acceso</button>
+      <button role="tab" data-tab="imgs" aria-selected="false">🖼 Imágenes</button>
       <button role="tab" data-tab="logo" aria-selected="false">🎨 Logo</button>
-      <button role="tab" data-tab="pub" aria-selected="false">☁ Publicar</button>
       <button role="tab" data-tab="exp" aria-selected="false">⬇ Exportar</button>
     </div>
     <div class="adm-body">
-      <div class="adm-pane on" data-pane="imgs">
-        <div class="dz" id="dz" tabindex="0" role="button"><b>Arrastra fotos aquí o haz clic para subir varias</b><p>JPG · PNG · WebP · SVG — se optimizan solas (máx. 1400 px)</p></div>
-        <input type="file" id="files" hidden multiple accept="image/*">
-        <div class="row-btn">
-          <button class="mini go" id="assignAll">✨ Completar huecos libres</button>
-          <button class="mini" id="clearSlots">↺ Vaciar asignaciones</button>
-          <button class="mini" id="recover">🛟 Recuperar imágenes del panel anterior</button>
-        </div>
-        <div class="lib" id="lib"></div>
-        <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos para asignarlas a la portada, servicios y galería.</div>
-        <p class="hint" id="libStat"></p>
-        <div class="note">Las fotos se ven al instante en esta página. Para que las vean <b>todos los dispositivos</b>, entra en <b>☁ Publicar</b> y pulsa «Publicar todo». Si Supabase falla, en <b>⬇ Exportar</b> tienes un index.html con las fotos dentro.</div>
-      </div>
-
-      <div class="adm-pane" data-pane="logo">
-        <div class="dz" id="logoDz" tabindex="0" role="button"><b>Sube tu logo (PNG / SVG / JPG)</b><p>Se aplica a la cabecera, al pie y al icono de la app</p></div>
-        <input type="file" id="logoFile" hidden accept="image/*">
-        <div class="grid2" style="margin-top:16px">
-          <div class="field"><label>Tamaño del logo: <b id="logoSizeOut">42</b> px</label><input type="range" id="logoSize" min="28" max="72" value="42" style="width:100%;accent-color:var(--mag)"></div>
-          <div class="field"><label>Forma</label><select id="logoShape"><option value="rounded">Esquinas redondeadas</option><option value="circle">Círculo</option><option value="square">Cuadrado</option></select></div>
-        </div>
-        <div class="row-btn"><button class="mini go" id="logoApply">✓ Aplicar logo</button><button class="mini danger" id="logoReset">↺ Volver al logo original</button></div>
-        <p class="hint" id="logoHint"></p>
-      </div>
-
-      <div class="adm-pane" data-pane="pub">
+      <div class="adm-pane on" data-pane="pub">
         <div id="loginBox">
           <div class="grid2">
             <div class="field"><label>Email</label><input type="email" id="em" autocomplete="username" placeholder="tu@email.com"></div>
             <div class="field"><label>Contraseña</label><input type="password" id="pw" autocomplete="current-password"></div>
           </div>
           <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button></div>
-          <p class="hint" id="loginHint">Usa el usuario creado en Supabase → Authentication → Users.</p>
+          <p class="hint" id="loginHint">Usuario creado en Supabase → Authentication → Users. El botón 🎨 del sitio solo aparece después de entrar.</p>
         </div>
         <div id="pubBox" style="display:none">
           <p class="hint ok" id="sesLine"></p>
@@ -547,6 +528,37 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
         </div>
         <div class="note">Las imágenes se guardan <b>dentro de la tabla <code>site_media</code></b>: no hace falta bucket de Storage. Solo esta tabla y sus dos políticas:</div>
         <div class="sql" id="sqlBox"></div>
+      </div>
+
+      <div class="adm-pane" data-pane="imgs">
+        <div class="locked" id="imgsLock"><b>🔒 Zona protegida</b><p>Entra en la pestaña «Acceso» para gestionar las imágenes.</p></div>
+        <div id="imgsBody" style="display:none">
+          <div class="dz" id="dz" tabindex="0" role="button"><b>Arrastra fotos aquí o haz clic para subir varias</b><p>JPG · PNG · WebP · SVG — se optimizan solas (máx. 1400 px)</p></div>
+          <input type="file" id="files" hidden multiple accept="image/*">
+          <div class="row-btn">
+            <button class="mini go" id="assignAll">✨ Completar huecos libres</button>
+            <button class="mini" id="clearSlots">↺ Vaciar asignaciones</button>
+            <button class="mini" id="recover">🛟 Recuperar imágenes del panel anterior</button>
+          </div>
+          <div class="lib" id="lib"></div>
+          <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos para asignarlas a la portada, servicios y galería.</div>
+          <p class="hint" id="libStat"></p>
+          <div class="note">Las fotos se ven al instante en esta página. Para que las vean <b>todos los dispositivos</b>, entra en <b>🔐 Acceso</b> y pulsa «Publicar todo». Si Supabase falla, en <b>⬇ Exportar</b> tienes un index.html con las fotos dentro.</div>
+        </div>
+      </div>
+
+      <div class="adm-pane" data-pane="logo">
+        <div class="locked" id="logoLock"><b>🔒 Zona protegida</b><p>Entra en la pestaña «Acceso» para cambiar el logo.</p></div>
+        <div id="logoBody" style="display:none">
+          <div class="dz" id="logoDz" tabindex="0" role="button"><b>Sube tu logo (PNG / SVG / JPG)</b><p>Se aplica a la cabecera, al pie y al icono de la app</p></div>
+          <input type="file" id="logoFile" hidden accept="image/*">
+          <div class="grid2" style="margin-top:16px">
+            <div class="field"><label>Tamaño del logo: <b id="logoSizeOut">42</b> px</label><input type="range" id="logoSize" min="28" max="72" value="42" style="width:100%;accent-color:var(--mag)"></div>
+            <div class="field"><label>Forma</label><select id="logoShape"><option value="rounded">Esquinas redondeadas</option><option value="circle">Círculo</option><option value="square">Cuadrado</option></select></div>
+          </div>
+          <div class="row-btn"><button class="mini go" id="logoApply">✓ Aplicar logo</button><button class="mini danger" id="logoReset">↺ Volver al logo original</button></div>
+          <p class="hint" id="logoHint"></p>
+        </div>
       </div>
 
       <div class="adm-pane" data-pane="exp">
@@ -636,23 +648,6 @@ const dbPut=recs=>openDb('platre-media').then(d=>new Promise((res,rej)=>{const t
 const dbDel=ids=>openDb('platre-media').then(d=>new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');(Array.isArray(ids)?ids:[ids]).forEach(i=>tx.objectStore(STORE).delete(i));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);})).catch(()=>{});
 const LS={get(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v;}catch(e){return f;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 
-function migrateSession(){
-  let s=LS.get('platre_session',null);
-  if(s&&s.access_token)return s;
-  try{
-    for(let i=0;i<localStorage.length;i++){
-      const k=localStorage.key(i),v=localStorage.getItem(k);
-      if(!v||v.indexOf('access_token')<0||v.length>40000)continue;
-      let o;try{o=JSON.parse(v);}catch(e){continue;}
-      const c=o&&(o.currentSession||o.session||o);
-      if(c&&c.access_token){
-        s={access_token:c.access_token,refresh_token:c.refresh_token||'',expires_at:c.expires_at||Math.floor(Date.now()/1000)+3600,email:(c.user&&c.user.email)||''};
-        LS.set('platre_session',s);return s;
-      }
-    }
-  }catch(e){}
-  return null;
-}
 const getSession=()=>LS.get('platre_session',null);
 function saveSession(j){
   const prev=getSession()||{};
@@ -681,7 +676,40 @@ async function sbUpsert(rows,tok){
   if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
 }
 
-const M={images:{},local:LS.get('platre_slots',null)||LS.get('arij_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null)};
+const AUTH={ok:false,email:''};
+let verifying=false;
+async function verifySession(){
+  if(verifying)return AUTH.ok;
+  verifying=true;
+  try{
+    const s=getSession();
+    if(!s||!s.access_token){setAuth(false);return false;}
+    const tok=await token(false);
+    if(!tok){setAuth(false);return false;}
+    const r=await fetch(SB+'/auth/v1/user',{headers:hdr(tok),cache:'no-store'});
+    if(!r.ok){setAuth(false);return false;}
+    const u=await r.json();
+    const cur=getSession()||{};cur.email=u.email||cur.email||'';LS.set('platre_session',cur);
+    setAuth(true,cur.email);return true;
+  }catch(e){setAuth(false);return false;}
+  finally{verifying=false;}
+}
+function setAuth(ok,email){
+  AUTH.ok=!!ok;AUTH.email=email||'';
+  $('#admFab').classList.toggle('on',AUTH.ok);
+  $('#loginBox').style.display=AUTH.ok?'none':'block';
+  $('#pubBox').style.display=AUTH.ok?'block':'none';
+  $('#imgsLock').style.display=AUTH.ok?'none':'block';
+  $('#imgsBody').style.display=AUTH.ok?'block':'none';
+  $('#logoLock').style.display=AUTH.ok?'none':'block';
+  $('#logoBody').style.display=AUTH.ok?'block':'none';
+  const pill=$('#sesPill');
+  pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';
+  pill.className='pill '+(AUTH.ok?'ok':'warn');
+  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · las publicaciones se guardan en la tabla site_media.';
+}
+
+const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null)};
 function normSlots(d){
   const o={};
   if(d&&typeof d==='object')Object.keys(d).forEach(k=>{
@@ -800,7 +828,10 @@ $('#svcClose').addEventListener('click',closeService);
 $('#svcModal').addEventListener('click',e=>{if(e.target===$('#svcModal'))closeService();});
 function openLightbox(src,cap){$('#lbImg').src=src;$('#lbCap').textContent=cap;$('#lightbox').classList.add('on');document.body.style.overflow='hidden';}
 $('#lightbox').addEventListener('click',()=>{$('#lightbox').classList.remove('on');document.body.style.overflow='';});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeService();$('#lightbox').classList.remove('on');document.body.style.overflow='';closeAdm();closeChat();}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeService();$('#lightbox').classList.remove('on');document.body.style.overflow='';closeAdm();closeChat();}
+  if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){e.preventDefault();openAdm();}
+});
 $('#ctForm').addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target);
   const body=t('a.body').replace('{name}',f.get('name')||'').replace('{phone}',f.get('phone')||'').replace('{service}',f.get('service')||'').replace('{city}','—').replace('{msg}',f.get('message')||'—');
@@ -903,17 +934,26 @@ $('#chatSend').addEventListener('click',sendChat);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
 setTimeout(()=>{if(!$('#chat').classList.contains('on')){$('#teaser').classList.add('on');setTimeout(()=>$('#teaser').classList.remove('on'),9000);}},5000);
 
-let deferred=null;
+let deferred=null,pwaTimer=null;
 function pwaLang(){$('#pwaT').textContent=t('pwa.t');$('#pwaS').textContent=t('pwa.s');$('#pwaGo').textContent=t('pwa.b');}
 const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function pwaMaybe(){if(installed()||LS.get('platre_pwa_off',false))return;setTimeout(()=>$('#pwa').classList.add('on'),6500);}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;pwaMaybe();});
-addEventListener('appinstalled',()=>{$('#pwa').classList.remove('on');LS.set('platre_pwa_off',true);});
+function pwaHide(save){$('#pwa').classList.remove('on');clearTimeout(pwaTimer);if(save)LS.set('platre_pwa_off',true);}
+function pwaMaybe(){
+  if(installed()||LS.get('platre_pwa_off',false))return;
+  setTimeout(()=>{
+    if(installed()||LS.get('platre_pwa_off',false))return;
+    $('#pwa').classList.add('on');
+    pwaTimer=setTimeout(()=>pwaHide(false),14000);
+  },6500);
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+addEventListener('appinstalled',()=>pwaHide(true));
 $('#pwaGo').addEventListener('click',async()=>{
-  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#pwa').classList.remove('on');LS.set('platre_pwa_off',true);}
-  else $('#pwaS').textContent=t('pwa.ios');
+  clearTimeout(pwaTimer);
+  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;pwaHide(true);}
+  else{$('#pwaS').textContent=t('pwa.ios');pwaTimer=setTimeout(()=>pwaHide(false),14000);}
 });
-$('#pwaX').addEventListener('click',()=>{$('#pwa').classList.remove('on');LS.set('platre_pwa_off',true);});
+$('#pwaX').addEventListener('click',()=>pwaHide(true));
 
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=src;});
 const uid=()=>'img-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
@@ -941,11 +981,10 @@ function setTab(name){
   $$('.adm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false'));
   $$('.adm-pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
 }
-function sessionOk(){const s=getSession();return !!(s&&s.access_token&&s.expires_at>Math.floor(Date.now()/1000));}
 function openAdm(){
   adm.classList.add('on');document.body.style.overflow='hidden';
-  refreshSessionUI();renderLib();setTab(sessionOk()?'imgs':'pub');
-  if(!sessionOk())setTimeout(()=>$('#em').focus(),260);
+  renderLib();setTab(AUTH.ok?'imgs':'pub');
+  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok)setTab('imgs');});}
 }
 function closeAdm(){if(!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
 $('#admX').addEventListener('click',closeAdm);
@@ -953,17 +992,8 @@ adm.addEventListener('click',e=>{if(e.target===adm)closeAdm();});
 $('#openAdmin').addEventListener('click',openAdm);
 $('#admFab').addEventListener('click',openAdm);
 $$('.adm-tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-function refreshSessionUI(){
-  const s=getSession(),ok=sessionOk(),pill=$('#sesPill');
-  $('#loginBox').style.display=ok?'none':'block';
-  $('#pubBox').style.display=ok?'block':'none';
-  $('#admFab').classList.toggle('ok',ok);
-  $('#admFabLabel').textContent=ok?'Panel':'Admin';
-  $('#admFab').title=ok?'Panel de administración · sesión activa':'Panel de administración · inicia sesión';
-  pill.textContent=ok?'Sesión activa':'Sin sesión';
-  pill.className='pill '+(ok?'ok':'warn');
-  if(ok)$('#sesLine').textContent='Conectado como '+(s.email||'admin')+' · las publicaciones se guardan en la tabla site_media.';
-}
+function guard(){if(AUTH.ok)return true;setTab('pub');toast('Inicia sesión para usar el panel','warn');return false;}
+
 $('#loginBtn').addEventListener('click',async()=>{
   const email=$('#em').value.trim(),password=$('#pw').value,hint=$('#loginHint');
   if(!email||!password){hint.className='hint err';hint.textContent='Escribe email y contraseña.';return;}
@@ -974,14 +1004,14 @@ $('#loginBtn').addEventListener('click',async()=>{
     if(!r.ok){hint.className='hint err';hint.textContent='No se pudo entrar ('+r.status+'): '+txt.slice(0,160);$('#loginBtn').disabled=false;return;}
     const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
     $('#pw').value='';hint.className='hint ok';hint.textContent='Sesión iniciada ✓';
-    refreshSessionUI();setTab('imgs');toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
+    await verifySession();setTab('imgs');toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
   }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
   $('#loginBtn').disabled=false;
 });
 $('#logoutBtn').addEventListener('click',async()=>{
   const s=getSession();
   if(s){try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:hdr(s.access_token)});}catch(e){}}
-  LS.del('platre_session');refreshSessionUI();setTab('pub');toast('Sesión cerrada','warn');
+  LS.del('platre_session');setAuth(false);setTab('pub');toast('Sesión cerrada','warn');
 });
 function log(line){const el=$('#pubLog');el.textContent+='\n'+line;el.scrollTop=el.scrollHeight;}
 function logReset(txt){$('#pubLog').textContent=txt;}
@@ -1003,6 +1033,7 @@ function renderLib(){
     SLOTS.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.label+' · '+s.hint;sel.appendChild(o);});
     const us=usedSlots(r.id);sel.value=us[0]||'';
     sel.addEventListener('change',()=>{
+      if(!guard()){sel.value=us[0]||'';return;}
       usedSlots(r.id).forEach(k=>delete M.local[k]);
       if(sel.value)M.local[sel.value]=r.id;
       LS.set('platre_slots',M.local);paint();renderLib();
@@ -1014,6 +1045,7 @@ function renderLib(){
     dl.onclick=()=>download(r.url,(r.name||'imagen').replace(/\.[^.]+$/,'')+'.webp');
     const del=document.createElement('button');del.className='mini danger';del.textContent='🗑';del.title='Eliminar';
     del.onclick=()=>{
+      if(!guard())return;
       const backup=Object.assign({},M.local);
       delete M.images[r.id];usedSlots(r.id).forEach(k=>delete M.local[k]);
       LS.set('platre_slots',M.local);dbDel(r.id);paint();renderLib();
@@ -1025,6 +1057,7 @@ function renderLib(){
   $('#libStat').textContent=list.length+' imágenes · '+assigned+'/'+SLOTS.length+' huecos asignados · se ven al instante en esta página.';
 }
 async function addFiles(files){
+  if(!guard())return;
   const arr=Array.from(files||[]);if(!arr.length)return;
   let ok=0,bad=0;
   for(const f of arr){
@@ -1038,13 +1071,14 @@ async function addFiles(files){
   toast(ok+' imagen'+(ok>1?'es':'')+' añadida'+(ok>1?'s':'')+' ✓'+(bad?' · '+bad+' no compatibles':''),ok?'ok':'err');
 }
 const dz=$('#dz'),files=$('#files');
-dz.addEventListener('click',()=>files.click());
-dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();files.click();}});
+dz.addEventListener('click',()=>{if(guard())files.click();});
+dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())files.click();}});
 ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
 dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 files.addEventListener('change',()=>{addFiles(files.files);files.value='';});
 $('#assignAll').addEventListener('click',()=>{
+  if(!guard())return;
   const free=Object.values(M.images).filter(r=>r&&!usedSlots(r.id).length).sort((a,b)=>(a.ts||0)-(b.ts||0));
   let i=0,n=0;
   SLOTS.forEach(s=>{if(!M.local[s.id]&&i<free.length){M.local[s.id]=free[i++].id;n++;}});
@@ -1052,31 +1086,32 @@ $('#assignAll').addEventListener('click',()=>{
   toast(n?n+' huecos completados ✓':'No hay imágenes libres para asignar',n?'ok':'warn');
 });
 $('#clearSlots').addEventListener('click',()=>{
+  if(!guard())return;
   const backup=Object.assign({},M.local);
   M.local={};LS.set('platre_slots',M.local);paint();renderLib();
   toast('Asignaciones vaciadas','warn',()=>{M.local=backup;LS.set('platre_slots',M.local);paint();renderLib();});
 });
 $('#recover').addEventListener('click',async()=>{
+  if(!guard())return;
   const old=await dbAllFrom('arij-media');
   let n=0;const recs=[];
   old.forEach(r=>{if(r&&r.url&&!M.images[r.id]){M.images[r.id]=r;recs.push(r);n++;}});
   if(recs.length)await dbPut(recs);
   const legacy=LS.get('arij_slots',{});
   Object.keys(legacy).forEach(k=>{if(SLOTS.some(s=>s.id===k)&&!M.local[k]&&M.images[legacy[k]])M.local[k]=legacy[k];});
-  LS.set('platre_slots',M.local);
-  paint();renderLib();
+  LS.set('platre_slots',M.local);paint();renderLib();
   toast(n?n+' imágenes recuperadas ✓':'No hay imágenes antiguas que recuperar',n?'ok':'warn');
 });
 
 const logoDz=$('#logoDz'),logoFile=$('#logoFile');
-logoDz.addEventListener('click',()=>logoFile.click());
-logoDz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();logoFile.click();}});
+logoDz.addEventListener('click',()=>{if(guard())logoFile.click();});
+logoDz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())logoFile.click();}});
 ['dragover','dragenter'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.add('drag');}));
 ['dragleave','drop'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.remove('drag');}));
-logoDz.addEventListener('drop',e=>handleLogo(e.dataTransfer.files[0]));
+logoDz.addEventListener('drop',e=>{if(guard())handleLogo(e.dataTransfer.files[0]);});
 logoFile.addEventListener('change',()=>{handleLogo(logoFile.files[0]);logoFile.value='';});
 async function handleLogo(f){
-  if(!f)return;
+  if(!f||!guard())return;
   try{
     const p=await processFile(f,512,.92);
     M.logo={url:p.url,name:f.name,size:+$('#logoSize').value,shape:$('#logoShape').value};
@@ -1086,13 +1121,17 @@ async function handleLogo(f){
 $('#logoSize').addEventListener('input',e=>{$('#logoSizeOut').textContent=e.target.value;if(M.logo){M.logo.size=+e.target.value;paint();}});
 $('#logoShape').addEventListener('change',e=>{if(M.logo){M.logo.shape=e.target.value;paint();}});
 $('#logoApply').addEventListener('click',()=>{
+  if(!guard())return;
   if(!M.logo){$('#logoHint').className='hint err';$('#logoHint').textContent='Sube primero un logo.';return;}
   M.logo.size=+$('#logoSize').value;M.logo.shape=$('#logoShape').value;
   LS.set('platre_logo',M.logo);paint();
   $('#logoHint').className='hint ok';$('#logoHint').textContent='Logo guardado ✓ Publícalo para que lo vean todos.';
   toast('Logo aplicado ✓','ok');
 });
-$('#logoReset').addEventListener('click',()=>{M.logo=null;LS.del('platre_logo');paint();$('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');});
+$('#logoReset').addEventListener('click',()=>{
+  if(!guard())return;
+  M.logo=null;LS.del('platre_logo');paint();$('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
+});
 
 function referenced(){
   const ids=new Set();
@@ -1100,10 +1139,11 @@ function referenced(){
   return[...ids];
 }
 $('#pubBtn').addEventListener('click',async()=>{
+  if(!guard())return;
   const btn=$('#pubBtn');btn.disabled=true;bar(0);logReset('Publicando…');
   try{
     let tok=await token(false);
-    if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');refreshSessionUI();setTab('pub');btn.disabled=false;return;}
+    if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false);setTab('pub');btn.disabled=false;return;}
     const ids=referenced();
     if(!ids.length&&!(M.logo&&M.logo.url)){log('Nada que publicar: asigna imágenes a los huecos.');btn.disabled=false;return;}
     let done=0;const total=ids.length+2;
@@ -1150,14 +1190,14 @@ $('#diagBtn').addEventListener('click',async()=>{
     if(r.ok)log('✅ Lectura pública de site_media correcta.');
     else log('❌ Lectura: '+r.status+' '+(await r.text()).slice(0,140)+' → ejecuta el SQL.');
   }catch(e){log('❌ Red: '+e.message+' → proyecto pausado o sin conexión.');}
-  const tok=await token(true);
-  log(tok?'✅ Sesión válida (token renovado).':'❌ Sesión caducada: entra con email y contraseña.');
-  if(tok){
+  const ok=await verifySession();
+  log(ok?'✅ Sesión verificada con Supabase.':'❌ Sesión no válida: entra con email y contraseña.');
+  if(ok){
+    const tok=await token(false);
     try{await sbUpsert([{id:'healthcheck',data:{ts:Date.now()},updated_at:new Date().toISOString()}],tok);log('✅ Escritura permitida. Ya puedes publicar.');}
     catch(e){log('❌ Escritura: '+e.message+' → revisa la política "Auth write".');}
   }
   log('ℹ️ Este panel no usa bucket de Storage: solo la tabla site_media.');
-  refreshSessionUI();
 });
 $('#sqlBox').textContent=SQL;
 
@@ -1196,35 +1236,29 @@ $('#impFile').addEventListener('change',async()=>{
     const recs=Object.values(j.images);
     recs.forEach(r=>M.images[r.id]=r);
     await dbPut(recs);
-    M.local=j.slots||M.local;LS.set('platre_slots',M.local);
-    if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}
+    if(AUTH.ok){M.local=j.slots||M.local;LS.set('platre_slots',M.local);if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}}
     paint();renderLib();toast('Copia restaurada ✓','ok');
   }catch(e){toast('Archivo de copia no válido','err');}
 });
 
 (async function boot(){
+  setAuth(false);
   if(window.PLATRE_MEDIA&&window.PLATRE_MEDIA.images){
     Object.keys(window.PLATRE_MEDIA.images).forEach(id=>M.images[id]=window.PLATRE_MEDIA.images[id]);
     M.remote=normSlots(window.PLATRE_MEDIA.slots);
     const lg=normLogo(window.PLATRE_MEDIA.logo);if(lg)M.logo=lg;
   }
-  migrateSession();
   applyLang();
   const mine=await dbAllFrom('platre-media');
   mine.forEach(r=>{if(r&&r.url)M.images[r.id]=r;});
-  const legacy=await dbAllFrom('arij-media');
-  legacy.forEach(r=>{if(r&&r.url&&!M.images[r.id])M.images[r.id]=r;});
-  const legacySlots=LS.get('arij_slots',{});
-  Object.keys(legacySlots).forEach(k=>{if(SLOTS.some(s=>s.id===k)&&!M.local[k]&&M.images[legacySlots[k]])M.local[k]=legacySlots[k];});
-  LS.set('platre_slots',M.local);
-  paint();renderLib();refreshSessionUI();
-  token(false).then(refreshSessionUI);
+  paint();renderLib();
   await loadRemote();
+  verifySession();
   [1200,3000,6000].forEach(ms=>setTimeout(paint,ms));
-  addEventListener('pageshow',()=>{paint();loadRemote();refreshSessionUI();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();loadRemote();refreshSessionUI();}});
+  addEventListener('pageshow',()=>{paint();loadRemote();verifySession();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();loadRemote();verifySession();}});
   setInterval(loadRemote,180000);
-  setInterval(refreshSessionUI,60000);
+  setInterval(verifySession,240000);
   observeReveals();onScroll();pwaLang();pwaMaybe();
   if(location.hash==='#admin')setTimeout(openAdm,350);
   if('serviceWorker'in navigator){
