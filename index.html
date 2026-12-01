@@ -97,7 +97,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .band.dark .head p{color:#9fb2c8}
 .band.dark .tag{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#ff8dc0}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:22px}
-.svc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .26s,box-shadow .26s,border-color .26s;text-align:start;padding:0;display:flex;flex-direction:column}
+.svc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .26s,box-shadow .26s,border-color .26s;text-align:start;padding:0;display:flex;flex-direction:column;position:relative}
 .svc:hover{transform:translateY(-7px);box-shadow:var(--sh2);border-color:#f3c9dd}
 .svc:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 .svc-media{height:172px;background:var(--grad);background-size:cover;background-position:center;position:relative}
@@ -108,6 +108,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .svc h3{font-size:17.5px;font-weight:800;line-height:1.25;margin-bottom:8px}
 .svc p{font-size:14.3px;color:var(--muted)}
 .svc .more{margin-top:13px;font-size:12.5px;font-weight:800;color:var(--mag);display:inline-flex;gap:6px;align-items:center}
+.svc .badge-x{position:absolute;top:12px;inset-inline-end:12px;z-index:2;background:rgba(255,255,255,.94);color:var(--mag);font-size:10.4px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:var(--sh1)}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
 .gal{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,#e9e2d6,#d8cdbb);border:1px solid var(--line);transition:transform .26s,box-shadow .26s}
 .gal:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
@@ -215,13 +216,13 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
 .pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
 .pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
-.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
-.adm-fab.on{display:flex}
+.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
-.adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.adm-fab.ok i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .adm{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,27,46,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.24s}
 .adm.on{opacity:1;visibility:visible}
-.adm-panel{background:#fff;border-radius:22px;width:min(1020px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh3);transform:translateY(16px) scale(.985);transition:.28s}
+.adm-panel{background:#fff;border-radius:22px;width:min(1040px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh3);transform:translateY(16px) scale(.985);transition:.28s}
 .adm.on .adm-panel{transform:none}
 .adm-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .adm-top h3{font-size:17px;font-weight:900;margin-inline-end:auto}
@@ -229,7 +230,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pill.ok{background:#e8f7ee;color:var(--ok)}
 .pill.warn{background:#fef3c7;color:#b45309}
 .adm-tabs{display:flex;gap:4px;padding:10px 18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.adm-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 13px;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer}
+.adm-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-size:12.8px;font-weight:800;color:var(--muted);cursor:pointer}
 .adm-tabs button[aria-selected="true"]{color:var(--mag);border-bottom-color:var(--mag)}
 .adm-body{overflow:auto;padding:18px 22px 24px}
 .adm-pane{display:none}.adm-pane.on{display:block}
@@ -237,31 +238,39 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .dz:hover,.dz.drag{border-color:var(--mag);background:#fff0f7}
 .dz b{font-size:14.4px}
 .dz p{font-size:12.2px;color:var(--muted);margin-top:4px}
-.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:13px;margin-top:16px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:13px;margin-top:14px}
 .item{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;transition:.18s}
 .item:hover{border-color:var(--mag);box-shadow:0 10px 24px rgba(240,24,121,.14)}
 .item .th{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f4f1ea}
 .item .bd{padding:10px 11px}
 .item .nm{font-size:12.4px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .mt{font-size:11px;color:#94a3b8;margin:3px 0 8px}
-.item select,.slotcard select{width:100%;font-size:11.4px;font-weight:700;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;margin-bottom:8px}
+.item select,.slotcard select,.xrow select{width:100%;font-size:11.4px;font-weight:700;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;margin-bottom:8px}
 .item .row{display:flex;gap:6px}
-.slotwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:12px;margin-top:14px}
+.slotwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin-top:14px}
 .slotcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.slotcard .pv{height:96px;background:#f4f1ea center/cover no-repeat;display:grid;place-items:center;color:#b6a894;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.slotcard .pv{height:94px;background:#f4f1ea center/cover no-repeat;display:grid;place-items:center;color:#b6a894;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
 .slotcard .sb{padding:9px 10px}
 .slotcard .sl{font-size:12px;font-weight:800;margin-bottom:2px}
 .slotcard .sh{font-size:10.6px;color:#94a3b8;margin-bottom:7px}
+.xrow{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:11px;background:#fff}
+.xrow .xg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xrow label{display:block;font-size:11px;font-weight:800;color:#475569;margin:6px 0 4px}
+.xrow input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;font-size:13px}
+.xrow input:focus{outline:0;border-color:var(--mag)}
+.xrow .xf{display:flex;gap:7px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.xrow .xp{height:64px;border-radius:10px;background:#f4f1ea center/cover no-repeat;margin-top:8px}
 .mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:11.8px;font-weight:800;cursor:pointer;transition:.16s}
 .mini:hover{border-color:var(--mag);color:var(--mag)}
 .mini.danger{color:var(--danger);border-color:#fecdd3}
 .mini.go{background:var(--grad);color:#fff;border-color:transparent}
-.empty{padding:30px;text-align:center;color:#94a3b8;border:1px dashed var(--line);border-radius:15px;font-size:13.2px;margin-top:16px}
+.mini.cloud{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;border-color:transparent}
+.empty{padding:30px;text-align:center;color:#94a3b8;border:1px dashed var(--line);border-radius:15px;font-size:13.2px;margin-top:14px}
 .note{background:#f8fafc;border-inline-start:3px solid var(--warn);border-radius:10px;padding:11px 13px;font-size:12.4px;color:#475569;margin-top:14px}
-.log{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:216px;overflow:auto;white-space:pre-wrap;margin-top:13px}
+.log{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:210px;overflow:auto;white-space:pre-wrap;margin-top:13px}
 .bar{height:8px;border-radius:99px;background:#efe7db;overflow:hidden;margin-top:13px}
 .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
-.sql{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:11.6px/1.6 ui-monospace,Menlo,monospace;max-height:210px;overflow:auto;white-space:pre;margin-top:11px}
+.sql{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:11.6px/1.6 ui-monospace,Menlo,monospace;max-height:200px;overflow:auto;white-space:pre;margin-top:11px}
 .row-btn{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hint{font-size:12.2px;color:var(--muted);margin-top:9px}
@@ -270,6 +279,9 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .locked b{display:block;font-size:15px;margin-bottom:6px}
 .locked p{font-size:12.8px;color:var(--muted)}
 .subhead{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;margin:22px 0 2px}
+.stage{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;align-items:center;gap:12px;min-height:76px}
+.stage.dark{background:var(--ink);border-color:var(--ink)}
+.stage.checker{background:repeating-conic-gradient(#e9edf3 0 25%,#fff 0 50%) 0 0/14px 14px}
 .toasts{position:fixed;inset-inline-end:18px;bottom:96px;z-index:300;display:flex;flex-direction:column;gap:9px;max-width:min(360px,92vw)}
 .toast{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--info);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh2);animation:tin .26s ease}
 .toast.ok{border-inline-start-color:var(--ok)}.toast.err{border-inline-start-color:var(--danger)}.toast.warn{border-inline-start-color:var(--warn)}
@@ -298,7 +310,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   .svc-body{padding:15px 16px 18px}
   .svc h3{font-size:15.4px}.svc p{font-size:13.2px}
   .stats{grid-template-columns:1fr;gap:10px}
-  .grid2{grid-template-columns:1fr}
+  .grid2,.xrow .xg{grid-template-columns:1fr}
   .adm-fab{inset-inline-start:12px;bottom:14px;padding:10px 14px;font-size:12.6px}
   .fab{width:54px;height:54px;font-size:22px;inset-inline-end:14px;bottom:14px}
   .chat{inset-inline-end:12px;bottom:78px;height:min(560px,calc(100vh - 104px))}
@@ -466,7 +478,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
     </div>
     <div class="foot-bottom">
       <span>© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
-      <button class="pro-link" id="openAdmin" title="Ctrl + Shift + A">🔐 <span data-i18n="foot.pro">Espace professionnel</span></button>
+      <button class="pro-link" id="openAdmin" title="Ctrl + Shift + A">🎨 <span data-i18n="foot.pro">Espace professionnel</span></button>
     </div>
   </div>
 </footer>
@@ -499,35 +511,38 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   <button class="xx" id="pwaX" aria-label="Fermer">×</button>
 </div>
 
-<button class="adm-fab" id="admFab" title="Panel de administración">🎨 <span>Panel</span> <i></i></button>
+<button class="adm-fab" id="admFab" title="Panel · logo, biblioteca, extras y pop-ups">🎨 <span id="admFabLabel">Panel</span> <i></i></button>
 
 <div class="adm" id="adm" role="dialog" aria-modal="true">
   <div class="adm-panel">
     <div class="adm-top">
-      <h3>Panel · Plâtre Expert</h3>
+      <h3>🎨 Panel · Plâtre Expert</h3>
       <span class="pill" id="sesPill">Sin sesión</span>
       <button class="x" style="position:static;background:#f1f5f9;color:#475569" id="admX" aria-label="Cerrar">×</button>
     </div>
     <div class="adm-tabs" role="tablist">
       <button role="tab" data-tab="pub" aria-selected="true">🔐 Acceso</button>
-      <button role="tab" data-tab="imgs" aria-selected="false">🖼 Imágenes</button>
       <button role="tab" data-tab="logo" aria-selected="false">🎨 Logo</button>
+      <button role="tab" data-tab="lib" aria-selected="false">🖼 Biblioteca</button>
+      <button role="tab" data-tab="ext" aria-selected="false">➕ Extras</button>
+      <button role="tab" data-tab="pop" aria-selected="false">📝 Pop-ups</button>
       <button role="tab" data-tab="exp" aria-selected="false">⬇ Exportar</button>
     </div>
     <div class="adm-body">
+
       <div class="adm-pane on" data-pane="pub">
         <div id="loginBox">
           <div class="grid2">
             <div class="field"><label>Email</label><input type="email" id="em" autocomplete="username" placeholder="tu@email.com"></div>
             <div class="field"><label>Contraseña</label><input type="password" id="pw" autocomplete="current-password"></div>
           </div>
-          <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button></div>
-          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. El botón 🎨 solo aparece tras entrar.</p>
+          <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button><button class="mini" id="sqlBtn2">📋 Copiar SQL</button></div>
+          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. Tras entrar se desbloquean Logo, Biblioteca, Extras y Pop-ups.</p>
         </div>
         <div id="pubBox" style="display:none">
           <p class="hint ok" id="sesLine"></p>
           <div class="row-btn">
-            <button class="mini go" id="pubBtn">☁ Publicar todo en la web</button>
+            <button class="mini cloud" id="pubBtn">☁ Publicar todo en la web</button>
             <button class="mini" id="diagBtn">🩺 Diagnóstico</button>
             <button class="mini" id="sqlBtn">📋 Copiar SQL</button>
             <button class="mini danger" id="logoutBtn">Cerrar sesión</button>
@@ -535,13 +550,39 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="bar"><i id="pubBar"></i></div>
           <div class="log" id="pubLog">Listo.</div>
         </div>
-        <div class="note">Las imágenes se guardan <b>dentro de la tabla <code>site_media</code></b>. <b>No hace falta bucket de Storage.</b> Ejecuta este SQL una sola vez en Supabase → SQL Editor:</div>
+        <div class="note">Todo (imágenes, logo, extras y pop-ups) se guarda <b>dentro de la tabla <code>site_media</code></b>. <b>No hace falta bucket de Storage.</b> Ejecuta este SQL una vez en Supabase → SQL Editor:</div>
         <div class="sql" id="sqlBox"></div>
       </div>
 
-      <div class="adm-pane" data-pane="imgs">
-        <div class="locked" id="imgsLock"><b>🔒 Zona protegida</b><p>Entra en la pestaña «Acceso» para gestionar las imágenes.</p></div>
-        <div id="imgsBody" style="display:none">
+      <div class="adm-pane" data-pane="logo">
+        <div class="locked" data-lock><b>🔒 Zona protegida</b><p>Entra en «Acceso» para gestionar el logo.</p></div>
+        <div data-body style="display:none">
+          <div class="stage" id="logoStage"><span id="logoPv"></span><span style="font:900 19px/1 Inter,sans-serif"><b style="color:var(--mag)">Plâtre</b> <b style="color:var(--cyan)">Expert</b></span></div>
+          <div class="row-btn" style="margin-top:10px">
+            <button class="mini" id="bgLight">Fondo claro</button><button class="mini" id="bgDark">Fondo oscuro</button><button class="mini" id="bgChecker">Transparente</button>
+          </div>
+          <div class="dz" id="logoDz" tabindex="0" role="button" style="margin-top:14px"><b>Sube tu logo (PNG / SVG / JPG / WebP)</b><p>Se aplica a la cabecera y al pie</p></div>
+          <input type="file" id="logoFile" hidden accept="image/*">
+          <div class="grid2" style="margin-top:16px">
+            <div class="field"><label>Tamaño: <b id="logoSizeOut">42</b> px</label><input type="range" id="logoSize" min="28" max="76" value="42" style="width:100%;accent-color:var(--mag)"></div>
+            <div class="field"><label>Forma</label><select id="logoShape"><option value="rounded">Esquinas redondeadas</option><option value="circle">Círculo</option><option value="square">Cuadrado</option></select></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Quitar fondo: tolerancia <b id="tolOut">18</b></label><input type="range" id="logoTol" min="0" max="60" value="18" style="width:100%;accent-color:var(--mag)"></div>
+            <div class="field"><label>Color de fondo a eliminar</label><input type="color" id="logoBg" value="#1a1a1a" style="width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer"></div>
+          </div>
+          <div class="row-btn">
+            <button class="mini" id="logoRmBg">✂ Quitar fondo</button>
+            <button class="mini go" id="logoApply">✓ Aplicar y guardar</button>
+            <button class="mini danger" id="logoReset">↺ Logo original</button>
+          </div>
+          <p class="hint" id="logoHint"></p>
+        </div>
+      </div>
+
+      <div class="adm-pane" data-pane="lib">
+        <div class="locked" data-lock><b>🔒 Zona protegida</b><p>Entra en «Acceso» para gestionar la biblioteca.</p></div>
+        <div data-body style="display:none">
           <div class="dz" id="dz" tabindex="0" role="button"><b>Arrastra fotos aquí o haz clic para subir varias</b><p>JPG · PNG · WebP · SVG — se optimizan solas (máx. 1400 px)</p></div>
           <input type="file" id="files" hidden multiple accept="image/*">
           <div class="row-btn">
@@ -550,40 +591,57 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
             <button class="mini" id="recover">🛟 Recuperar del panel anterior</button>
           </div>
           <p class="subhead">Huecos de la web</p>
-          <p class="hint">Asigna aquí la portada, el equipo, el banner, cada servicio y cada foto de la galería. Se ve al instante.</p>
           <div class="slotwrap" id="slotWrap"></div>
           <p class="subhead">Biblioteca</p>
           <div class="lib" id="lib"></div>
           <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos para asignarlas.</div>
           <p class="hint" id="libStat"></p>
-          <div class="note">Para que las vean <b>todos los móviles y visitantes</b>: pestaña <b>🔐 Acceso</b> → «Publicar todo en la web». Si Supabase fallara, en <b>⬇ Exportar</b> tienes un index.html con las fotos dentro.</div>
+          <div class="note">Los cambios se ven al instante aquí. Para que los vean <b>todos los móviles</b>: «Acceso» → <b>☁ Publicar todo en la web</b>.</div>
         </div>
       </div>
 
-      <div class="adm-pane" data-pane="logo">
-        <div class="locked" id="logoLock"><b>🔒 Zona protegida</b><p>Entra en la pestaña «Acceso» para cambiar el logo.</p></div>
-        <div id="logoBody" style="display:none">
-          <div class="dz" id="logoDz" tabindex="0" role="button"><b>Sube tu logo (PNG / SVG / JPG)</b><p>Se aplica a la cabecera y al pie</p></div>
-          <input type="file" id="logoFile" hidden accept="image/*">
-          <div class="grid2" style="margin-top:16px">
-            <div class="field"><label>Tamaño del logo: <b id="logoSizeOut">42</b> px</label><input type="range" id="logoSize" min="28" max="72" value="42" style="width:100%;accent-color:var(--mag)"></div>
-            <div class="field"><label>Forma</label><select id="logoShape"><option value="rounded">Esquinas redondeadas</option><option value="circle">Círculo</option><option value="square">Cuadrado</option></select></div>
+      <div class="adm-pane" data-pane="ext">
+        <div class="locked" data-lock><b>🔒 Zona protegida</b><p>Entra en «Acceso» para crear servicios y proyectos extra.</p></div>
+        <div data-body style="display:none">
+          <p class="hint">Añade servicios y proyectos nuevos. Se colocan al final de cada sección con su propia foto y su propio pop-up.</p>
+          <p class="subhead">Servicios adicionales</p>
+          <div id="xSvc"></div>
+          <div class="row-btn"><button class="mini go" id="addSvc">＋ Añadir servicio</button></div>
+          <p class="subhead">Proyectos adicionales (galería)</p>
+          <div id="xGal"></div>
+          <div class="row-btn"><button class="mini go" id="addGal">＋ Añadir proyecto</button><button class="mini cloud" id="saveExt">💾 Guardar y publicar extras</button></div>
+          <input type="file" id="xFile" hidden accept="image/*">
+          <p class="hint" id="extHint"></p>
+        </div>
+      </div>
+
+      <div class="adm-pane" data-pane="pop">
+        <div class="locked" data-lock><b>🔒 Zona protegida</b><p>Entra en «Acceso» para editar los pop-ups.</p></div>
+        <div data-body style="display:none">
+          <p class="hint">Edita la descripción y las viñetas del pop-up que se abre al pulsar un servicio.</p>
+          <div class="field" style="margin-top:14px"><label>Servicio</label><select id="popSel"></select></div>
+          <div class="field"><label>Descripción del pop-up</label><textarea id="popDesc" rows="4"></textarea></div>
+          <div class="field"><label>Viñetas (una por línea)</label><textarea id="popBul" rows="5"></textarea></div>
+          <div class="row-btn">
+            <button class="mini" id="popPreview">👁 Ver pop-up</button>
+            <button class="mini" id="popRestore">↺ Texto original</button>
+            <button class="mini cloud" id="popSave">💾 Guardar y publicar pop-up</button>
           </div>
-          <div class="row-btn"><button class="mini go" id="logoApply">✓ Aplicar logo</button><button class="mini danger" id="logoReset">↺ Volver al logo original</button></div>
-          <p class="hint" id="logoHint"></p>
+          <p class="hint" id="popHint"></p>
         </div>
       </div>
 
       <div class="adm-pane" data-pane="exp">
-        <p class="hint">Descarga una copia de la web con <b>todas las imágenes incrustadas</b>. Súbela como <code>index.html</code> a tu hosting: las fotos se verán en móvil y en cualquier visitante, sin depender de Supabase.</p>
+        <p class="hint">Descarga la web con <b>imágenes, logo, extras y pop-ups incrustados</b>. Súbela como <code>index.html</code>: se verá todo en cualquier móvil sin depender de Supabase.</p>
         <div class="row-btn">
-          <button class="mini go" id="expHtml">⬇ Descargar index.html con imágenes</button>
+          <button class="mini go" id="expHtml">⬇ Descargar index.html completo</button>
           <button class="mini" id="expJson">⤓ Copia de seguridad (.json)</button>
           <button class="mini" id="impJson">⤒ Restaurar copia</button>
           <input type="file" id="impFile" hidden accept="application/json,.json">
         </div>
         <p class="hint" id="expHint"></p>
       </div>
+
     </div>
   </div>
 </div>
@@ -631,10 +689,10 @@ const waLink=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 
 const T={
-fr:{"nav.home":"Accueil","nav.services":"Services","nav.gallery":"Galerie","nav.about":"À propos","nav.contact":"Contact","cta.quote":"Demander un devis","cta.free":"Devis gratuit","cta.services":"Voir nos services","hero.tag":"Experts en plâtre et staff","hero.title":"L'art du plâtre <em>et du staff</em> à Tétouan et Casablanca","hero.sub":"Moulures classiques, faux plafonds modernes, enduits décoratifs et ravalement de façades. Un savoir-faire marocain d'exception, des délais tenus.","hero.badge":"Plus de 15 ans d'expérience","hero.badgeSub":"Artisans qualifiés au Maroc","fact.projects":"Projets livrés","fact.years":"Ans d'expérience","fact.langs":"Langues parlées","fact.free":"Devis gratuit","svc.tag":"Nos services","svc.title":"Tout ce dont votre projet de plâtre a besoin","svc.sub":"Cliquez sur un service pour voir le détail et demander un devis.","svc.more":"Voir le détail →","gal.tag":"Galerie","gal.title":"Nos réalisations","gal.sub":"Une sélection de chantiers livrés par notre équipe.","gal.ph":"Photo à venir","about.tag":"À propos de nous","about.title":"Une équipe qui sculpte avec précision et confiance","about.ph":"Passion et précision","about.p1":"Entreprise marocaine spécialisée dans le plâtre et le staff pour maisons, bureaux et commerces à Tétouan, Casablanca et leurs régions.","about.p2":"Matériaux de qualité, devis clairs et une équipe formée pour livrer un résultat impeccable, dans les délais annoncés.","mat.title":"Des matériaux de qualité, des résultats qui durent","mat.sub":"Plâtre et staff de premières marques pour un rendu uniforme, net et durable.","ct.tag":"Contact","ct.title":"Parlons de votre projet","ct.sub":"Réponse rapide par WhatsApp ou via ce formulaire.","ct.address":"Adresse","ct.phone":"Téléphone","f.name":"Nom complet","f.phone":"Téléphone","f.service":"Service souhaité","f.message":"Message","f.send":"Envoyer le message","f.hint":"Votre message s'ouvre dans WhatsApp, pré-rempli.","f.any":"Autre / je ne sais pas encore","foot.desc":"Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan et Casablanca.","foot.links":"Liens","foot.rights":"Tous droits réservés.","foot.pro":"Espace professionnel","modal.cta":"Demander un devis pour ce service","wa.hi":"Bonjour, je vous contacte depuis le site Plâtre Expert.","wa.quote":"Bonjour, je souhaite un devis gratuit.","wa.svc":"Bonjour, je souhaite un devis pour le service : ","pwa.t":"Installez Plâtre Expert","pwa.s":"Accès rapide depuis votre écran d'accueil.","pwa.b":"Installer","pwa.ios":"Sur iPhone : partagez (⬆) puis « Sur l'écran d'accueil ».","a.title":"Assistant Plâtre Expert","a.sub":"En ligne · réponse immédiate","a.ph":"Écrivez votre message…","a.teaser":"Une question ? Un devis gratuit ? 👋","a.hello":"Bonjour 👋 Je peux vous informer sur nos services, nos tarifs et nos zones, ou préparer votre devis gratuit. Que souhaitez-vous ?","a.c1":"ℹ️ Nos services","a.c2":"💰 Tarifs & devis","a.c3":"📍 Zones","a.c4":"🕒 Horaires","a.c5":"📝 Demander un devis","a.c6":"👤 Parler à un humain","a.services":"Nous réalisons : plâtre traditionnel, staff & moulures, faux plafonds, enduits décoratifs, cloisons, corniches, rosaces, isolation et ravalement de façades.","a.prices":"Le devis est 100 % gratuit et sans engagement ✅ Le prix dépend de la surface, de la finition et des matériaux. Après une visite ou vos photos, nous donnons un prix ferme sous 24 h.","a.zones":"Nous intervenons à Tétouan, Casablanca et dans tout le Maroc (Tanger, Rabat, Marrakech…). Déplacement et estimation gratuits.","a.hours":"Du lundi au samedi, 8 h – 19 h. Sur WhatsApp nous répondons 7 j/7, souvent en moins de 10 minutes.","a.human":"Vous pouvez joindre un artisan directement au +212 670 964 030 (appel ou WhatsApp), ou je prépare votre demande 👇","a.svc":"Parfait ! Quel service vous intéresse ?","a.city":"Dans quelle ville / quartier se trouve le chantier ?","a.name":"Merci ! Quel est votre nom ?","a.phone":"Merci {n} 🙏 Votre numéro de téléphone (WhatsApp de préférence) ?","a.msg":"Dernière étape : décrivez votre projet (surface, pièces, délai). Ou écrivez « skip ».","a.badphone":"Ce numéro semble incomplet 😅 Réécrivez-le avec l'indicatif, ex. +212 6…","a.sum":"✅ Demande prête :\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nComment l'envoyer ?","a.wa":"📤 Envoyer sur WhatsApp","a.mail":"✉️ Par email","a.edit":"↺ Modifier","a.sent":"C'est envoyé 🙏 Un artisan vous répond très vite. Autre chose ?","a.thanks":"Avec plaisir 🙏","a.fallback":"Je n'ai pas bien compris 🤔 Voici ce que je peux faire :","a.back":["ℹ️ Nos services","💰 Tarifs & devis","📝 Demander un devis","👤 Parler à un humain"],"a.body":"Bonjour, voici ma demande depuis le site :\n\n👤 Nom : {name}\n📞 Tél : {phone}\n🛠 Service : {service}\n📍 Ville : {city}\n📝 Projet : {msg}","a.subject":"Demande de devis – Plâtre Expert"},
-es:{"nav.home":"Inicio","nav.services":"Servicios","nav.gallery":"Galería","nav.about":"Nosotros","nav.contact":"Contacto","cta.quote":"Pide tu presupuesto","cta.free":"Presupuesto gratis","cta.services":"Ver servicios","hero.tag":"Expertos en yeso y escayola","hero.title":"El arte del yeso <em>y la escayola</em> en Tetuán y Casablanca","hero.sub":"Molduras clásicas, falsos techos modernos, enlucidos decorativos y rehabilitación de fachadas. Saber hacer marroquí de excepción y plazos cumplidos.","hero.badge":"Más de 15 años de experiencia","hero.badgeSub":"Artesanos cualificados en Marruecos","fact.projects":"Proyectos entregados","fact.years":"Años de experiencia","fact.langs":"Idiomas de atención","fact.free":"Presupuesto gratis","svc.tag":"Nuestros servicios","svc.title":"Todo lo que tu proyecto de yeso necesita","svc.sub":"Haz clic en un servicio para ver el detalle y pedir presupuesto.","svc.more":"Ver detalle →","gal.tag":"Galería","gal.title":"Nuestros trabajos","gal.sub":"Una muestra de obras entregadas por nuestro equipo.","gal.ph":"Foto próximamente","about.tag":"Sobre nosotros","about.title":"Un equipo que esculpe con precisión y confianza","about.ph":"Pasión y precisión","about.p1":"Empresa marroquí especializada en yeso y escayola para casas, oficinas y comercios en Tetuán, Casablanca y alrededores.","about.p2":"Materiales de calidad, presupuestos claros y un equipo formado para dejar tu espacio impecable, en el plazo acordado.","mat.title":"Materiales de calidad, resultados que duran","mat.sub":"Yeso y escayola de primeras marcas para un acabado uniforme, limpio y duradero.","ct.tag":"Contacto","ct.title":"Hablemos de tu proyecto","ct.sub":"Respondemos rápido por WhatsApp o con este formulario.","ct.address":"Dirección","ct.phone":"Teléfono","f.name":"Nombre completo","f.phone":"Teléfono","f.service":"Servicio deseado","f.message":"Mensaje","f.send":"Enviar mensaje","f.hint":"Tu mensaje se abre en WhatsApp, ya rellenado.","f.any":"Otro / aún no lo sé","foot.desc":"Expertos en yeso, escayola, molduras, falsos techos y enlucidos decorativos en Tetuán y Casablanca.","foot.links":"Enlaces","foot.rights":"Todos los derechos reservados.","foot.pro":"Área profesional","modal.cta":"Pedir presupuesto para este servicio","wa.hi":"Hola, les contacto desde la web Plâtre Expert.","wa.quote":"Hola, quiero un presupuesto gratis.","wa.svc":"Hola, quiero un presupuesto para el servicio: ","pwa.t":"Instala Plâtre Expert","pwa.s":"Acceso rápido desde tu pantalla de inicio.","pwa.b":"Instalar","pwa.ios":"En iPhone: comparte (⬆) y elige «En pantalla de inicio».","a.title":"Asistente Plâtre Expert","a.sub":"En línea · respuesta inmediata","a.ph":"Escribe tu mensaje…","a.teaser":"¿Una duda? ¿Presupuesto gratis? 👋","a.hello":"Hola 👋 Puedo informarte de servicios, precios y zonas, o preparar tu presupuesto gratis. ¿Qué necesitas?","a.c1":"ℹ️ Nuestros servicios","a.c2":"💰 Precios y presupuesto","a.c3":"📍 Zonas","a.c4":"🕒 Horarios","a.c5":"📝 Pedir presupuesto","a.c6":"👤 Hablar con una persona","a.services":"Realizamos: yeso tradicional, escayola y molduras, falsos techos, enlucidos decorativos, tabiques, cornisas, rosetones, aislamiento y rehabilitación de fachadas.","a.prices":"El presupuesto es 100 % gratis y sin compromiso ✅ El precio depende de la superficie, el acabado y los materiales. Con una visita o tus fotos, damos precio cerrado en 24 h.","a.zones":"Trabajamos en Tetuán, Casablanca y todo Marruecos (Tánger, Rabat, Marrakech…). Visita y estimación gratuitas.","a.hours":"De lunes a sábado, 8:00 – 19:00. Por WhatsApp respondemos los 7 días, normalmente en menos de 10 minutos.","a.human":"Puedes hablar con un artesano en el +212 670 964 030 (llamada o WhatsApp), o preparo tu solicitud 👇","a.svc":"¡Perfecto! ¿Qué servicio te interesa?","a.city":"¿En qué ciudad / barrio está la obra?","a.name":"¡Gracias! ¿Cuál es tu nombre?","a.phone":"Gracias {n} 🙏 ¿Tu teléfono (mejor WhatsApp)?","a.msg":"Último paso: describe tu proyecto (superficie, estancias, plazo). O escribe «skip».","a.badphone":"Ese número parece incompleto 😅 Escríbelo con prefijo, ej. +212 6…","a.sum":"✅ Solicitud lista:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\n¿Cómo la enviamos?","a.wa":"📤 Enviar por WhatsApp","a.mail":"✉️ Por email","a.edit":"↺ Modificar","a.sent":"Enviado 🙏 Un artesano te responde enseguida. ¿Algo más?","a.thanks":"¡Un placer 🙏!","a.fallback":"No te he entendido bien 🤔 Esto es lo que puedo hacer:","a.back":["ℹ️ Nuestros servicios","💰 Precios y presupuesto","📝 Pedir presupuesto","👤 Hablar con una persona"],"a.body":"Hola, esta es mi solicitud desde la web:\n\n👤 Nombre: {name}\n📞 Tel: {phone}\n🛠 Servicio: {service}\n📍 Ciudad: {city}\n📝 Proyecto: {msg}","a.subject":"Solicitud de presupuesto – Plâtre Expert"},
-en:{"nav.home":"Home","nav.services":"Services","nav.gallery":"Gallery","nav.about":"About","nav.contact":"Contact","cta.quote":"Request a quote","cta.free":"Free quote","cta.services":"View services","hero.tag":"Plaster & staff experts","hero.title":"The art of plaster <em>and staff</em> in Tetouan and Casablanca","hero.sub":"Classic moldings, modern false ceilings, decorative finishes and facade renovation. Exceptional Moroccan craftsmanship, deadlines kept.","hero.badge":"15+ years of experience","hero.badgeSub":"Qualified artisans in Morocco","fact.projects":"Projects delivered","fact.years":"Years of experience","fact.langs":"Languages spoken","fact.free":"Free quote","svc.tag":"Our services","svc.title":"Everything your plaster project needs","svc.sub":"Click a service to see details and request a quote.","svc.more":"See details →","gal.tag":"Gallery","gal.title":"Our projects","gal.sub":"A selection of sites delivered by our team.","gal.ph":"Photo coming soon","about.tag":"About us","about.title":"A team that sculpts with precision and confidence","about.ph":"Passion and precision","about.p1":"Moroccan company specialised in plaster and staff work for homes, offices and shops in Tetouan, Casablanca and surrounding areas.","about.p2":"Quality materials, clear quotes and a trained team delivering flawless results within the agreed deadline.","mat.title":"Quality materials, lasting results","mat.sub":"Leading-brand plaster and staff for a uniform, crisp and durable finish.","ct.tag":"Contact","ct.title":"Let's talk about your project","ct.sub":"Fast reply via WhatsApp or this form.","ct.address":"Address","ct.phone":"Phone","f.name":"Full name","f.phone":"Phone","f.service":"Desired service","f.message":"Message","f.send":"Send message","f.hint":"Your message opens in WhatsApp, pre-filled.","f.any":"Other / not sure yet","foot.desc":"Experts in plaster, staff, moldings, false ceilings and decorative finishes in Tetouan and Casablanca.","foot.links":"Links","foot.rights":"All rights reserved.","foot.pro":"Professional area","modal.cta":"Request a quote for this service","wa.hi":"Hello, I'm contacting you from the Plâtre Expert website.","wa.quote":"Hello, I'd like a free quote.","wa.svc":"Hello, I'd like a quote for the service: ","pwa.t":"Install Plâtre Expert","pwa.s":"Quick access from your home screen.","pwa.b":"Install","pwa.ios":"On iPhone: tap share (⬆) then «Add to Home Screen».","a.title":"Plâtre Expert Assistant","a.sub":"Online · instant reply","a.ph":"Type your message…","a.teaser":"A question? A free quote? 👋","a.hello":"Hello 👋 I can tell you about our services, pricing and areas, or prepare your free quote. What do you need?","a.c1":"ℹ️ Our services","a.c2":"💰 Pricing & quote","a.c3":"📍 Areas","a.c4":"🕒 Opening hours","a.c5":"📝 Request a quote","a.c6":"👤 Talk to a human","a.services":"We handle: traditional plaster, staff & moldings, false ceilings, decorative finishes, partitions, cornices, rosettes, insulation and facade renovation.","a.prices":"Quotes are 100% free with no commitment ✅ Price depends on surface, finish and materials. After a visit or your photos we give a firm price within 24h.","a.zones":"We work in Tetouan, Casablanca and across Morocco (Tangier, Rabat, Marrakech…). Free visit and estimate.","a.hours":"Monday to Saturday, 8am – 7pm. On WhatsApp we reply 7 days a week, usually within 10 minutes.","a.human":"You can reach an artisan on +212 670 964 030 (call or WhatsApp), or I'll prepare your request 👇","a.svc":"Great! Which service are you interested in?","a.city":"Which city / area is the site in?","a.name":"Thanks! What's your name?","a.phone":"Thanks {n} 🙏 Your phone number (WhatsApp preferred)?","a.msg":"Last step: describe your project (surface, rooms, deadline). Or type “skip”.","a.badphone":"That number looks incomplete 😅 Rewrite it with the country code, e.g. +212 6…","a.sum":"✅ Request ready:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nHow shall we send it?","a.wa":"📤 Send on WhatsApp","a.mail":"✉️ By email","a.edit":"↺ Edit","a.sent":"Sent 🙏 An artisan will reply shortly. Anything else?","a.thanks":"My pleasure 🙏","a.fallback":"I didn't quite get that 🤔 Here's what I can do:","a.back":["ℹ️ Our services","💰 Pricing & quote","📝 Request a quote","👤 Talk to a human"],"a.body":"Hello, here is my request from the website:\n\n👤 Name: {name}\n📞 Phone: {phone}\n🛠 Service: {service}\n📍 City: {city}\n📝 Project: {msg}","a.subject":"Quote request – Plâtre Expert"},
-ar:{"nav.home":"الرئيسية","nav.services":"الخدمات","nav.gallery":"المعرض","nav.about":"من نحن","nav.contact":"اتصل بنا","cta.quote":"اطلب عرض سعر","cta.free":"عرض سعر مجاني","cta.services":"شاهد خدماتنا","hero.tag":"خبراء الجبس والإسكايولا","hero.title":"فن الجبس <em>والإسكايولا</em> في تطوان والدار البيضاء","hero.sub":"قوالب كلاسيكية، أسقف مستعارة عصرية، طلاءات زخرفية وترميم الواجهات. حرفية مغربية استثنائية والتزام بالمواعيد.","hero.badge":"أكثر من 15 سنة خبرة","hero.badgeSub":"حرفيون مؤهلون في المغرب","fact.projects":"مشاريع منجزة","fact.years":"سنوات خبرة","fact.langs":"لغات التواصل","fact.free":"عرض سعر مجاني","svc.tag":"خدماتنا","svc.title":"كل ما يحتاجه مشروعك من الجبس","svc.sub":"انقر على خدمة لرؤية التفاصيل وطلب عرض سعر.","svc.more":"التفاصيل ←","gal.tag":"المعرض","gal.title":"أعمالنا","gal.sub":"نماذج من المشاريع التي أنجزها فريقنا.","gal.ph":"صورة قريبا","about.tag":"من نحن","about.title":"فريق ينحت بدقة وثقة","about.ph":"شغف ودقة","about.p1":"شركة مغربية متخصصة في الجبس والإسكايولا للمنازل والمكاتب والمحلات في تطوان والدار البيضاء والنواحي.","about.p2":"مواد عالية الجودة، عروض أسعار واضحة وفريق مدرب لتسليم نتيجة متقنة داخل الأجل المتفق عليه.","mat.title":"مواد عالية الجودة، نتائج تدوم","mat.sub":"جبس وإسكايولا من أفضل العلامات لتشطيب موحد ونظيف يدوم طويلا.","ct.tag":"اتصل بنا","ct.title":"لنتحدث عن مشروعك","ct.sub":"رد سريع عبر واتساب أو هذه الاستمارة.","ct.address":"العنوان","ct.phone":"الهاتف","f.name":"الاسم الكامل","f.phone":"الهاتف","f.service":"الخدمة المطلوبة","f.message":"الرسالة","f.send":"إرسال الرسالة","f.hint":"ستفتح رسالتك في واتساب جاهزة.","f.any":"أخرى / لم أقرر بعد","foot.desc":"خبراء الجبس والإسكايولا والقوالب والأسقف المستعارة والطلاءات الزخرفية بتطوان والدار البيضاء.","foot.links":"روابط","foot.rights":"جميع الحقوق محفوظة.","foot.pro":"فضاء المحترفين","modal.cta":"اطلب عرض سعر لهذه الخدمة","wa.hi":"مرحبا، أتواصل معكم من موقع Plâtre Expert.","wa.quote":"مرحبا، أريد عرض سعر مجاني.","wa.svc":"مرحبا، أريد عرض سعر لخدمة: ","pwa.t":"ثبّت Plâtre Expert","pwa.s":"وصول سريع من شاشتك الرئيسية.","pwa.b":"تثبيت","pwa.ios":"على آيفون: شارك (⬆) ثم «على الشاشة الرئيسية».","a.title":"مساعد Plâtre Expert","a.sub":"متصل · رد فوري","a.ph":"اكتب رسالتك…","a.teaser":"سؤال؟ عرض سعر مجاني؟ 👋","a.hello":"مرحبا 👋 يمكنني إعلامك بخدماتنا وأسعارنا ومناطق عملنا، أو تحضير عرض سعر مجاني. ماذا تحتاج؟","a.c1":"ℹ️ خدماتنا","a.c2":"💰 الأسعار وعرض السعر","a.c3":"📍 المناطق","a.c4":"🕒 أوقات العمل","a.c5":"📝 طلب عرض سعر","a.c6":"👤 التحدث مع شخص","a.services":"ننجز: الجبس التقليدي، الإسكايولا والقوالب، الأسقف المستعارة، الطلاءات الزخرفية، الفواصل، الكورنيش، الزخارف، العزل وترميم الواجهات.","a.prices":"عرض السعر مجاني 100٪ وبدون التزام ✅ السعر حسب المساحة والتشطيب والمواد. بعد زيارة أو صورك نعطي سعرا نهائيا خلال 24 ساعة.","a.zones":"نعمل في تطوان والدار البيضاء وكل المغرب (طنجة، الرباط، مراكش…). الزيارة والتقدير مجانيان.","a.hours":"من الاثنين إلى السبت، 8:00 – 19:00. على واتساب نرد طوال الأسبوع، غالبا في أقل من 10 دقائق.","a.human":"يمكنك الاتصال بحرفي على 030 964 670 212+ (اتصال أو واتساب)، أو أحضر طلبك 👇","a.svc":"ممتاز! أي خدمة تهمك؟","a.city":"في أي مدينة / حي يقع المشروع؟","a.name":"شكرا! ما اسمك؟","a.phone":"شكرا {n} 🙏 رقم هاتفك (يفضل واتساب)؟","a.msg":"الخطوة الأخيرة: صف مشروعك (المساحة، الغرف، الأجل). أو اكتب «skip».","a.badphone":"يبدو الرقم غير كامل 😅 أعد كتابته مع المفتاح، مثلا 212+…","a.sum":"✅ الطلب جاهز:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nكيف نرسله؟","a.wa":"📤 إرسال عبر واتساب","a.mail":"✉️ بالبريد","a.edit":"↺ تعديل","a.sent":"تم الإرسال 🙏 سيرد عليك حرفي قريبا. شيء آخر؟","a.thanks":"بكل سرور 🙏","a.fallback":"لم أفهم جيدا 🤔 هذا ما أستطيع فعله:","a.back":["ℹ️ خدماتنا","💰 الأسعار","📝 طلب عرض سعر","👤 التحدث مع شخص"],"a.body":"مرحبا، هذا طلبي من الموقع:\n\n👤 الاسم: {name}\n📞 الهاتف: {phone}\n🛠 الخدمة: {service}\n📍 المدينة: {city}\n📝 المشروع: {msg}","a.subject":"طلب عرض سعر – Plâtre Expert"}
+fr:{"nav.home":"Accueil","nav.services":"Services","nav.gallery":"Galerie","nav.about":"À propos","nav.contact":"Contact","cta.quote":"Demander un devis","cta.free":"Devis gratuit","cta.services":"Voir nos services","hero.tag":"Experts en plâtre et staff","hero.title":"L'art du plâtre <em>et du staff</em> à Tétouan et Casablanca","hero.sub":"Moulures classiques, faux plafonds modernes, enduits décoratifs et ravalement de façades. Un savoir-faire marocain d'exception, des délais tenus.","hero.badge":"Plus de 15 ans d'expérience","hero.badgeSub":"Artisans qualifiés au Maroc","fact.projects":"Projets livrés","fact.years":"Ans d'expérience","fact.langs":"Langues parlées","fact.free":"Devis gratuit","svc.tag":"Nos services","svc.title":"Tout ce dont votre projet de plâtre a besoin","svc.sub":"Cliquez sur un service pour voir le détail et demander un devis.","svc.more":"Voir le détail →","svc.new":"Nouveau","gal.tag":"Galerie","gal.title":"Nos réalisations","gal.sub":"Une sélection de chantiers livrés par notre équipe.","gal.ph":"Photo à venir","about.tag":"À propos de nous","about.title":"Une équipe qui sculpte avec précision et confiance","about.ph":"Passion et précision","about.p1":"Entreprise marocaine spécialisée dans le plâtre et le staff pour maisons, bureaux et commerces à Tétouan, Casablanca et leurs régions.","about.p2":"Matériaux de qualité, devis clairs et une équipe formée pour livrer un résultat impeccable, dans les délais annoncés.","mat.title":"Des matériaux de qualité, des résultats qui durent","mat.sub":"Plâtre et staff de premières marques pour un rendu uniforme, net et durable.","ct.tag":"Contact","ct.title":"Parlons de votre projet","ct.sub":"Réponse rapide par WhatsApp ou via ce formulaire.","ct.address":"Adresse","ct.phone":"Téléphone","f.name":"Nom complet","f.phone":"Téléphone","f.service":"Service souhaité","f.message":"Message","f.send":"Envoyer le message","f.hint":"Votre message s'ouvre dans WhatsApp, pré-rempli.","f.any":"Autre / je ne sais pas encore","foot.desc":"Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan et Casablanca.","foot.links":"Liens","foot.rights":"Tous droits réservés.","foot.pro":"Espace professionnel","modal.cta":"Demander un devis pour ce service","wa.hi":"Bonjour, je vous contacte depuis le site Plâtre Expert.","wa.quote":"Bonjour, je souhaite un devis gratuit.","wa.svc":"Bonjour, je souhaite un devis pour le service : ","pwa.t":"Installez Plâtre Expert","pwa.s":"Accès rapide depuis votre écran d'accueil.","pwa.b":"Installer","pwa.ios":"Sur iPhone : partagez (⬆) puis « Sur l'écran d'accueil ».","a.title":"Assistant Plâtre Expert","a.sub":"En ligne · réponse immédiate","a.ph":"Écrivez votre message…","a.teaser":"Une question ? Un devis gratuit ? 👋","a.hello":"Bonjour 👋 Je peux vous informer sur nos services, nos tarifs et nos zones, ou préparer votre devis gratuit. Que souhaitez-vous ?","a.c1":"ℹ️ Nos services","a.c2":"💰 Tarifs & devis","a.c3":"📍 Zones","a.c4":"🕒 Horaires","a.c5":"📝 Demander un devis","a.c6":"👤 Parler à un humain","a.services":"Nous réalisons : plâtre traditionnel, staff & moulures, faux plafonds, enduits décoratifs, cloisons, corniches, rosaces, isolation et ravalement de façades.","a.prices":"Le devis est 100 % gratuit et sans engagement ✅ Le prix dépend de la surface, de la finition et des matériaux. Après une visite ou vos photos, nous donnons un prix ferme sous 24 h.","a.zones":"Nous intervenons à Tétouan, Casablanca et dans tout le Maroc (Tanger, Rabat, Marrakech…). Déplacement et estimation gratuits.","a.hours":"Du lundi au samedi, 8 h – 19 h. Sur WhatsApp nous répondons 7 j/7, souvent en moins de 10 minutes.","a.human":"Vous pouvez joindre un artisan directement au +212 670 964 030 (appel ou WhatsApp), ou je prépare votre demande 👇","a.svc":"Parfait ! Quel service vous intéresse ?","a.city":"Dans quelle ville / quartier se trouve le chantier ?","a.name":"Merci ! Quel est votre nom ?","a.phone":"Merci {n} 🙏 Votre numéro de téléphone (WhatsApp de préférence) ?","a.msg":"Dernière étape : décrivez votre projet (surface, pièces, délai). Ou écrivez « skip ».","a.badphone":"Ce numéro semble incomplet 😅 Réécrivez-le avec l'indicatif, ex. +212 6…","a.sum":"✅ Demande prête :\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nComment l'envoyer ?","a.wa":"📤 Envoyer sur WhatsApp","a.mail":"✉️ Par email","a.edit":"↺ Modifier","a.sent":"C'est envoyé 🙏 Un artisan vous répond très vite. Autre chose ?","a.thanks":"Avec plaisir 🙏","a.fallback":"Je n'ai pas bien compris 🤔 Voici ce que je peux faire :","a.back":["ℹ️ Nos services","💰 Tarifs & devis","📝 Demander un devis","👤 Parler à un humain"],"a.body":"Bonjour, voici ma demande depuis le site :\n\n👤 Nom : {name}\n📞 Tél : {phone}\n🛠 Service : {service}\n📍 Ville : {city}\n📝 Projet : {msg}","a.subject":"Demande de devis – Plâtre Expert"},
+es:{"nav.home":"Inicio","nav.services":"Servicios","nav.gallery":"Galería","nav.about":"Nosotros","nav.contact":"Contacto","cta.quote":"Pide tu presupuesto","cta.free":"Presupuesto gratis","cta.services":"Ver servicios","hero.tag":"Expertos en yeso y escayola","hero.title":"El arte del yeso <em>y la escayola</em> en Tetuán y Casablanca","hero.sub":"Molduras clásicas, falsos techos modernos, enlucidos decorativos y rehabilitación de fachadas. Saber hacer marroquí de excepción y plazos cumplidos.","hero.badge":"Más de 15 años de experiencia","hero.badgeSub":"Artesanos cualificados en Marruecos","fact.projects":"Proyectos entregados","fact.years":"Años de experiencia","fact.langs":"Idiomas de atención","fact.free":"Presupuesto gratis","svc.tag":"Nuestros servicios","svc.title":"Todo lo que tu proyecto de yeso necesita","svc.sub":"Haz clic en un servicio para ver el detalle y pedir presupuesto.","svc.more":"Ver detalle →","svc.new":"Nuevo","gal.tag":"Galería","gal.title":"Nuestros trabajos","gal.sub":"Una muestra de obras entregadas por nuestro equipo.","gal.ph":"Foto próximamente","about.tag":"Sobre nosotros","about.title":"Un equipo que esculpe con precisión y confianza","about.ph":"Pasión y precisión","about.p1":"Empresa marroquí especializada en yeso y escayola para casas, oficinas y comercios en Tetuán, Casablanca y alrededores.","about.p2":"Materiales de calidad, presupuestos claros y un equipo formado para dejar tu espacio impecable, en el plazo acordado.","mat.title":"Materiales de calidad, resultados que duran","mat.sub":"Yeso y escayola de primeras marcas para un acabado uniforme, limpio y duradero.","ct.tag":"Contacto","ct.title":"Hablemos de tu proyecto","ct.sub":"Respondemos rápido por WhatsApp o con este formulario.","ct.address":"Dirección","ct.phone":"Teléfono","f.name":"Nombre completo","f.phone":"Teléfono","f.service":"Servicio deseado","f.message":"Mensaje","f.send":"Enviar mensaje","f.hint":"Tu mensaje se abre en WhatsApp, ya rellenado.","f.any":"Otro / aún no lo sé","foot.desc":"Expertos en yeso, escayola, molduras, falsos techos y enlucidos decorativos en Tetuán y Casablanca.","foot.links":"Enlaces","foot.rights":"Todos los derechos reservados.","foot.pro":"Área profesional","modal.cta":"Pedir presupuesto para este servicio","wa.hi":"Hola, les contacto desde la web Plâtre Expert.","wa.quote":"Hola, quiero un presupuesto gratis.","wa.svc":"Hola, quiero un presupuesto para el servicio: ","pwa.t":"Instala Plâtre Expert","pwa.s":"Acceso rápido desde tu pantalla de inicio.","pwa.b":"Instalar","pwa.ios":"En iPhone: comparte (⬆) y elige «En pantalla de inicio».","a.title":"Asistente Plâtre Expert","a.sub":"En línea · respuesta inmediata","a.ph":"Escribe tu mensaje…","a.teaser":"¿Una duda? ¿Presupuesto gratis? 👋","a.hello":"Hola 👋 Puedo informarte de servicios, precios y zonas, o preparar tu presupuesto gratis. ¿Qué necesitas?","a.c1":"ℹ️ Nuestros servicios","a.c2":"💰 Precios y presupuesto","a.c3":"📍 Zonas","a.c4":"🕒 Horarios","a.c5":"📝 Pedir presupuesto","a.c6":"👤 Hablar con una persona","a.services":"Realizamos: yeso tradicional, escayola y molduras, falsos techos, enlucidos decorativos, tabiques, cornisas, rosetones, aislamiento y rehabilitación de fachadas.","a.prices":"El presupuesto es 100 % gratis y sin compromiso ✅ El precio depende de la superficie, el acabado y los materiales. Con una visita o tus fotos, damos precio cerrado en 24 h.","a.zones":"Trabajamos en Tetuán, Casablanca y todo Marruecos (Tánger, Rabat, Marrakech…). Visita y estimación gratuitas.","a.hours":"De lunes a sábado, 8:00 – 19:00. Por WhatsApp respondemos los 7 días, normalmente en menos de 10 minutos.","a.human":"Puedes hablar con un artesano en el +212 670 964 030 (llamada o WhatsApp), o preparo tu solicitud 👇","a.svc":"¡Perfecto! ¿Qué servicio te interesa?","a.city":"¿En qué ciudad / barrio está la obra?","a.name":"¡Gracias! ¿Cuál es tu nombre?","a.phone":"Gracias {n} 🙏 ¿Tu teléfono (mejor WhatsApp)?","a.msg":"Último paso: describe tu proyecto (superficie, estancias, plazo). O escribe «skip».","a.badphone":"Ese número parece incompleto 😅 Escríbelo con prefijo, ej. +212 6…","a.sum":"✅ Solicitud lista:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\n¿Cómo la enviamos?","a.wa":"📤 Enviar por WhatsApp","a.mail":"✉️ Por email","a.edit":"↺ Modificar","a.sent":"Enviado 🙏 Un artesano te responde enseguida. ¿Algo más?","a.thanks":"¡Un placer 🙏!","a.fallback":"No te he entendido bien 🤔 Esto es lo que puedo hacer:","a.back":["ℹ️ Nuestros servicios","💰 Precios y presupuesto","📝 Pedir presupuesto","👤 Hablar con una persona"],"a.body":"Hola, esta es mi solicitud desde la web:\n\n👤 Nombre: {name}\n📞 Tel: {phone}\n🛠 Servicio: {service}\n📍 Ciudad: {city}\n📝 Proyecto: {msg}","a.subject":"Solicitud de presupuesto – Plâtre Expert"},
+en:{"nav.home":"Home","nav.services":"Services","nav.gallery":"Gallery","nav.about":"About","nav.contact":"Contact","cta.quote":"Request a quote","cta.free":"Free quote","cta.services":"View services","hero.tag":"Plaster & staff experts","hero.title":"The art of plaster <em>and staff</em> in Tetouan and Casablanca","hero.sub":"Classic moldings, modern false ceilings, decorative finishes and facade renovation. Exceptional Moroccan craftsmanship, deadlines kept.","hero.badge":"15+ years of experience","hero.badgeSub":"Qualified artisans in Morocco","fact.projects":"Projects delivered","fact.years":"Years of experience","fact.langs":"Languages spoken","fact.free":"Free quote","svc.tag":"Our services","svc.title":"Everything your plaster project needs","svc.sub":"Click a service to see details and request a quote.","svc.more":"See details →","svc.new":"New","gal.tag":"Gallery","gal.title":"Our projects","gal.sub":"A selection of sites delivered by our team.","gal.ph":"Photo coming soon","about.tag":"About us","about.title":"A team that sculpts with precision and confidence","about.ph":"Passion and precision","about.p1":"Moroccan company specialised in plaster and staff work for homes, offices and shops in Tetouan, Casablanca and surrounding areas.","about.p2":"Quality materials, clear quotes and a trained team delivering flawless results within the agreed deadline.","mat.title":"Quality materials, lasting results","mat.sub":"Leading-brand plaster and staff for a uniform, crisp and durable finish.","ct.tag":"Contact","ct.title":"Let's talk about your project","ct.sub":"Fast reply via WhatsApp or this form.","ct.address":"Address","ct.phone":"Phone","f.name":"Full name","f.phone":"Phone","f.service":"Desired service","f.message":"Message","f.send":"Send message","f.hint":"Your message opens in WhatsApp, pre-filled.","f.any":"Other / not sure yet","foot.desc":"Experts in plaster, staff, moldings, false ceilings and decorative finishes in Tetouan and Casablanca.","foot.links":"Links","foot.rights":"All rights reserved.","foot.pro":"Professional area","modal.cta":"Request a quote for this service","wa.hi":"Hello, I'm contacting you from the Plâtre Expert website.","wa.quote":"Hello, I'd like a free quote.","wa.svc":"Hello, I'd like a quote for the service: ","pwa.t":"Install Plâtre Expert","pwa.s":"Quick access from your home screen.","pwa.b":"Install","pwa.ios":"On iPhone: tap share (⬆) then «Add to Home Screen».","a.title":"Plâtre Expert Assistant","a.sub":"Online · instant reply","a.ph":"Type your message…","a.teaser":"A question? A free quote? 👋","a.hello":"Hello 👋 I can tell you about our services, pricing and areas, or prepare your free quote. What do you need?","a.c1":"ℹ️ Our services","a.c2":"💰 Pricing & quote","a.c3":"📍 Areas","a.c4":"🕒 Opening hours","a.c5":"📝 Request a quote","a.c6":"👤 Talk to a human","a.services":"We handle: traditional plaster, staff & moldings, false ceilings, decorative finishes, partitions, cornices, rosettes, insulation and facade renovation.","a.prices":"Quotes are 100% free with no commitment ✅ Price depends on surface, finish and materials. After a visit or your photos we give a firm price within 24h.","a.zones":"We work in Tetouan, Casablanca and across Morocco (Tangier, Rabat, Marrakech…). Free visit and estimate.","a.hours":"Monday to Saturday, 8am – 7pm. On WhatsApp we reply 7 days a week, usually within 10 minutes.","a.human":"You can reach an artisan on +212 670 964 030 (call or WhatsApp), or I'll prepare your request 👇","a.svc":"Great! Which service are you interested in?","a.city":"Which city / area is the site in?","a.name":"Thanks! What's your name?","a.phone":"Thanks {n} 🙏 Your phone number (WhatsApp preferred)?","a.msg":"Last step: describe your project (surface, rooms, deadline). Or type “skip”.","a.badphone":"That number looks incomplete 😅 Rewrite it with the country code, e.g. +212 6…","a.sum":"✅ Request ready:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nHow shall we send it?","a.wa":"📤 Send on WhatsApp","a.mail":"✉️ By email","a.edit":"↺ Edit","a.sent":"Sent 🙏 An artisan will reply shortly. Anything else?","a.thanks":"My pleasure 🙏","a.fallback":"I didn't quite get that 🤔 Here's what I can do:","a.back":["ℹ️ Our services","💰 Pricing & quote","📝 Request a quote","👤 Talk to a human"],"a.body":"Hello, here is my request from the website:\n\n👤 Name: {name}\n📞 Phone: {phone}\n🛠 Service: {service}\n📍 City: {city}\n📝 Project: {msg}","a.subject":"Quote request – Plâtre Expert"},
+ar:{"nav.home":"الرئيسية","nav.services":"الخدمات","nav.gallery":"المعرض","nav.about":"من نحن","nav.contact":"اتصل بنا","cta.quote":"اطلب عرض سعر","cta.free":"عرض سعر مجاني","cta.services":"شاهد خدماتنا","hero.tag":"خبراء الجبس والإسكايولا","hero.title":"فن الجبس <em>والإسكايولا</em> في تطوان والدار البيضاء","hero.sub":"قوالب كلاسيكية، أسقف مستعارة عصرية، طلاءات زخرفية وترميم الواجهات. حرفية مغربية استثنائية والتزام بالمواعيد.","hero.badge":"أكثر من 15 سنة خبرة","hero.badgeSub":"حرفيون مؤهلون في المغرب","fact.projects":"مشاريع منجزة","fact.years":"سنوات خبرة","fact.langs":"لغات التواصل","fact.free":"عرض سعر مجاني","svc.tag":"خدماتنا","svc.title":"كل ما يحتاجه مشروعك من الجبس","svc.sub":"انقر على خدمة لرؤية التفاصيل وطلب عرض سعر.","svc.more":"التفاصيل ←","svc.new":"جديد","gal.tag":"المعرض","gal.title":"أعمالنا","gal.sub":"نماذج من المشاريع التي أنجزها فريقنا.","gal.ph":"صورة قريبا","about.tag":"من نحن","about.title":"فريق ينحت بدقة وثقة","about.ph":"شغف ودقة","about.p1":"شركة مغربية متخصصة في الجبس والإسكايولا للمنازل والمكاتب والمحلات في تطوان والدار البيضاء والنواحي.","about.p2":"مواد عالية الجودة، عروض أسعار واضحة وفريق مدرب لتسليم نتيجة متقنة داخل الأجل المتفق عليه.","mat.title":"مواد عالية الجودة، نتائج تدوم","mat.sub":"جبس وإسكايولا من أفضل العلامات لتشطيب موحد ونظيف يدوم طويلا.","ct.tag":"اتصل بنا","ct.title":"لنتحدث عن مشروعك","ct.sub":"رد سريع عبر واتساب أو هذه الاستمارة.","ct.address":"العنوان","ct.phone":"الهاتف","f.name":"الاسم الكامل","f.phone":"الهاتف","f.service":"الخدمة المطلوبة","f.message":"الرسالة","f.send":"إرسال الرسالة","f.hint":"ستفتح رسالتك في واتساب جاهزة.","f.any":"أخرى / لم أقرر بعد","foot.desc":"خبراء الجبس والإسكايولا والقوالب والأسقف المستعارة والطلاءات الزخرفية بتطوان والدار البيضاء.","foot.links":"روابط","foot.rights":"جميع الحقوق محفوظة.","foot.pro":"فضاء المحترفين","modal.cta":"اطلب عرض سعر لهذه الخدمة","wa.hi":"مرحبا، أتواصل معكم من موقع Plâtre Expert.","wa.quote":"مرحبا، أريد عرض سعر مجاني.","wa.svc":"مرحبا، أريد عرض سعر لخدمة: ","pwa.t":"ثبّت Plâtre Expert","pwa.s":"وصول سريع من شاشتك الرئيسية.","pwa.b":"تثبيت","pwa.ios":"على آيفون: شارك (⬆) ثم «على الشاشة الرئيسية».","a.title":"مساعد Plâtre Expert","a.sub":"متصل · رد فوري","a.ph":"اكتب رسالتك…","a.teaser":"سؤال؟ عرض سعر مجاني؟ 👋","a.hello":"مرحبا 👋 يمكنني إعلامك بخدماتنا وأسعارنا ومناطق عملنا، أو تحضير عرض سعر مجاني. ماذا تحتاج؟","a.c1":"ℹ️ خدماتنا","a.c2":"💰 الأسعار وعرض السعر","a.c3":"📍 المناطق","a.c4":"🕒 أوقات العمل","a.c5":"📝 طلب عرض سعر","a.c6":"👤 التحدث مع شخص","a.services":"ننجز: الجبس التقليدي، الإسكايولا والقوالب، الأسقف المستعارة، الطلاءات الزخرفية، الفواصل، الكورنيش، الزخارف، العزل وترميم الواجهات.","a.prices":"عرض السعر مجاني 100٪ وبدون التزام ✅ السعر حسب المساحة والتشطيب والمواد. بعد زيارة أو صورك نعطي سعرا نهائيا خلال 24 ساعة.","a.zones":"نعمل في تطوان والدار البيضاء وكل المغرب (طنجة، الرباط، مراكش…). الزيارة والتقدير مجانيان.","a.hours":"من الاثنين إلى السبت، 8:00 – 19:00. على واتساب نرد طوال الأسبوع، غالبا في أقل من 10 دقائق.","a.human":"يمكنك الاتصال بحرفي على 030 964 670 212+ (اتصال أو واتساب)، أو أحضر طلبك 👇","a.svc":"ممتاز! أي خدمة تهمك؟","a.city":"في أي مدينة / حي يقع المشروع؟","a.name":"شكرا! ما اسمك؟","a.phone":"شكرا {n} 🙏 رقم هاتفك (يفضل واتساب)؟","a.msg":"الخطوة الأخيرة: صف مشروعك (المساحة، الغرف، الأجل). أو اكتب «skip».","a.badphone":"يبدو الرقم غير كامل 😅 أعد كتابته مع المفتاح، مثلا 212+…","a.sum":"✅ الطلب جاهز:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nكيف نرسله؟","a.wa":"📤 إرسال عبر واتساب","a.mail":"✉️ بالبريد","a.edit":"↺ تعديل","a.sent":"تم الإرسال 🙏 سيرد عليك حرفي قريبا. شيء آخر؟","a.thanks":"بكل سرور 🙏","a.fallback":"لم أفهم جيدا 🤔 هذا ما أستطيع فعله:","a.back":["ℹ️ خدماتنا","💰 الأسعار","📝 طلب عرض سعر","👤 التحدث مع شخص"],"a.body":"مرحبا، هذا طلبي من الموقع:\n\n👤 الاسم: {name}\n📞 الهاتف: {phone}\n🛠 الخدمة: {service}\n📍 المدينة: {city}\n📝 المشروع: {msg}","a.subject":"طلب عرض سعر – Plâtre Expert"}
 };
 let LANG=localStorage.getItem('platre_lang')||'fr'; if(!T[LANG])LANG='fr';
 const t=k=>(T[LANG]&&T[LANG][k])||T.fr[k]||k;
@@ -709,17 +767,16 @@ const AUTH={ok:false,email:''};
 let verifying=false;
 function setAuth(ok,email){
   AUTH.ok=!!ok;AUTH.email=email||'';
-  $('#admFab').classList.toggle('on',AUTH.ok);
+  $('#admFab').classList.toggle('ok',AUTH.ok);
+  $('#admFabLabel').textContent=AUTH.ok?'Panel':'Acceso';
   $('#loginBox').style.display=AUTH.ok?'none':'block';
   $('#pubBox').style.display=AUTH.ok?'block':'none';
-  $('#imgsLock').style.display=AUTH.ok?'none':'block';
-  $('#imgsBody').style.display=AUTH.ok?'block':'none';
-  $('#logoLock').style.display=AUTH.ok?'none':'block';
-  $('#logoBody').style.display=AUTH.ok?'block':'none';
+  $$('.adm-pane [data-lock]').forEach(n=>n.style.display=AUTH.ok?'none':'block');
+  $$('.adm-pane [data-body]').forEach(n=>n.style.display=AUTH.ok?'block':'none');
   const pill=$('#sesPill');
   pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';
   pill.className='pill '+(AUTH.ok?'ok':'warn');
-  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · las publicaciones se guardan en la tabla site_media.';
+  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · logo, biblioteca, extras y pop-ups se publican en site_media.';
 }
 async function verifySession(){
   if(verifying)return AUTH.ok;
@@ -738,7 +795,16 @@ async function verifySession(){
   finally{verifying=false;}
 }
 
-const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null)};
+const M={
+  images:{},
+  local:LS.get('platre_slots',{}),
+  remote:LS.get('platre_remote_slots',{}),
+  logo:LS.get('platre_logo',null),
+  xLocal:LS.get('platre_extras',{services:[],gallery:[]}),
+  xRemote:LS.get('platre_remote_extras',{services:[],gallery:[]}),
+  popLocal:LS.get('platre_pop',{}),
+  popRemote:LS.get('platre_remote_pop',{})
+};
 function normSlots(d){
   const o={};
   if(d&&typeof d==='object')Object.keys(d).forEach(k=>{
@@ -761,6 +827,15 @@ function urlFor(slot){
   if(r){if(r.url)return r.url;if(r.id&&M.images[r.id]&&M.images[r.id].url)return M.images[r.id].url;}
   return null;
 }
+function imgById(id){const r=id&&M.images[id];return r&&r.url?r.url:null;}
+function extras(){
+  const l=M.xLocal||{services:[],gallery:[]};
+  if((l.services&&l.services.length)||(l.gallery&&l.gallery.length))return l;
+  return M.xRemote||{services:[],gallery:[]};
+}
+function popFor(id){
+  return (M.popLocal&&M.popLocal[id])||(M.popRemote&&M.popRemote[id])||null;
+}
 function paint(){
   $$('[data-slot]').forEach(el=>{
     const u=urlFor(el.dataset.slot);
@@ -773,67 +848,99 @@ function paint(){
       el.classList.toggle('has-img',!!u);
     }
   });
+  $$('[data-ximg]').forEach(el=>{
+    const u=imgById(el.dataset.ximg);
+    if(el.tagName==='IMG'){
+      if(u){if(el.getAttribute('src')!==u)el.src=u;el.classList.add('has-img');}
+      else{el.removeAttribute('src');el.classList.remove('has-img');}
+    }else el.style.backgroundImage=u?'url("'+u+'")':'';
+  });
   const lg=(M.logo&&M.logo.url)||'./logo.png';
   ['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);if(im&&im.getAttribute('src')!==lg)im.src=lg;});
   const size=(M.logo&&M.logo.size)||42, shape=(M.logo&&M.logo.shape)||'rounded';
   const radius=shape==='circle'?'50%':shape==='square'?'4px':'12px';
   $$('.brand img').forEach(im=>{im.style.width=size+'px';im.style.height=size+'px';im.style.borderRadius=radius;});
+  const pv=$('#logoPv');
+  if(pv){pv.innerHTML='';const im=document.createElement('img');im.src=lg;im.alt='';im.style.cssText='width:'+size+'px;height:'+size+'px;object-fit:cover;border-radius:'+radius;im.onerror=()=>{im.src=FALLBACK_LOGO;};pv.appendChild(im);}
 }
 ['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);im.addEventListener('error',()=>{if(im.src!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;});});
+
 async function loadRemote(){
   try{
-    const rows=await sbRead(['slots','logo','library']);
+    const rows=await sbRead(['slots','logo','library','extras_services','extras_gallery','svc_content']);
     const map={};rows.forEach(r=>map[r.id]=r.data);
     const lg=normLogo(map.logo); if(lg){M.logo=lg;LS.set('platre_logo',lg);}
+    const libMap={};
+    if(Array.isArray(map.library))map.library.forEach(r=>{if(r&&r.id&&r.path)libMap[r.id]=IMG_BASE+r.path+'?v='+(r.v||r.ts||1);});
     if(map.slots){
       M.remote=normSlots(map.slots);
-      const libMap={};
-      if(Array.isArray(map.library))map.library.forEach(r=>{if(r&&r.id&&r.path)libMap[r.id]=IMG_BASE+r.path+'?v='+(r.v||r.ts||1);});
       Object.keys(M.remote).forEach(k=>{const e=M.remote[k];if(!e.url&&e.id&&libMap[e.id])e.url=libMap[e.id];});
       LS.set('platre_remote_slots',M.remote);
-      const need=[...new Set(Object.keys(M.remote).map(k=>M.remote[k]).filter(e=>!e.url&&e.id&&(!M.images[e.id]||M.images[e.id].ts!==e.ts)).map(e=>e.id))];
-      if(need.length){
-        const imgs=await sbRead(need);const recs=[];
-        imgs.forEach(r=>{if(r.data&&r.data.url){const rec={id:r.id,name:r.data.name||r.id,url:r.data.url,w:r.data.w||0,h:r.data.h||0,size:r.data.size||0,ts:r.data.ts||0,remote:true};M.images[r.id]=rec;recs.push(rec);}});
-        await dbPut(recs);
-      }
     }
-    paint();renderLib();renderSlots();return true;
+    const xr={services:Array.isArray(map.extras_services)?map.extras_services:[],gallery:Array.isArray(map.extras_gallery)?map.extras_gallery:[]};
+    M.xRemote=xr;LS.set('platre_remote_extras',xr);
+    if(map.svc_content&&typeof map.svc_content==='object'){M.popRemote=map.svc_content;LS.set('platre_remote_pop',map.svc_content);}
+    const need=new Set();
+    Object.keys(M.remote).forEach(k=>{const e=M.remote[k];if(!e.url&&e.id&&(!M.images[e.id]||M.images[e.id].ts!==e.ts))need.add(e.id);});
+    xr.services.concat(xr.gallery).forEach(it=>{if(it.imgId&&!M.images[it.imgId])need.add(it.imgId);});
+    if(need.size){
+      const imgs=await sbRead([...need]);const recs=[];
+      imgs.forEach(r=>{if(r.data&&r.data.url){const rec={id:r.id,name:r.data.name||r.id,url:r.data.url,w:r.data.w||0,h:r.data.h||0,size:r.data.size||0,ts:r.data.ts||0,remote:true};M.images[r.id]=rec;recs.push(rec);}});
+      await dbPut(recs);
+    }
+    renderServices();renderGallery();paint();renderLib();renderSlots();renderExtrasAdmin();fillPop();
+    return true;
   }catch(e){return false;}
 }
 
+function svcData(s){return s[LANG]||s.fr;}
 function renderServices(){
   const g=$('#svcGrid');g.innerHTML='';
   SERVICES.forEach(s=>{
-    const d=s[LANG]||s.fr;
+    const d=svcData(s);
     const b=document.createElement('button');
-    b.className='svc rv';b.type='button';b.dataset.service=s.id;
+    b.className='svc rv';b.type='button';
     b.innerHTML='<div class="svc-media" data-slot="'+s.id+'"></div><div class="svc-body"><h3></h3><p></p><span class="more">'+t('svc.more')+'</span></div>';
-    b.querySelector('h3').textContent=d[0];b.querySelector('p').textContent=d[1];
-    b.addEventListener('click',()=>openService(s));
+    b.querySelector('h3').textContent=d[0];b.querySelector('p').textContent=(popFor(s.id)&&popFor(s.id).desc)||d[1];
+    b.addEventListener('click',()=>openService({id:s.id,title:d[0],desc:d[1],bullets:d[2],slot:s.id}));
+    g.appendChild(b);
+  });
+  (extras().services||[]).forEach(it=>{
+    const b=document.createElement('button');
+    b.className='svc rv';b.type='button';
+    b.innerHTML='<span class="badge-x">'+t('svc.new')+'</span><div class="svc-media" data-ximg="'+(it.imgId||'')+'"></div><div class="svc-body"><h3></h3><p></p><span class="more">'+t('svc.more')+'</span></div>';
+    b.querySelector('h3').textContent=it.title||'—';
+    b.querySelector('p').textContent=(popFor(it.id)&&popFor(it.id).desc)||it.desc||'';
+    b.addEventListener('click',()=>openService({id:it.id,title:it.title||'—',desc:it.desc||'',bullets:[],imgId:it.imgId}));
     g.appendChild(b);
   });
   const fs=$('#footSvc');fs.innerHTML='';
-  SERVICES.slice(0,5).forEach(s=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#servicios';a.textContent=(s[LANG]||s.fr)[0];li.appendChild(a);fs.appendChild(li);});
+  SERVICES.slice(0,5).forEach(s=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#servicios';a.textContent=svcData(s)[0];li.appendChild(a);fs.appendChild(li);});
   const sel=$('#ctService');const cur=sel.value;sel.innerHTML='';
-  SERVICES.forEach(s=>{const o=document.createElement('option');o.value=(s[LANG]||s.fr)[0];o.textContent=(s[LANG]||s.fr)[0];sel.appendChild(o);});
+  SERVICES.forEach(s=>{const o=document.createElement('option');o.value=svcData(s)[0];o.textContent=svcData(s)[0];sel.appendChild(o);});
+  (extras().services||[]).forEach(it=>{if(!it.title)return;const o=document.createElement('option');o.value=it.title;o.textContent=it.title;sel.appendChild(o);});
   const o=document.createElement('option');o.value=t('f.any');o.textContent=t('f.any');sel.appendChild(o);
   if(cur)sel.value=cur;
 }
 function renderGallery(){
   const g=$('#galGrid');g.innerHTML='';
-  GALLERY.forEach(it=>{
-    const d=it[LANG]||it.fr;
+  const mk=(title,city,attrs)=>{
     const f=document.createElement('figure');f.className='gal rv';
-    const im=document.createElement('img');im.dataset.slot=it.id;im.alt=d[0];im.loading='lazy';im.decoding='async';
+    const im=document.createElement('img');im.alt=title;im.loading='lazy';im.decoding='async';
+    Object.keys(attrs).forEach(k=>im.dataset[k]=attrs[k]);
     im.addEventListener('error',()=>im.classList.remove('has-img'));
     const ph=document.createElement('div');ph.className='ph';ph.textContent=t('gal.ph');
     const cap=document.createElement('figcaption');cap.innerHTML='<span></span><small></small>';
-    cap.querySelector('span').textContent=d[0];cap.querySelector('small').textContent=d[1];
+    cap.querySelector('span').textContent=title;cap.querySelector('small').textContent=city;
     f.append(im,ph,cap);
-    f.addEventListener('click',()=>{const u=urlFor(it.id);if(u)openLightbox(u,d[0]+' — '+d[1]);});
+    f.addEventListener('click',()=>{
+      const u=attrs.slot?urlFor(attrs.slot):imgById(attrs.ximg);
+      if(u)openLightbox(u,title+(city?' — '+city:''));
+    });
     g.appendChild(f);
-  });
+  };
+  GALLERY.forEach(it=>{const d=it[LANG]||it.fr;mk(d[0],d[1],{slot:it.id});});
+  (extras().gallery||[]).forEach(it=>mk(it.title||'—',it.tag||'',{ximg:it.imgId||''}));
 }
 function applyLang(){
   document.documentElement.lang=LANG;
@@ -846,12 +953,15 @@ function applyLang(){
 }
 $('#lang').addEventListener('change',e=>{LANG=e.target.value;LS.set('platre_lang',LANG);applyLang();});
 
-function openService(s){
-  const d=s[LANG]||s.fr;
-  $('#mTitle').textContent=d[0];$('#mDesc').textContent=d[1];
-  const ul=$('#mList');ul.innerHTML='';d[2].forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
-  const u=urlFor(s.id);$('#mHero').style.backgroundImage=u?'url("'+u+'")':'';
-  $('#mCta').href=waLink(t('wa.svc')+d[0]);
+function openService(o){
+  const pop=popFor(o.id)||{};
+  const desc=pop.desc||o.desc||'';
+  const bullets=(pop.bullets&&pop.bullets.length)?pop.bullets:(o.bullets||[]);
+  $('#mTitle').textContent=o.title;$('#mDesc').textContent=desc;
+  const ul=$('#mList');ul.innerHTML='';bullets.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+  const u=o.slot?urlFor(o.slot):imgById(o.imgId);
+  $('#mHero').style.backgroundImage=u?'url("'+u+'")':'';
+  $('#mCta').href=waLink(t('wa.svc')+o.title);
   $('#svcModal').classList.add('on');document.body.style.overflow='hidden';
 }
 function closeService(){$('#svcModal').classList.remove('on');document.body.style.overflow='';}
@@ -916,7 +1026,7 @@ function setChips(cs,acts){
   chips.style.display=list.length?'flex':'none';
 }
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function startFlow(){step='service';lead={};say(t('a.svc'),SERVICES.map(s=>(s[LANG]||s.fr)[0]));}
+function startFlow(){step='service';lead={};say(t('a.svc'),SERVICES.map(s=>svcData(s)[0]).concat((extras().services||[]).map(i=>i.title).filter(Boolean)));}
 function sendLead(kind){
   const body=fmt(t('a.body'),lead);
   if(kind==='wa')window.open(waLink(body),'_blank','noopener');
@@ -1003,6 +1113,19 @@ async function processFile(file,max=1400,q=.82){
     return{url,w,h,size:Math.round(url.length*.75)};
   }finally{URL.revokeObjectURL(obj);}
 }
+function hexRgb(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return[255,255,255];const n=parseInt(m[1],16);return[(n>>16)&255,(n>>8)&255,n&255];}
+async function removeBG(src,tol,hex){
+  const im=await loadImg(src);
+  const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+  const cx=cv.getContext('2d');cx.drawImage(im,0,0);
+  const d=cx.getImageData(0,0,cv.width,cv.height),a=d.data,tg=hexRgb(hex),thr=(tol/100)*441.673,fe=26;
+  for(let i=0;i<a.length;i+=4){
+    if(a[i+3]===0)continue;
+    const dr=a[i]-tg[0],dg=a[i+1]-tg[1],db=a[i+2]-tg[2],dist=Math.sqrt(dr*dr+dg*dg+db*db);
+    if(dist<=thr)a[i+3]=0;else if(dist<thr+fe)a[i+3]=Math.round(a[i+3]*(dist-thr)/fe);
+  }
+  cx.putImageData(d,0,0);return cv.toDataURL('image/png');
+}
 const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=()=>rej(r.error);r.readAsDataURL(f);});
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function blobDownload(text,name,mime){const b=new Blob([text],{type:mime||'text/plain'});const u=URL.createObjectURL(b);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),5000);}
@@ -1014,8 +1137,9 @@ function setTab(name){
 }
 function openAdm(){
   adm.classList.add('on');document.body.style.overflow='hidden';
-  renderLib();renderSlots();setTab(AUTH.ok?'imgs':'pub');
-  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok){setTab('imgs');renderSlots();}});}
+  renderLib();renderSlots();renderExtrasAdmin();fillPop();paint();
+  setTab(AUTH.ok?'lib':'pub');
+  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok){setTab('lib');renderExtrasAdmin();fillPop();}});}
 }
 function closeAdm(){if(!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
 $('#admX').addEventListener('click',closeAdm);
@@ -1025,6 +1149,9 @@ $('#admFab').addEventListener('click',openAdm);
 $$('.adm-tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function guard(){if(AUTH.ok)return true;setTab('pub');toast('Inicia sesión para usar el panel','warn');return false;}
 function afterAssign(){LS.set('platre_slots',M.local);paint();renderLib();renderSlots();}
+function log(line){const el=$('#pubLog');el.textContent+='\n'+line;el.scrollTop=el.scrollHeight;}
+function logReset(txt){$('#pubLog').textContent=txt;}
+function bar(p){$('#pubBar').style.width=Math.max(0,Math.min(100,p))+'%';}
 
 $('#loginBtn').addEventListener('click',async()=>{
   const email=$('#em').value.trim(),password=$('#pw').value,hint=$('#loginHint');
@@ -1036,7 +1163,8 @@ $('#loginBtn').addEventListener('click',async()=>{
     if(!r.ok){hint.className='hint err';hint.textContent='No se pudo entrar ('+r.status+'): '+txt.slice(0,160);$('#loginBtn').disabled=false;return;}
     const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
     $('#pw').value='';hint.className='hint ok';hint.textContent='Sesión iniciada ✓';
-    await verifySession();setTab('imgs');renderSlots();toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
+    await verifySession();setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
+    toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
   }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
   $('#loginBtn').disabled=false;
 });
@@ -1045,14 +1173,11 @@ $('#logoutBtn').addEventListener('click',async()=>{
   if(s){try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:hdr(s.access_token)});}catch(e){}}
   LS.del('platre_session');setAuth(false);setTab('pub');toast('Sesión cerrada','warn');
 });
-function log(line){const el=$('#pubLog');el.textContent+='\n'+line;el.scrollTop=el.scrollHeight;}
-function logReset(txt){$('#pubLog').textContent=txt;}
-function bar(p){$('#pubBar').style.width=Math.max(0,Math.min(100,p))+'%';}
 
 function usedSlots(id){return Object.keys(M.local).filter(k=>M.local[k]===id);}
-function imgOptions(sel,current){
+function imgOptions(sel,current,emptyLabel){
   sel.innerHTML='';
-  const o0=document.createElement('option');o0.value='';o0.textContent='— Sin imagen —';sel.appendChild(o0);
+  const o0=document.createElement('option');o0.value='';o0.textContent=emptyLabel||'— Sin imagen —';sel.appendChild(o0);
   Object.values(M.images).filter(r=>r&&r.url).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(r=>{
     const o=document.createElement('option');o.value=r.id;o.textContent=r.name||r.id;sel.appendChild(o);
   });
@@ -1077,8 +1202,7 @@ function renderSlots(){
       const id=sel.value;
       Object.keys(M.local).forEach(k=>{if(M.local[k]===id)delete M.local[k];});
       if(id)M.local[s.id]=id;else delete M.local[s.id];
-      afterAssign();
-      toast(id?s.label+' ✓':s.label+' vacío','ok');
+      afterAssign();toast(id?s.label+' ✓':s.label+' vacío','ok');
     });
     sb.appendChild(sel);card.appendChild(sb);wrap.appendChild(card);
   });
@@ -1101,8 +1225,7 @@ function renderLib(){
       if(!guard()){sel.value=us[0]||'';return;}
       usedSlots(r.id).forEach(k=>delete M.local[k]);
       if(sel.value)M.local[sel.value]=r.id;
-      afterAssign();
-      toast(sel.value?'Asignada a '+SLOTS.find(s=>s.id===sel.value).label+' ✓':'Imagen sin usar','ok');
+      afterAssign();toast(sel.value?'Asignada a '+SLOTS.find(s=>s.id===sel.value).label+' ✓':'Imagen sin usar','ok');
     });
     bd.appendChild(sel);
     const row=document.createElement('div');row.className='row';
@@ -1113,8 +1236,8 @@ function renderLib(){
       if(!guard())return;
       const backup=Object.assign({},M.local);
       delete M.images[r.id];usedSlots(r.id).forEach(k=>delete M.local[k]);
-      afterAssign();dbDel(r.id);
-      toast('Imagen eliminada','warn',()=>{M.images[r.id]=r;M.local=backup;dbPut(r);afterAssign();});
+      afterAssign();dbDel(r.id);renderExtrasAdmin();
+      toast('Imagen eliminada','warn',()=>{M.images[r.id]=r;M.local=backup;dbPut(r);afterAssign();renderExtrasAdmin();});
     };
     row.append(dl,del);bd.appendChild(row);card.appendChild(bd);grid.appendChild(card);
   });
@@ -1132,7 +1255,7 @@ async function addFiles(files){
       M.images[rec.id]=rec;await dbPut(rec);ok++;
     }catch(e){bad++;}
   }
-  renderLib();renderSlots();paint();
+  renderLib();renderSlots();renderExtrasAdmin();paint();
   toast(ok+' imagen'+(ok>1?'es':'')+' añadida'+(ok>1?'s':'')+' ✓'+(bad?' · '+bad+' no compatibles':''),ok?'ok':'err');
 }
 const dz=$('#dz'),files=$('#files');
@@ -1147,8 +1270,7 @@ $('#assignAll').addEventListener('click',()=>{
   const free=Object.values(M.images).filter(r=>r&&!usedSlots(r.id).length).sort((a,b)=>(a.ts||0)-(b.ts||0));
   let i=0,n=0;
   SLOTS.forEach(s=>{if(!M.local[s.id]&&i<free.length){M.local[s.id]=free[i++].id;n++;}});
-  afterAssign();
-  toast(n?n+' huecos completados ✓':'No hay imágenes libres para asignar',n?'ok':'warn');
+  afterAssign();toast(n?n+' huecos completados ✓':'No hay imágenes libres',n?'ok':'warn');
 });
 $('#clearSlots').addEventListener('click',()=>{
   if(!guard())return;
@@ -1164,11 +1286,12 @@ $('#recover').addEventListener('click',async()=>{
   if(recs.length)await dbPut(recs);
   const legacy=LS.get('arij_slots',{});
   Object.keys(legacy).forEach(k=>{if(SLOTS.some(s=>s.id===k)&&!M.local[k]&&M.images[legacy[k]])M.local[k]=legacy[k];});
-  afterAssign();
-  toast(n?n+' imágenes recuperadas ✓':'No hay imágenes antiguas que recuperar',n?'ok':'warn');
+  afterAssign();renderExtrasAdmin();
+  toast(n?n+' imágenes recuperadas ✓':'No hay imágenes antiguas',n?'ok':'warn');
 });
 
 const logoDz=$('#logoDz'),logoFile=$('#logoFile');
+let logoOrig=null;
 logoDz.addEventListener('click',()=>{if(guard())logoFile.click();});
 logoDz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())logoFile.click();}});
 ['dragover','dragenter'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.add('drag');}));
@@ -1178,40 +1301,173 @@ logoFile.addEventListener('change',()=>{handleLogo(logoFile.files[0]);logoFile.v
 async function handleLogo(f){
   if(!f||!guard())return;
   try{
-    const p=await processFile(f,512,.92);
+    const p=await processFile(f,512,.95);
+    logoOrig=p.url;
     M.logo={url:p.url,name:f.name,size:+$('#logoSize').value,shape:$('#logoShape').value};
-    paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Logo cargado ✓ Pulsa «Aplicar logo» para guardarlo.';
+    paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Logo cargado ✓ Ajusta y pulsa «Aplicar y guardar».';
   }catch(e){$('#logoHint').className='hint err';$('#logoHint').textContent='No se pudo leer esa imagen.';}
 }
 $('#logoSize').addEventListener('input',e=>{$('#logoSizeOut').textContent=e.target.value;if(M.logo){M.logo.size=+e.target.value;paint();}});
 $('#logoShape').addEventListener('change',e=>{if(M.logo){M.logo.shape=e.target.value;paint();}});
+$('#logoTol').addEventListener('input',e=>{$('#tolOut').textContent=e.target.value;});
+$('#bgLight').addEventListener('click',()=>{$('#logoStage').className='stage';});
+$('#bgDark').addEventListener('click',()=>{$('#logoStage').className='stage dark';});
+$('#bgChecker').addEventListener('click',()=>{$('#logoStage').className='stage checker';});
+$('#logoRmBg').addEventListener('click',async()=>{
+  if(!guard())return;
+  const src=logoOrig||(M.logo&&M.logo.url);
+  if(!src){$('#logoHint').className='hint err';$('#logoHint').textContent='Sube primero un logo.';return;}
+  try{
+    const out=await removeBG(src,+$('#logoTol').value,$('#logoBg').value);
+    M.logo=Object.assign({},M.logo,{url:out,size:+$('#logoSize').value,shape:$('#logoShape').value});
+    paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Fondo eliminado ✓ Pulsa «Aplicar y guardar».';
+  }catch(e){$('#logoHint').className='hint err';$('#logoHint').textContent='No se pudo procesar el logo.';}
+});
 $('#logoApply').addEventListener('click',()=>{
   if(!guard())return;
   if(!M.logo){$('#logoHint').className='hint err';$('#logoHint').textContent='Sube primero un logo.';return;}
   M.logo.size=+$('#logoSize').value;M.logo.shape=$('#logoShape').value;
   LS.set('platre_logo',M.logo);paint();
-  $('#logoHint').className='hint ok';$('#logoHint').textContent='Logo guardado ✓ Publícalo para que lo vean todos.';
+  $('#logoHint').className='hint ok';$('#logoHint').textContent='Logo guardado ✓ Publícalo en «Acceso» para que lo vean todos.';
   toast('Logo aplicado ✓','ok');
 });
 $('#logoReset').addEventListener('click',()=>{
   if(!guard())return;
-  M.logo=null;LS.del('platre_logo');paint();$('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
+  M.logo=null;logoOrig=null;LS.del('platre_logo');paint();
+  $('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
+});
+
+let xTarget=null;
+const xFile=$('#xFile');
+xFile.addEventListener('change',async()=>{
+  const f=xFile.files[0];xFile.value='';
+  if(!f||!xTarget||!guard())return;
+  try{
+    const p=await processFile(f);
+    const rec={id:uid(),name:f.name,url:p.url,w:p.w,h:p.h,size:p.size,ts:Date.now()};
+    M.images[rec.id]=rec;await dbPut(rec);
+    xTarget.imgId=rec.id;
+    saveExtrasLocal();renderExtrasAdmin();renderLib();renderSlots();renderServices();renderGallery();paint();
+    toast('Imagen subida y asignada ✓','ok');
+  }catch(e){toast('No se pudo procesar la imagen','err');}
+});
+function saveExtrasLocal(){LS.set('platre_extras',M.xLocal);}
+function renderExtrasAdmin(){
+  const svcBox=$('#xSvc'),galBox=$('#xGal');
+  if(!svcBox||!galBox)return;
+  svcBox.innerHTML='';galBox.innerHTML='';
+  (M.xLocal.services||[]).forEach((it,i)=>svcBox.appendChild(xRow('svc',it,i)));
+  (M.xLocal.gallery||[]).forEach((it,i)=>galBox.appendChild(xRow('gal',it,i)));
+  if(!(M.xLocal.services||[]).length)svcBox.innerHTML='<div class="empty">Sin servicios extra. Añade uno para verlo al final de la sección Servicios.</div>';
+  if(!(M.xLocal.gallery||[]).length)galBox.innerHTML='<div class="empty">Sin proyectos extra. Añade uno para verlo al final de la Galería.</div>';
+}
+function xRow(kind,it,idx){
+  const w=document.createElement('div');w.className='xrow';
+  const g=document.createElement('div');g.className='xg';
+  const f1=document.createElement('div');
+  const l1=document.createElement('label');l1.textContent=kind==='svc'?'Título del servicio':'Título del proyecto';
+  const i1=document.createElement('input');i1.value=it.title||'';i1.addEventListener('input',()=>{it.title=i1.value;saveExtrasLocal();renderServices();renderGallery();paint();});
+  f1.append(l1,i1);
+  const f2=document.createElement('div');
+  const l2=document.createElement('label');l2.textContent=kind==='svc'?'Descripción corta':'Ciudad / etiqueta';
+  const i2=document.createElement('input');i2.value=kind==='svc'?(it.desc||''):(it.tag||'');
+  i2.addEventListener('input',()=>{if(kind==='svc')it.desc=i2.value;else it.tag=i2.value;saveExtrasLocal();renderServices();renderGallery();paint();});
+  f2.append(l2,i2);
+  g.append(f1,f2);w.appendChild(g);
+  const l3=document.createElement('label');l3.textContent='Imagen';
+  const sel=document.createElement('select');imgOptions(sel,it.imgId||'');
+  sel.addEventListener('change',()=>{if(!guard()){sel.value=it.imgId||'';return;}it.imgId=sel.value||null;saveExtrasLocal();renderServices();renderGallery();paint();renderExtrasAdmin();});
+  w.append(l3,sel);
+  const pv=document.createElement('div');pv.className='xp';
+  const u=imgById(it.imgId);if(u)pv.style.backgroundImage='url("'+u+'")';
+  w.appendChild(pv);
+  const foot=document.createElement('div');foot.className='xf';
+  const up=document.createElement('button');up.className='mini';up.textContent='⬆ Subir imagen';up.onclick=()=>{if(guard()){xTarget=it;xFile.click();}};
+  const del=document.createElement('button');del.className='mini danger';del.textContent='🗑 Eliminar';
+  del.onclick=()=>{
+    if(!guard())return;
+    const arr=kind==='svc'?M.xLocal.services:M.xLocal.gallery;
+    const removed=arr.splice(idx,1)[0];
+    saveExtrasLocal();renderExtrasAdmin();renderServices();renderGallery();paint();
+    toast('Extra eliminado','warn',()=>{arr.splice(idx,0,removed);saveExtrasLocal();renderExtrasAdmin();renderServices();renderGallery();paint();});
+  };
+  foot.append(up,del);w.appendChild(foot);
+  return w;
+}
+$('#addSvc').addEventListener('click',()=>{
+  if(!guard())return;
+  M.xLocal.services=M.xLocal.services||[];
+  M.xLocal.services.push({id:'x-'+uid(),title:'Nuevo servicio',desc:'Describe el servicio en una frase.',imgId:null});
+  saveExtrasLocal();renderExtrasAdmin();renderServices();paint();observeReveals();
+});
+$('#addGal').addEventListener('click',()=>{
+  if(!guard())return;
+  M.xLocal.gallery=M.xLocal.gallery||[];
+  M.xLocal.gallery.push({id:'x-'+uid(),title:'Nuevo proyecto',tag:'Casablanca',imgId:null});
+  saveExtrasLocal();renderExtrasAdmin();renderGallery();paint();observeReveals();
+});
+$('#saveExt').addEventListener('click',async()=>{
+  if(!guard())return;
+  saveExtrasLocal();
+  await publish({only:'extras'});
+});
+
+function fillPop(){
+  const sel=$('#popSel');if(!sel)return;
+  const cur=sel.value;sel.innerHTML='';
+  SERVICES.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.es[0];sel.appendChild(o);});
+  (M.xLocal.services||[]).forEach(it=>{const o=document.createElement('option');o.value=it.id;o.textContent='(Extra) '+(it.title||'sin título');sel.appendChild(o);});
+  if(cur&&Array.from(sel.options).some(o=>o.value===cur))sel.value=cur;
+  loadPop();
+}
+function baseService(id){return SERVICES.find(s=>s.id===id);}
+function loadPop(){
+  const id=$('#popSel').value;const p=popFor(id)||{};const b=baseService(id);
+  $('#popDesc').value=p.desc!=null?p.desc:(b?b.es[1]:'');
+  $('#popBul').value=(p.bullets&&p.bullets.length?p.bullets:(b?b.es[2]:[])).join('\n');
+}
+$('#popSel').addEventListener('change',loadPop);
+function collectPop(){
+  const id=$('#popSel').value;if(!id)return null;
+  M.popLocal[id]={desc:$('#popDesc').value,bullets:$('#popBul').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+  LS.set('platre_pop',M.popLocal);
+  return id;
+}
+$('#popSave').addEventListener('click',async()=>{
+  if(!guard())return;
+  const id=collectPop();if(!id)return;
+  renderServices();
+  await publish({only:'pop'});
+  $('#popHint').className='hint ok';$('#popHint').textContent='Pop-up guardado ✓';
+});
+$('#popRestore').addEventListener('click',()=>{
+  if(!guard())return;
+  const id=$('#popSel').value;delete M.popLocal[id];LS.set('platre_pop',M.popLocal);
+  loadPop();renderServices();toast('Texto original restaurado','warn');
+});
+$('#popPreview').addEventListener('click',()=>{
+  const id=$('#popSel').value;const b=baseService(id);
+  const p=popFor(id)||{};
+  const ex=(M.xLocal.services||[]).find(i=>i.id===id);
+  openService({id,title:b?svcData(b)[0]:(ex?ex.title:'—'),desc:p.desc||(b?svcData(b)[1]:(ex?ex.desc:'')),bullets:(p.bullets&&p.bullets.length)?p.bullets:(b?svcData(b)[2]:[]),slot:b?id:null,imgId:ex?ex.imgId:null});
 });
 
 function referenced(){
   const ids=new Set();
   Object.keys(M.local).forEach(k=>{const id=M.local[k];if(id&&M.images[id])ids.add(id);});
+  (M.xLocal.services||[]).concat(M.xLocal.gallery||[]).forEach(it=>{if(it.imgId&&M.images[it.imgId])ids.add(it.imgId);});
   return[...ids];
 }
-$('#pubBtn').addEventListener('click',async()=>{
+async function publish(opt){
+  opt=opt||{};
   if(!guard())return;
-  const btn=$('#pubBtn');btn.disabled=true;bar(0);logReset('Publicando…');
+  const btn=$('#pubBtn');btn.disabled=true;bar(0);logReset(opt.only?'Publicando '+opt.only+'…':'Publicando todo…');
   try{
     let tok=await token(false);
     if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false);setTab('pub');btn.disabled=false;return;}
-    const ids=referenced();
-    if(!ids.length&&!(M.logo&&M.logo.url)){log('Nada que publicar: asigna imágenes a los huecos.');btn.disabled=false;return;}
-    let done=0;const total=ids.length+2;
+    const ids=opt.only?[]:referenced();
+    const total=ids.length+(opt.only?1:4);
+    let done=0;
     for(const id of ids){
       const r=M.images[id];
       const row={id,data:{name:r.name,url:r.url,w:r.w,h:r.h,size:r.size,ts:r.ts||Date.now()},updated_at:new Date().toISOString()};
@@ -1224,43 +1480,57 @@ $('#pubBtn').addEventListener('click',async()=>{
         }else throw err;
       }
       r.ts=row.data.ts;await dbPut(r);
-      done++;bar(done/total*100);log('✓ '+(r.name||id));
+      done++;bar(done/total*100);log('✓ imagen '+(r.name||id));
     }
-    const slots={};Object.keys(M.local).forEach(k=>{const id=M.local[k];if(id&&M.images[id])slots[k]={id,ts:M.images[id].ts||Date.now()};});
-    await sbUpsert([{id:'slots',data:slots,updated_at:new Date().toISOString()}],tok);
-    done++;bar(done/total*100);log('✓ asignaciones ('+Object.keys(slots).length+' huecos)');
-    await sbUpsert([{id:'logo',data:M.logo||{},updated_at:new Date().toISOString()}],tok);
-    bar(100);log('☁ Publicado ✓ Todos los móviles y visitantes verán las imágenes.');
-    M.remote=normSlots(slots);LS.set('platre_remote_slots',M.remote);
+    const up=async(id,data,label)=>{await sbUpsert([{id,data,updated_at:new Date().toISOString()}],tok);done++;bar(Math.min(100,done/total*100));log('✓ '+label);};
+    if(!opt.only||opt.only==='slots'){
+      const slots={};Object.keys(M.local).forEach(k=>{const id=M.local[k];if(id&&M.images[id])slots[k]={id,ts:M.images[id].ts||Date.now()};});
+      await up('slots',slots,'huecos ('+Object.keys(slots).length+')');
+      M.remote=normSlots(slots);LS.set('platre_remote_slots',M.remote);
+    }
+    if(!opt.only)await up('logo',M.logo||{},'logo');
+    if(!opt.only||opt.only==='extras'){
+      await up('extras_services',M.xLocal.services||[],'servicios extra');
+      await up('extras_gallery',M.xLocal.gallery||[],'proyectos extra');
+      M.xRemote=JSON.parse(JSON.stringify(M.xLocal));LS.set('platre_remote_extras',M.xRemote);
+    }
+    if(!opt.only||opt.only==='pop'){
+      await up('svc_content',M.popLocal||{},'pop-ups');
+      M.popRemote=JSON.parse(JSON.stringify(M.popLocal));LS.set('platre_remote_pop',M.popRemote);
+    }
+    bar(100);log('☁ Publicado ✓ Todos los móviles y visitantes verán los cambios.');
     toast('Publicado en la web ✓','ok');paint();renderSlots();
   }catch(err){
     const m=String(err.message||err);
     log('❌ '+m);
-    if(/404|42P01|relation/.test(m))log('→ Falta la tabla. Pulsa «Copiar SQL» y ejecútalo en Supabase → SQL Editor.');
+    if(/404|42P01|relation/.test(m))log('→ Falta la tabla: pulsa «Copiar SQL» y ejecútalo en Supabase → SQL Editor.');
     else if(/401|403|JWT|permission|row-level/.test(m))log('→ Sesión o políticas: vuelve a entrar y ejecuta el SQL (políticas + grants).');
     else if(/Failed to fetch|NetworkError|load failed/i.test(m))log('→ Sin conexión con Supabase (proyecto pausado o red). Reintenta.');
-    log('→ Alternativa garantizada: pestaña ⬇ Exportar → «Descargar index.html con imágenes».');
+    log('→ Alternativa: pestaña ⬇ Exportar → «Descargar index.html completo».');
     toast('No se pudo publicar en Supabase','err');
   }
   btn.disabled=false;
-});
-$('#sqlBtn').addEventListener('click',async()=>{
+}
+$('#pubBtn').addEventListener('click',()=>publish());
+const copySQL=async()=>{
   try{await navigator.clipboard.writeText(SQL);toast('SQL copiado ✓ Pégalo en Supabase → SQL Editor','ok');}
   catch(e){blobDownload(SQL,'supabase.sql','text/plain');toast('SQL descargado','ok');}
-});
+};
+$('#sqlBtn').addEventListener('click',copySQL);
+$('#sqlBtn2').addEventListener('click',copySQL);
 $('#diagBtn').addEventListener('click',async()=>{
   logReset('Diagnóstico…');
   try{
     const r=await fetch(SB+'/rest/v1/site_media?select=id&id=eq.slots',{headers:hdr(),cache:'no-store'});
-    if(r.ok)log('✅ Lectura pública de site_media correcta (los móviles podrán ver las imágenes).');
+    if(r.ok)log('✅ Lectura pública correcta: los móviles pueden ver el contenido.');
     else log('❌ Lectura: '+r.status+' '+(await r.text()).slice(0,140)+' → ejecuta el SQL.');
-  }catch(e){log('❌ Red: '+e.message+' → proyecto pausado o sin conexión.');}
+  }catch(e){log('❌ Red: '+e.message);}
   const ok=await verifySession();
-  log(ok?'✅ Sesión verificada con Supabase.':'❌ Sesión no válida: entra con email y contraseña.');
+  log(ok?'✅ Sesión verificada.':'❌ Sesión no válida: entra con email y contraseña.');
   if(ok){
     const tok=await token(false);
     try{await sbUpsert([{id:'healthcheck',data:{ts:Date.now()},updated_at:new Date().toISOString()}],tok);log('✅ Escritura permitida. Ya puedes publicar.');}
-    catch(e){log('❌ Escritura: '+e.message+' → ejecuta el SQL (políticas + grants).');}
+    catch(e){log('❌ Escritura: '+e.message);}
   }
   log('ℹ️ No se usa bucket de Storage: solo la tabla site_media.');
 });
@@ -1269,7 +1539,7 @@ $('#sqlBox').textContent=SQL;
 function payload(){
   const images={};referenced().forEach(id=>{const r=M.images[id];images[id]={name:r.name,url:r.url,w:r.w,h:r.h,size:r.size,ts:r.ts||Date.now()};});
   const slots={};Object.keys(M.local).forEach(k=>{if(images[M.local[k]])slots[k]={id:M.local[k],ts:images[M.local[k]].ts};});
-  return{slots,images,logo:M.logo||null,ts:Date.now()};
+  return{slots,images,logo:M.logo||null,extras:M.xLocal,pop:M.popLocal,ts:Date.now()};
 }
 $('#expHtml').addEventListener('click',async()=>{
   const hint=$('#expHint');hint.className='hint';hint.textContent='Generando…';
@@ -1280,15 +1550,15 @@ $('#expHtml').addEventListener('click',async()=>{
     const tag='<script>window.PLATRE_MEDIA='+data+';<\/script>';
     html=html.indexOf('</head>')>-1?html.replace('</head>',tag+'\n</head>'):tag+html;
     blobDownload(html,'index.html','text/html');
-    hint.className='hint ok';hint.textContent='Descargado ✓ Sube ese index.html a tu hosting: las imágenes se verán en todos los dispositivos.';
-    toast('index.html con imágenes descargado ✓','ok');
+    hint.className='hint ok';hint.textContent='Descargado ✓ Sube ese index.html: todo se verá en cualquier móvil.';
+    toast('index.html descargado ✓','ok');
   }catch(e){
     blobDownload('window.PLATRE_MEDIA='+data+';','media.js','text/javascript');
-    hint.className='hint warn';hint.textContent='No se pudo leer la página origen; se descargó media.js. Súbelo junto a index.html.';
+    hint.className='hint warn';hint.textContent='Se descargó media.js. Súbelo junto a index.html.';
   }
 });
 $('#expJson').addEventListener('click',()=>{
-  blobDownload(JSON.stringify({images:M.images,slots:M.local,logo:M.logo}),'platre-backup.json','application/json');
+  blobDownload(JSON.stringify({images:M.images,slots:M.local,logo:M.logo,extras:M.xLocal,pop:M.popLocal}),'platre-backup.json','application/json');
   $('#expHint').className='hint ok';$('#expHint').textContent='Copia de seguridad descargada ✓';
 });
 $('#impJson').addEventListener('click',()=>$('#impFile').click());
@@ -1298,25 +1568,32 @@ $('#impFile').addEventListener('change',async()=>{
     const raw=await readFile(f);
     const j=JSON.parse(decodeURIComponent(raw.replace(/^data:[^,]*,/,'')));
     if(!j||!j.images)throw new Error('bad');
-    const recs=Object.values(j.images);
-    recs.forEach(r=>M.images[r.id]=r);
-    await dbPut(recs);
-    if(AUTH.ok){M.local=j.slots||M.local;if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}}
-    afterAssign();toast('Copia restaurada ✓','ok');
+    const recs=Object.values(j.images);recs.forEach(r=>M.images[r.id]=r);await dbPut(recs);
+    if(AUTH.ok){
+      M.local=j.slots||M.local;
+      if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}
+      if(j.extras){M.xLocal=j.extras;saveExtrasLocal();}
+      if(j.pop){M.popLocal=j.pop;LS.set('platre_pop',M.popLocal);}
+    }
+    afterAssign();renderServices();renderGallery();renderExtrasAdmin();fillPop();paint();
+    toast('Copia restaurada ✓','ok');
   }catch(e){toast('Archivo de copia no válido','err');}
 });
 
 (async function boot(){
   setAuth(false);
   if(window.PLATRE_MEDIA&&window.PLATRE_MEDIA.images){
-    Object.keys(window.PLATRE_MEDIA.images).forEach(id=>M.images[id]=window.PLATRE_MEDIA.images[id]);
-    M.remote=normSlots(window.PLATRE_MEDIA.slots);
-    const lg=normLogo(window.PLATRE_MEDIA.logo);if(lg)M.logo=lg;
+    const P=window.PLATRE_MEDIA;
+    Object.keys(P.images).forEach(id=>M.images[id]=P.images[id]);
+    M.remote=normSlots(P.slots);
+    const lg=normLogo(P.logo);if(lg)M.logo=lg;
+    if(P.extras)M.xRemote=P.extras;
+    if(P.pop)M.popRemote=P.pop;
   }
   applyLang();
   const mine=await dbAllFrom('platre-media');
   mine.forEach(r=>{if(r&&r.url)M.images[r.id]=r;});
-  paint();renderLib();renderSlots();
+  renderServices();renderGallery();paint();renderLib();renderSlots();renderExtrasAdmin();fillPop();
   await loadRemote();
   verifySession();
   [1200,3000,6000].forEach(ms=>setTimeout(paint,ms));
