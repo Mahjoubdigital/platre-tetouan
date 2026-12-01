@@ -1,4 +1,4 @@
-const CACHE = 'platre-expert-v1';
+const CACHE = 'platre-expert-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -28,8 +28,9 @@ self.addEventListener('fetch', (e) => {
   if (/\.(jpg|jpeg|png|webp|svg)$/i.test(url.pathname)) {
     e.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((r) => {
-        const cp = r.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); return r;
-      }))
+        if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); }
+        return r;
+      }).catch(() => hit))
     );
   }
 });
