@@ -700,6 +700,7 @@ function renderGallery(){
     const item = document.createElement('figure');
     item.className = 'gal-item';
     item.dataset.arijSlot = g.id;
+    item.dataset.slot = g.id;
     item.innerHTML = `
       <img src="" alt="" loading="lazy">
       <div class="cap"><span data-i18n="${g.title}"></span><small data-i18n="${g.tag}"></small></div>
