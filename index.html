@@ -669,6 +669,7 @@ function renderServices(){
     card.className = 'svc-card';
     card.dataset.service = s.id;
     card.innerHTML = `
+      <div class="svc-media"></div>
       <div class="svc-icon">${s.icon}</div>
       <h3 data-i18n="${s.title}"></h3>
       <p data-i18n="${s.desc}"></p>
