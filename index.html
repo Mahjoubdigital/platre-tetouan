@@ -274,6 +274,22 @@ footer .brand-logo{box-shadow:none}
   .svc-grid,.gal-grid{grid-template-columns:1fr}
   form{padding:22px}
 }
+  /* REFUERZO MÓVIL: imágenes pintadas siempre visibles */
+@media (max-width:700px){
+  #servicios .svc-media,
+  #galeria .gal-item,
+  #galeria .gal-item img,
+  #inicio .hero-visual .slot-media,
+  #sobre .about-visual .slot-media{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #servicios .svc-media{min-height:150px!important}
+  #galeria .gal-item img{width:100%!important;height:100%!important;object-fit:cover!important;min-height:150px!important}
+  #inicio .hero-visual .slot-media,
+  #sobre .about-visual .slot-media{position:absolute!important;inset:0!important}
+}
 </style>
 </head>
 <body>
