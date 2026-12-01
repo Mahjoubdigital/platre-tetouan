@@ -10,11 +10,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ihtjowseaienwqvgqaat.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  var SUPABASE_URL = 'https://ihtjowseaienwqvgqaat.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodGpvd3NlYWllbndxdmdxYWF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjc5MDEsImV4cCI6MjExMTY0MzkwMX0.TSLjUE9JgVJO0SDXo-vWCrev3k6tmvPAc-Xhks_t3II';
+</script>
 <style>
 :root{
   --pink:#f01879; --cyan:#29b6d8; --dark:#0d1b2e; --ink:#12233d; --muted:#64748b;
-  --bg:#f8fafc; --card:#ffffff; --line:#e3e8f0; --ok:#16a34a; --warn:#f59e0b; --err:#e11d48;
+  --bg:#f8fafc; --card:#ffffff; --line:#e3e8f0;
   --grad:linear-gradient(135deg,#f01879 0%,#29b6d8 100%);
   --shadow-sm:0 4px 14px rgba(13,27,46,.06);
   --shadow-md:0 14px 40px rgba(13,27,46,.10);
@@ -22,26 +27,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  color:var(--ink);background:var(--bg);line-height:1.6;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html[dir="rtl"] body{direction:rtl}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .container{max-width:1200px;margin:0 auto;padding:0 22px}
-
-/* LOGO */
 .brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
-
-/* HEADER */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(255,255,255,.85);backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(227,232,240,.6);
-  transition:.3s;
-}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,232,240,.6);transition:.3s}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;max-width:1200px;margin:0 auto;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;font:900 22px/1 'Inter',sans-serif;letter-spacing:.5px}
 .brand b:first-of-type{color:var(--pink)}
@@ -52,120 +44,51 @@ header{
 .menu a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--grad);transition:.25s}
 .menu a:hover::after{width:100%}
 .nav-right{display:flex;align-items:center;gap:10px}
-.lang-select{
-  background:var(--card);border:1px solid var(--line);border-radius:8px;
-  padding:8px 12px;font:600 13px 'Inter',sans-serif;color:var(--ink);cursor:pointer;
-}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:11px 20px;border-radius:999px;font:700 14px/1 'Inter',sans-serif;
-  cursor:pointer;border:0;transition:.22s;white-space:nowrap;
-}
+.lang-select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:600 13px 'Inter',sans-serif;color:var(--ink);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:700 14px/1 'Inter',sans-serif;cursor:pointer;border:0;transition:.22s;white-space:nowrap}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(240,24,121,.35)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(240,24,121,.48)}
 .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn-outline:hover{border-color:var(--pink);color:var(--pink)}
 .burger{display:none;background:none;border:0;cursor:pointer;font-size:24px}
-
-/* HERO */
 #inicio{padding:140px 0 80px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
-.hero h1{
-  font:900 clamp(36px,5vw,58px)/1.05 'Inter',sans-serif;
-  letter-spacing:-1.5px;margin-bottom:20px;
-}
+.hero h1{font:900 clamp(36px,5vw,58px)/1.05 'Inter',sans-serif;letter-spacing:-1.5px;margin-bottom:20px}
 .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{font-size:18px;color:var(--muted);margin-bottom:30px;max-width:520px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-visual{
-  aspect-ratio:1/1;border-radius:30px;position:relative;
-  background:var(--grad);overflow:hidden;box-shadow:var(--shadow-lg);
-}
-.hero-visual::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 50%),
-             radial-gradient(circle at 70% 80%,rgba(255,255,255,.2),transparent 50%);
-}
-/* Lienzos pintables para hero y "Artisan plâtrier" */
-.hero-visual .slot-media,
-.about-visual .slot-media{
-  position:absolute;inset:0;
-  background-position:center;background-size:cover;background-repeat:no-repeat;
-}
-.hero-badge{
-  position:absolute;bottom:24px;left:24px;right:24px;z-index:1;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
-  border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;
-}
+.hero-visual{aspect-ratio:1/1;border-radius:30px;position:relative;background:var(--grad);overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 50%),radial-gradient(circle at 70% 80%,rgba(255,255,255,.2),transparent 50%)}
+.hero-visual .slot-media,.about-visual .slot-media{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat}
+.hero-badge{position:absolute;bottom:24px;left:24px;right:24px;z-index:1;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px}
 .hero-badge-icon{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:20px}
 .hero-badge strong{display:block;font:800 15px/1 'Inter',sans-serif}
 .hero-badge small{color:var(--muted);font-size:12px}
-
-/* SECTIONS */
 section{padding:90px 0}
 .section-head{text-align:center;max-width:720px;margin:0 auto 60px}
-.section-tag{
-  display:inline-block;font:700 13px/1 'Inter',sans-serif;letter-spacing:1.5px;
-  color:var(--pink);text-transform:uppercase;margin-bottom:12px;
-}
+.section-tag{display:inline-block;font:700 13px/1 'Inter',sans-serif;letter-spacing:1.5px;color:var(--pink);text-transform:uppercase;margin-bottom:12px}
 .section-head h2{font:900 clamp(30px,4vw,44px)/1.1 'Inter',sans-serif;letter-spacing:-1px;margin-bottom:14px}
 .section-head p{font-size:17px;color:var(--muted)}
-
-/* SERVICES — imagen arriba, SIN iconos, SIN hover de color */
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.svc-card{
-  background:var(--card);border-radius:20px;padding:0;
-  border:1px solid var(--line);cursor:pointer;transition:.25s;position:relative;overflow:hidden;
-}
+.svc-card{background:var(--card);border-radius:20px;padding:0;border:1px solid var(--line);cursor:pointer;transition:.25s;position:relative;overflow:hidden}
 .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
-.svc-media{
-  height:170px;
-  background:
-    radial-gradient(circle at 25% 18%, rgba(255,255,255,.35), transparent 55%),
-    radial-gradient(circle at 82% 88%, rgba(255,255,255,.20), transparent 55%),
-    linear-gradient(135deg,#f01879 0%,#29b6d8 100%);
-}
-.svc-card:nth-child(3n) .svc-media{
-  background:
-    radial-gradient(circle at 75% 15%, rgba(255,255,255,.30), transparent 55%),
-    linear-gradient(135deg,#29b6d8 0%,#f01879 100%);
-}
-.svc-card:nth-child(4n) .svc-media{
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255,255,255,.28), transparent 60%),
-    linear-gradient(160deg,#ff5aa0 0%,#29b6d8 100%);
-}
+.svc-media{height:170px;background:radial-gradient(circle at 25% 18%,rgba(255,255,255,.35),transparent 55%),radial-gradient(circle at 82% 88%,rgba(255,255,255,.20),transparent 55%),linear-gradient(135deg,#f01879 0%,#29b6d8 100%);background-size:cover;background-position:center}
+.svc-card:nth-child(3n) .svc-media{background:radial-gradient(circle at 75% 15%,rgba(255,255,255,.30),transparent 55%),linear-gradient(135deg,#29b6d8 0%,#f01879 100%)}
+.svc-card:nth-child(4n) .svc-media{background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#ff5aa0 0%,#29b6d8 100%)}
 .svc-card h3{font:800 18px/1.2 'Inter',sans-serif;padding:20px 24px 0}
 .svc-card p{color:var(--muted);font-size:14.5px;padding:10px 24px 24px}
-
-/* GALLERY */
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.gal-item{
-  aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:zoom-in;
-  position:relative;background:#e3e8f0;
-  transition:.25s;
-}
+.gal-item{aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative;background:#e3e8f0;transition:.25s}
 .gal-item:hover{transform:scale(1.02);box-shadow:var(--shadow-md)}
 .gal-item img{width:100%;height:100%;object-fit:cover;transition:.4s}
 .gal-item:hover img{transform:scale(1.08)}
-.gal-item .cap{
-  position:absolute;inset:auto 0 0 0;padding:14px 18px;
-  background:linear-gradient(to top,rgba(13,27,46,.88),transparent);
-  color:#fff;font:700 14px/1.3 'Inter',sans-serif;
-}
+.gal-item .cap{position:absolute;inset:auto 0 0 0;padding:14px 18px;background:linear-gradient(to top,rgba(13,27,46,.88),transparent);color:#fff;font:700 14px/1.3 'Inter',sans-serif}
 .gal-item .cap small{display:block;color:#cfe6f5;font-weight:500;font-size:12px;margin-top:3px}
-
-/* ABOUT */
 #sobre{background:var(--dark);color:#fff}
 .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
-.about-visual{
-  aspect-ratio:1/1;border-radius:24px;
-  background:linear-gradient(135deg,#1e3a5f,#0d1b2e);
-  display:grid;place-items:center;overflow:hidden;position:relative;
-}
+.about-visual{aspect-ratio:1/1;border-radius:24px;background:linear-gradient(135deg,#1e3a5f,#0d1b2e);display:grid;place-items:center;overflow:hidden;position:relative}
 .about-visual::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:.15}
 .about-ph{position:relative;z-index:1}
-/* Cuando hay foto asignada, ocultar el placeholder del emoji */
 .about-visual:has(.slot-media[style*="background-image"]) .about-ph{display:none}
 .about h2{color:#fff;font:900 clamp(30px,4vw,42px)/1.1 'Inter',sans-serif;margin-bottom:20px}
 .about p{color:#cbd5e1;margin-bottom:16px;font-size:16px}
@@ -173,16 +96,9 @@ section{padding:90px 0}
 .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;text-align:center}
 .stat b{display:block;font:900 28px/1 'Inter',sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:12px;color:#94a3b8;margin-top:4px;display:block}
-
-/* FEATURES */
-.feat{
-  background:linear-gradient(135deg,#fff0f7 0%,#e8f7fb 100%);
-  padding:70px 0;text-align:center;
-}
+.feat{background:linear-gradient(135deg,#fff0f7 0%,#e8f7fb 100%);padding:70px 0;text-align:center}
 .feat h3{font:900 clamp(24px,3vw,32px)/1.1 'Inter',sans-serif;margin-bottom:14px}
 .feat p{color:var(--muted);max-width:560px;margin:0 auto 24px;font-size:16px}
-
-/* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
 .contact-info h2{font:900 clamp(28px,3.5vw,38px)/1.1 'Inter',sans-serif;margin-bottom:16px}
 .contact-info>p{color:var(--muted);margin-bottom:30px}
@@ -195,14 +111,9 @@ section{padding:90px 0}
 form{background:var(--card);padding:32px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .field{margin-bottom:18px}
 .field label{display:block;font:600 13px 'Inter',sans-serif;margin-bottom:6px;color:#475569}
-.field input,.field textarea{
-  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
-  font:500 14px 'Inter',sans-serif;color:var(--ink);background:#fff;transition:.2s;font-family:inherit;
-}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:500 14px 'Inter',sans-serif;color:var(--ink);background:#fff;transition:.2s;font-family:inherit}
 .field input:focus,.field textarea:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 4px rgba(240,24,121,.1)}
 .field textarea{resize:vertical;min-height:110px}
-
-/* FOOTER */
 footer{background:var(--dark);color:#cbd5e1;padding:60px 0 24px}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:40px}
 footer h4{color:#fff;font:800 14px/1.2 'Inter',sans-serif;letter-spacing:.5px;margin-bottom:18px;text-transform:uppercase}
@@ -214,49 +125,27 @@ footer ul a:hover{color:#fff}
 .foot-contact a{display:block;font-size:14px;color:#94a3b8;margin-bottom:8px}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;text-align:center;font-size:13px;color:#64748b}
 footer .brand-logo{box-shadow:none}
-
-/* MODAL */
-.modal{
-  position:fixed;inset:0;z-index:200;background:rgba(13,27,46,.65);backdrop-filter:blur(4px);
-  display:flex;align-items:center;justify-content:center;padding:18px;
-  opacity:0;visibility:hidden;transition:.25s;
-}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(13,27,46,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.25s}
 .modal.active{opacity:1;visibility:visible}
-.modal-box{
-  background:#fff;border-radius:22px;max-width:580px;width:100%;max-height:86vh;overflow:auto;
-  position:relative;box-shadow:var(--shadow-lg);
-  transform:translateY(20px) scale(.98);transition:.3s;
-}
+.modal-box{background:#fff;border-radius:22px;max-width:580px;width:100%;max-height:86vh;overflow:auto;position:relative;box-shadow:var(--shadow-lg);transform:translateY(20px) scale(.98);transition:.3s}
 .modal.active .modal-box{transform:none}
-.modal-hero{height:220px;background:var(--grad);position:relative;overflow:hidden}
+.modal-hero{height:220px;background:var(--grad);position:relative;overflow:hidden;background-size:cover;background-position:center}
 .modal-hero img{width:100%;height:100%;object-fit:cover}
 .modal-body{padding:26px 28px}
 .modal-body h3{font:800 22px/1.2 'Inter',sans-serif;margin-bottom:12px}
 .modal-body p{color:#475569;font-size:15px;margin-bottom:16px}
 .modal-body ul{padding-left:20px;color:#475569;font-size:14px;margin-bottom:22px}
 .modal-body ul li{margin-bottom:8px;line-height:1.6}
-.modal-close{
-  position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
-  background:rgba(13,27,46,.7);color:#fff;border:0;font-size:20px;cursor:pointer;z-index:2;
-}
+.modal-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(13,27,46,.7);color:#fff;border:0;font-size:20px;cursor:pointer;z-index:2}
 .modal-close:hover{background:rgba(13,27,46,.95)}
-
-/* LIGHTBOX */
-.lightbox{
-  position:fixed;inset:0;z-index:300;background:rgba(10,12,20,.92);
-  display:flex;align-items:center;justify-content:center;padding:30px;cursor:zoom-out;
-  opacity:0;visibility:hidden;transition:.25s;
-}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(10,12,20,.92);display:flex;align-items:center;justify-content:center;padding:30px;cursor:zoom-out;opacity:0;visibility:hidden;transition:.25s}
 .lightbox.active{opacity:1;visibility:visible}
 .lightbox img{max-width:92vw;max-height:82vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .lightbox .cap{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font:600 15px 'Inter',sans-serif;text-align:center}
-
-/* RESPONSIVE */
 @media (max-width:960px){
   .hero-grid,.about-grid,.contact-grid,.foot-grid{grid-template-columns:1fr;gap:40px}
   .foot-grid{gap:30px}
   .hero-visual,.about-visual{max-width:460px;margin:0 auto;width:100%}
-  .stats{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:700px){
   .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:18px 22px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
@@ -269,26 +158,16 @@ footer .brand-logo{box-shadow:none}
   .stats{grid-template-columns:1fr;gap:10px}
   .svc-grid,.gal-grid{grid-template-columns:1fr 1fr}
   .brand-logo{width:36px;height:36px;border-radius:10px}
+  /* REFUERZO MÓVIL: imágenes siempre visibles */
+  #servicios .svc-media,#galeria .gal-item,#galeria .gal-item img,
+  #inicio .hero-visual .slot-media,#sobre .about-visual .slot-media{display:block!important;visibility:visible!important;opacity:1!important}
+  #servicios .svc-media{min-height:150px!important}
+  #galeria .gal-item img{width:100%!important;height:100%!important;object-fit:cover!important;min-height:150px!important}
+  #inicio .hero-visual .slot-media,#sobre .about-visual .slot-media{position:absolute!important;inset:0!important}
 }
 @media (max-width:480px){
   .svc-grid,.gal-grid{grid-template-columns:1fr}
   form{padding:22px}
-}
-  /* REFUERZO MÓVIL: imágenes pintadas siempre visibles */
-@media (max-width:700px){
-  #servicios .svc-media,
-  #galeria .gal-item,
-  #galeria .gal-item img,
-  #inicio .hero-visual .slot-media,
-  #sobre .about-visual .slot-media{
-    display:block!important;
-    visibility:visible!important;
-    opacity:1!important;
-  }
-  #servicios .svc-media{min-height:150px!important}
-  #galeria .gal-item img{width:100%!important;height:100%!important;object-fit:cover!important;min-height:150px!important}
-  #inicio .hero-visual .slot-media,
-  #sobre .about-visual .slot-media{position:absolute!important;inset:0!important}
 }
 </style>
 </head>
@@ -320,7 +199,6 @@ footer .brand-logo{box-shadow:none}
   </div>
 </header>
 
-<!-- HERO -->
 <section id="inicio">
   <div class="container hero-grid hero">
     <div>
@@ -332,8 +210,8 @@ footer .brand-logo{box-shadow:none}
         <a href="#servicios" class="btn btn-outline" data-i18n="cta.services">Voir nos services</a>
       </div>
     </div>
-    <div class="hero-visual" data-arij-slot="hero" data-slot="hero">
-      <div class="slot-media"></div>
+    <div class="hero-visual" data-slot="hero">
+      <div class="slot-media" data-slot="hero"></div>
       <div class="hero-badge">
         <div class="hero-badge-icon">🏛️</div>
         <div>
@@ -345,7 +223,6 @@ footer .brand-logo{box-shadow:none}
   </div>
 </section>
 
-<!-- SERVICES -->
 <section id="servicios">
   <div class="container">
     <div class="section-head">
@@ -357,7 +234,6 @@ footer .brand-logo{box-shadow:none}
   </div>
 </section>
 
-<!-- GALLERY -->
 <section id="galeria" style="background:#fff">
   <div class="container">
     <div class="section-head">
@@ -369,11 +245,10 @@ footer .brand-logo{box-shadow:none}
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="sobre">
   <div class="container about-grid about">
-    <div class="about-visual" data-arij-slot="painter" data-slot="painter">
-      <div class="slot-media"></div>
+    <div class="about-visual" data-slot="painter">
+      <div class="slot-media" data-slot="painter"></div>
       <div class="about-ph" style="text-align:center;padding:40px">
         <div style="font-size:80px;margin-bottom:10px">👷</div>
         <div style="font:900 22px/1.2 'Inter',sans-serif;color:#fff">Artisan plâtrier</div>
@@ -394,7 +269,6 @@ footer .brand-logo{box-shadow:none}
   </div>
 </section>
 
-<!-- FEATURES -->
 <section class="feat">
   <div class="container">
     <h3 data-i18n="feat.title">Des matériaux de qualité, des résultats qui durent</h3>
@@ -403,65 +277,27 @@ footer .brand-logo{box-shadow:none}
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contacto">
   <div class="container contact-grid">
     <div class="contact-info">
       <span class="section-tag" data-i18n="contact.tag">Contact</span>
       <h2 data-i18n="contact.title">Parlons de votre projet</h2>
       <p data-i18n="contact.sub">Nous répondons rapidement par WhatsApp ou via ce formulaire.</p>
-      <div class="info-item">
-        <div class="info-icon">📍</div>
-        <div>
-          <strong data-i18n="contact.address">Adresse</strong>
-          <span>Casablanca, Maroc</span>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon">📞</div>
-        <div>
-          <strong data-i18n="contact.phone">Téléphone</strong>
-          <a href="tel:+212670964030">+212 670 964 030</a>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon">✉️</div>
-        <div>
-          <strong>Email</strong>
-          <a href="mailto:contact@professionnelsmaroc.click">contact@professionnelsmaroc.click</a>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon">💬</div>
-        <div>
-          <strong>WhatsApp</strong>
-          <a href="https://wa.me/212670964030?text=Bonjour%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener" data-i18n="contact.waBtn">Demander un devis</a>
-        </div>
-      </div>
+      <div class="info-item"><div class="info-icon">📍</div><div><strong data-i18n="contact.address">Adresse</strong><span>Casablanca, Maroc</span></div></div>
+      <div class="info-item"><div class="info-icon">📞</div><div><strong data-i18n="contact.phone">Téléphone</strong><a href="tel:+212670964030">+212 670 964 030</a></div></div>
+      <div class="info-item"><div class="info-icon">✉️</div><div><strong>Email</strong><a href="mailto:contact@professionnelsmaroc.click">contact@professionnelsmaroc.click</a></div></div>
+      <div class="info-item"><div class="info-icon">💬</div><div><strong>WhatsApp</strong><a href="https://wa.me/212670964030?text=Bonjour%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener" data-i18n="contact.waBtn">Demander un devis</a></div></div>
     </div>
     <form id="contactForm">
-      <div class="field">
-        <label data-i18n="form.name">Nom complet</label>
-        <input type="text" name="name" required>
-      </div>
-      <div class="field">
-        <label data-i18n="form.phone">Téléphone</label>
-        <input type="tel" name="phone" required>
-      </div>
-      <div class="field">
-        <label data-i18n="form.service">Service souhaité</label>
-        <input type="text" name="service">
-      </div>
-      <div class="field">
-        <label data-i18n="form.message">Message</label>
-        <textarea name="message" rows="4"></textarea>
-      </div>
+      <div class="field"><label data-i18n="form.name">Nom complet</label><input type="text" name="name" required></div>
+      <div class="field"><label data-i18n="form.phone">Téléphone</label><input type="tel" name="phone" required></div>
+      <div class="field"><label data-i18n="form.service">Service souhaité</label><input type="text" name="service"></div>
+      <div class="field"><label data-i18n="form.message">Message</label><textarea name="message" rows="4"></textarea></div>
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="form.send">Envoyer le message</button>
     </form>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="foot-grid">
@@ -501,11 +337,10 @@ footer .brand-logo{box-shadow:none}
   </div>
 </footer>
 
-<!-- MODAL DE SERVICIO -->
 <div class="modal" id="serviceModal">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    <div class="modal-hero" data-arij-slot="modal"></div>
+    <div class="modal-hero" id="modalHero"></div>
     <div class="modal-body">
       <h3 id="modalTitle"></h3>
       <p id="modalDesc"></p>
@@ -515,7 +350,6 @@ footer .brand-logo{box-shadow:none}
   </div>
 </div>
 
-<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <img src="" alt="" id="lightboxImg">
   <div class="cap" id="lightboxCap"></div>
@@ -523,12 +357,11 @@ footer .brand-logo{box-shadow:none}
 
 <script>
 /* ============================================================
-   PLÂTRE EXPERT — i18n + data + interactividad
+   PLÂTRE EXPERT — i18n + datos + interactividad
 ============================================================ */
 const WA = '212670964030';
 const waLink = (txt) => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 
-/* ---------- TRADUCCIONES ---------- */
 const I18N = {
   fr:{
     "nav.home":"Accueil","nav.services":"Services","nav.gallery":"Galerie","nav.about":"À propos","nav.contact":"Contact",
@@ -561,8 +394,7 @@ const I18N = {
     "form.name":"Nom complet","form.phone":"Téléphone","form.service":"Service souhaité","form.message":"Message","form.send":"Envoyer le message",
     "foot.desc":"Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan et Casablanca.",
     "foot.services":"Services","foot.links":"Liens","foot.contact":"Contact","foot.rights":"Tous droits réservés.",
-    "modal.cta":"Demander un devis pour ce service",
-    "bullet.title":"Ce que nous proposons :"
+    "modal.cta":"Demander un devis pour ce service"
   },
   es:{
     "nav.home":"Inicio","nav.services":"Servicios","nav.gallery":"Galería","nav.about":"Nosotros","nav.contact":"Contacto",
@@ -595,8 +427,7 @@ const I18N = {
     "form.name":"Nombre completo","form.phone":"Teléfono","form.service":"Servicio deseado","form.message":"Mensaje","form.send":"Enviar mensaje",
     "foot.desc":"Expertos en yeso, escayola, molduras, falsos techos y enlucidos decorativos en Tetuán y Casablanca.",
     "foot.services":"Servicios","foot.links":"Enlaces","foot.contact":"Contacto","foot.rights":"Todos los derechos reservados.",
-    "modal.cta":"Pedir presupuesto para este servicio",
-    "bullet.title":"Lo que ofrecemos:"
+    "modal.cta":"Pedir presupuesto para este servicio"
   },
   en:{
     "nav.home":"Home","nav.services":"Services","nav.gallery":"Gallery","nav.about":"About","nav.contact":"Contact",
@@ -629,8 +460,7 @@ const I18N = {
     "form.name":"Full name","form.phone":"Phone","form.service":"Desired service","form.message":"Message","form.send":"Send message",
     "foot.desc":"Experts in plaster, staff, moldings, false ceilings and decorative finishes in Tetouan and Casablanca.",
     "foot.services":"Services","foot.links":"Links","foot.contact":"Contact","foot.rights":"All rights reserved.",
-    "modal.cta":"Request a quote for this service",
-    "bullet.title":"What we offer:"
+    "modal.cta":"Request a quote for this service"
   },
   ar:{
     "nav.home":"الرئيسية","nav.services":"الخدمات","nav.gallery":"المعرض","nav.about":"من نحن","nav.contact":"اتصل بنا",
@@ -663,12 +493,10 @@ const I18N = {
     "form.name":"الاسم الكامل","form.phone":"الهاتف","form.service":"الخدمة المطلوبة","form.message":"الرسالة","form.send":"إرسال الرسالة",
     "foot.desc":"خبراء في الجبس والإسكايولا والقوالب والأسقف المستعارة والطلاءات الزخرفية بتطوان والدار البيضاء.",
     "foot.services":"الخدمات","foot.links":"روابط","foot.contact":"اتصل","foot.rights":"جميع الحقوق محفوظة.",
-    "modal.cta":"اطلب عرض سعر لهذه الخدمة",
-    "bullet.title":"ما نقدمه:"
+    "modal.cta":"اطلب عرض سعر لهذه الخدمة"
   }
 };
 
-/* ---------- DATOS DE SERVICIOS ---------- */
 const SERVICES = [
   {id:'platre_traditionnel',title:'svc.s1.t',desc:'svc.s1.d',bullets:['Préparation soignée des supports','Enduit en plusieurs couches','Finition lisse ou talochée','Matériaux de premières marques']},
   {id:'staff_moulures',title:'svc.s2.t',desc:'svc.s2.d',bullets:['Création sur mesure','Corniches classiques et modernes','Rosaces sculptées','Pose par artisans experts']},
@@ -681,7 +509,6 @@ const SERVICES = [
   {id:'isolation',title:'svc.s9.t',desc:'svc.s9.d',bullets:['Isolation par l\'intérieur','ITE (isolation extérieure)','Économies d\'énergie','Matériaux certifiés']}
 ];
 
-/* ---------- DATOS DE GALERÍA ---------- */
 const GALLERY = [
   {id:'salon',title:'gal.g1.t',tag:'gal.g1.s'},
   {id:'villa',title:'gal.g2.t',tag:'gal.g2.s'},
@@ -691,7 +518,6 @@ const GALLERY = [
   {id:'commerce',title:'gal.g6.t',tag:'gal.g6.s'}
 ];
 
-/* ---------- RENDERIZADO ---------- */
 function renderServices(){
   const grid = document.getElementById('svcGrid');
   grid.innerHTML = '';
@@ -700,7 +526,7 @@ function renderServices(){
     card.className = 'svc-card';
     card.dataset.service = s.id;
     card.innerHTML = `
-      <div class="svc-media"></div>
+      <div class="svc-media" data-slot="${s.id}"></div>
       <h3 data-i18n="${s.title}"></h3>
       <p data-i18n="${s.desc}"></p>
     `;
@@ -715,86 +541,72 @@ function renderGallery(){
   GALLERY.forEach(g=>{
     const item = document.createElement('figure');
     item.className = 'gal-item';
-    item.dataset.arijSlot = g.id;
     item.dataset.slot = g.id;
-    item.innerHTML = `
-      <img src="" alt="" loading="lazy">
-      <div class="cap"><span data-i18n="${g.title}"></span><small data-i18n="${g.tag}"></small></div>
-    `;
+    const im = document.createElement('img');
+    im.dataset.slot = g.id;
+    im.alt = '';
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    im.style.visibility = 'hidden';
+    im.addEventListener('load',()=>{ im.style.visibility='visible'; });
+    im.addEventListener('error',()=>{ im.style.visibility='hidden'; });
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.innerHTML = `<span data-i18n="${g.title}"></span><small data-i18n="${g.tag}"></small>`;
+    item.appendChild(im);
+    item.appendChild(cap);
     item.addEventListener('click',()=>{
-      const im = item.querySelector('img');
-      if(im && im.src) openLightbox(im.src, t(g.title)+' — '+t(g.tag));
+      const src = im.getAttribute('src');
+      if(src) openLightbox(src, t(g.title)+' — '+t(g.tag));
     });
     grid.appendChild(item);
   });
 }
 
-/* ---------- i18n ENGINE ---------- */
 let currentLang = localStorage.getItem('platre_lang') || 'fr';
-
 function t(key){
   const dict = I18N[currentLang] || I18N.fr;
   const val = dict[key];
-  if(typeof val === 'string') return val;
-  return key;
+  return typeof val === 'string' ? val : key;
 }
-
 function applyI18n(){
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.dataset.i18n;
-    const val = t(key);
+    const val = t(el.dataset.i18n);
     if(typeof val === 'string') el.innerHTML = val;
   });
   document.getElementById('langSelect').value = currentLang;
 }
-
 document.getElementById('langSelect').addEventListener('change',e=>{
   currentLang = e.target.value;
   localStorage.setItem('platre_lang', currentLang);
   applyI18n();
 });
 
-/* ---------- MODAL SERVICIO ---------- */
 const modal = document.getElementById('serviceModal');
 function openServiceModal(s){
   document.getElementById('modalTitle').innerHTML = t(s.title);
   document.getElementById('modalDesc').innerHTML = t(s.desc);
   const ul = document.getElementById('modalBullets');
   ul.innerHTML = '';
-  s.bullets.forEach(b=>{
-    const li = document.createElement('li'); li.textContent = b; ul.appendChild(li);
-  });
-  const cta = document.getElementById('modalCta');
+  s.bullets.forEach(b=>{ const li=document.createElement('li'); li.textContent=b; ul.appendChild(li); });
   const svcName = t(s.title);
-  const msg = currentLang==='ar'
-    ? `مرحبا، أود الحصول على عرض سعر لخدمة: ${svcName}`
-    : currentLang==='es'
-    ? `Hola, quiero un presupuesto para el servicio: ${svcName}`
-    : currentLang==='en'
-    ? `Hello, I want a quote for the service: ${svcName}`
+  const msg = currentLang==='ar' ? `مرحبا، أود الحصول على عرض سعر لخدمة: ${svcName}`
+    : currentLang==='es' ? `Hola, quiero un presupuesto para el servicio: ${svcName}`
+    : currentLang==='en' ? `Hello, I want a quote for the service: ${svcName}`
     : `Bonjour, je souhaite un devis pour le service : ${svcName}`;
-  cta.href = waLink(msg);
-  const hero = modal.querySelector('.modal-hero');
-  const slotEl = document.querySelector(`[data-arij-slot="${s.id}"] img, [data-service="${s.id}"] .svc-media`);
+  document.getElementById('modalCta').href = waLink(msg);
+  const hero = document.getElementById('modalHero');
   hero.innerHTML = '';
   hero.style.backgroundImage = '';
-  if(slotEl){
-    let bg = '';
-    if(slotEl.tagName === 'IMG') bg = slotEl.src;
-    else bg = getComputedStyle(slotEl).backgroundImage;
-    if(bg && bg !== 'none'){
-      if(slotEl.tagName === 'IMG'){ const img = document.createElement('img'); img.src = bg; hero.appendChild(img); }
-      else { hero.style.backgroundImage = bg; hero.style.backgroundSize='cover'; hero.style.backgroundPosition='center'; }
-    }
-  }
+  const u = IMG_URLS[s.id];
+  if(u){ hero.style.backgroundImage = 'url("'+u+'")'; }
   modal.classList.add('active');
 }
 document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('active'));
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('active');});
+modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.remove('active'); });
 
-/* ---------- LIGHTBOX ---------- */
 const lb = document.getElementById('lightbox');
 function openLightbox(src, cap){
   document.getElementById('lightboxImg').src = src;
@@ -803,10 +615,9 @@ function openLightbox(src, cap){
 }
 lb.addEventListener('click',()=>lb.classList.remove('active'));
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){modal.classList.remove('active');lb.classList.remove('active');}
+  if(e.key==='Escape'){ modal.classList.remove('active'); lb.classList.remove('active'); }
 });
 
-/* ---------- BURGER MENU ---------- */
 document.getElementById('burger').addEventListener('click',()=>{
   document.getElementById('menu').classList.toggle('open');
 });
@@ -814,51 +625,134 @@ document.querySelectorAll('#menu a').forEach(a=>{
   a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open'));
 });
 
-/* ---------- FORMULARIO → WHATSAPP ---------- */
 document.getElementById('contactForm').addEventListener('submit',e=>{
   e.preventDefault();
   const fd = new FormData(e.target);
-  const name = fd.get('name') || '';
-  const phone = fd.get('phone') || '';
-  const service = fd.get('service') || '';
-  const message = fd.get('message') || '';
+  const name = fd.get('name')||'', phone = fd.get('phone')||'', service = fd.get('service')||'', message = fd.get('message')||'';
   const intro = currentLang==='ar' ? 'مرحبا، أود التواصل معكم'
     : currentLang==='es' ? 'Hola, quiero contactar con vosotros'
     : currentLang==='en' ? 'Hello, I want to contact you'
     : 'Bonjour, je souhaite vous contacter';
-  const txt = `${intro}\n\nNom: ${name}\nTéléphone: ${phone}\nService: ${service}\nMessage: ${message}`;
-  window.open(waLink(txt),'_blank');
+  window.open(waLink(`${intro}\n\nNom: ${name}\nTéléphone: ${phone}\nService: ${service}\nMessage: ${message}`),'_blank');
 });
 
-/* ---------- HEADER SCROLL ---------- */
 window.addEventListener('scroll',()=>{
-  const h = document.querySelector('header');
-  h.style.boxShadow = window.scrollY>20 ? '0 8px 30px rgba(13,27,46,.08)' : 'none';
+  document.querySelector('header').style.boxShadow = window.scrollY>20 ? '0 8px 30px rgba(13,27,46,.08)' : 'none';
 });
 
-/* ---------- SERVICE WORKER ---------- */
+/* ============================================================
+   CARGA DIRECTA DE IMÁGENES — Supabase público + fallback local
+   (independiente del pintado heurístico: funciona en móvil)
+============================================================ */
+const SB = window.SUPABASE_URL;
+const SBK = window.SUPABASE_ANON_KEY;
+const IMG_BASE = SB + '/storage/v1/object/public/site-images/';
+let IMG_URLS = {};
+let REMOTE_URLS = null;
+
+function fetchRemoteUrls(){
+  return fetch(SB + '/rest/v1/site_media?select=id,data&id=in.(slots,library)', {
+    headers: { apikey: SBK, Authorization: 'Bearer ' + SBK },
+    cache: 'no-store'
+  })
+  .then(r => r.ok ? r.json() : [])
+  .then(rows => {
+    const out = {};
+    (rows||[]).forEach(r => {
+      if(r.id === 'slots' && r.data){
+        Object.keys(r.data).forEach(k => {
+          const s = r.data[k];
+          if(s && s.path) out[k] = IMG_BASE + s.path + '?v=' + (s.v || 1);
+        });
+      }
+    });
+    return out;
+  })
+  .catch(() => ({}));
+}
+
+function localUrls(){
+  return new Promise(res => {
+    let slots = {};
+    try { slots = JSON.parse(localStorage.getItem('platre_slots') || '{}') || {}; } catch(e){}
+    if(!Object.keys(slots).length || !('indexedDB' in window)) return res({});
+    try {
+      const rq = indexedDB.open('platre-media', 1);
+      rq.onupgradeneeded = () => { if(!rq.result.objectStoreNames.contains('images')) rq.result.createObjectStore('images',{keyPath:'id'}); };
+      rq.onsuccess = () => {
+        try {
+          const g = rq.result.transaction('images','readonly').objectStore('images').getAll();
+          g.onsuccess = () => {
+            const byId = {}; (g.result||[]).forEach(r => byId[r.id] = r);
+            const out = {};
+            Object.keys(slots).forEach(k => { const r = byId[slots[k]]; if(r && r.url) out[k] = r.url; });
+            res(out);
+          };
+          g.onerror = () => res({});
+        } catch(e){ res({}); }
+      };
+      rq.onerror = () => res({});
+    } catch(e){ res({}); }
+  });
+}
+
+function applyImages(){
+  document.querySelectorAll('.svc-media[data-slot], .slot-media[data-slot]').forEach(el => {
+    const u = IMG_URLS[el.dataset.slot];
+    if(!u) return;
+    if(el.style.backgroundImage !== 'url("'+u+'")'){
+      el.style.backgroundImage = 'url("'+u+'")';
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+      el.style.backgroundRepeat = 'no-repeat';
+    }
+    el.style.display = 'block';
+    el.dataset.arijSlot = el.dataset.slot;
+  });
+  document.querySelectorAll('#galGrid img[data-slot]').forEach(img => {
+    const u = IMG_URLS[img.dataset.slot];
+    if(!u) return;
+    if(img.getAttribute('src') !== u){
+      img.src = u;
+    }
+    img.style.display = 'block';
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'cover';
+    img.dataset.arijSlot = img.dataset.slot;
+  });
+}
+
+function refreshImages(force){
+  const p = (REMOTE_URLS && !force) ? Promise.resolve(REMOTE_URLS)
+    : fetchRemoteUrls().then(u => { REMOTE_URLS = u; return u; });
+  return p.then(remote => localUrls().then(local => {
+    IMG_URLS = Object.assign({}, remote, local);
+    applyImages();
+  })).catch(()=>{});
+}
+
+/* ---------- SERVICE WORKER (actualización forzada en móvil) ---------- */
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
-      .then(function(reg){ reg.update(); if(reg.waiting){ reg.waiting.postMessage('skip'); } })
+      .then(reg=>{ reg.update(); if(reg.waiting) reg.waiting.postMessage('skip'); })
       .catch(()=>{});
   });
 }
+
 /* ---------- INIT ---------- */
 renderServices();
 renderGallery();
 applyI18n();
+refreshImages(true);
+[900, 2200, 4500, 8000].forEach(ms => setTimeout(()=>refreshImages(false), ms));
+window.addEventListener('load', ()=>refreshImages(true));
+window.addEventListener('pageshow', ()=>refreshImages(true));
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) refreshImages(true); });
 </script>
 
-<!-- CONFIG SUPABASE (clave pública anon) -->
-<script>
-  var SUPABASE_URL = 'https://ihtjowseaienwqvgqaat.supabase.co';
-  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodGpvd3NlYWllbndxdmdxYWF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjc5MDEsImV4cCI6MjExMTY0MzkwMX0.TSLjUE9JgVJO0SDXo-vWCrev3k6tmvPAc-Xhks_t3II';
-</script>
-
-<!-- Asistente inteligente + PWA optimizado -->
 <script src="./widgets.js" defer></script>
-<!-- Panel de administración -->
 <script src="./logo.js" defer></script>
 
 </body>
