@@ -122,7 +122,16 @@ section{padding:90px 0}
 .svc-card:hover .svc-icon{background:rgba(255,255,255,.2);color:#fff}
 .svc-card h3{font:800 18px/1.2 'Inter',sans-serif;margin-bottom:10px}
 .svc-card p{color:var(--muted);font-size:14.5px}
-
+/* Banner de imagen en la parte superior de la tarjeta */
+.svc-media{
+  height:0;overflow:hidden;
+  background:#e3e8f0 center/cover no-repeat;
+  border-radius:20px 20px 0 0;
+}
+.svc-card:has(.svc-media[style*="background-image"]) .svc-media{
+  margin:-28px -28px 20px;
+}
+.svc-card:has(.svc-media[style*="background-image"]) .svc-icon{display:none}
 /* GALLERY */
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .gal-item{
