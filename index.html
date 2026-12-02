@@ -1160,13 +1160,43 @@ $('#loginBtn').addEventListener('click',async()=>{
   try{
     const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:hdr(null,true),body:JSON.stringify({email,password})});
     const txt=await r.text();
-    if(!r.ok){hint.className='hint err';hint.textContent='No se pudo entrar ('+r.status+'): '+txt.slice(0,160);$('#loginBtn').disabled=false;return;}
-    const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
-    $('#pw').value='';hint.className='hint ok';hint.textContent='Sesión iniciada ✓';
-    await verifySession();setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
-    toast('Sesión iniciada ✓','ok');log('Sesión iniciada como '+email);
-  }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
+    if(!r.ok){
+      let msg='No se pudo entrar ('+r.status+')';
+      try{const j=JSON.parse(txt);msg+=': '+(j.error_description||j.msg||j.error||txt.slice(0,120));}catch(e){msg+=': '+txt.slice(0,120);}
+      hint.className='hint err';hint.textContent=msg;
+      $('#loginBtn').disabled=false;
+      return;
+    }
+    const j=JSON.parse(txt);
+    j.user=j.user||{email};
+    saveSession(j);
+    $('#pw').value='';
+    // Activar el botón flotante INMEDIATAMENTE, sin esperar verifySession
+    setAuth(true, j.user.email || email);
+    hint.className='hint ok';hint.textContent='Sesión iniciada ✓ Ya aparece el botón 🎨 flotante.';
+    setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
+    toast('Sesión iniciada ✓','ok');
+    log('Sesión iniciada como '+(j.user.email||email));
+    // Verificación en segundo plano (no bloquea)
+    verifySession().catch(()=>{});
+  }catch(e){
+    hint.className='hint err';
+    hint.textContent='Error de red: '+e.message+' (revisa que el proyecto Supabase no esté pausado)';
+  }
   $('#loginBtn').disabled=false;
+});
+
+// Sincronización entre pestañas: si inicias sesión en otra ventana, el botón aparece aquí también
+window.addEventListener('storage',e=>{
+  if(e.key==='platre_session' && e.newValue){
+    try{
+      const s=JSON.parse(e.newValue);
+      if(s && s.access_token){
+        setAuth(true, s.email||'');
+        toast('Sesión detectada desde otra pestaña ✓','ok');
+      }
+    }catch(err){}
+  }
 });
 $('#logoutBtn').addEventListener('click',async()=>{
   const s=getSession();
