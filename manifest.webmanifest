@@ -1,7 +1,7 @@
 {
   "name": "Plâtre Expert – Plâtre et staff à Tétouan",
   "short_name": "Plâtre Expert",
-  "description": "Experts en plâtre et staff à Tétouan et Casablanca : moulures, faux plafonds, enduits décoratifs et ravalement de façades.",
+  "description": "Experts en plâtre et staff à Tétouan : moulures, faux plafonds, enduits décoratifs et ravalement de façades.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
