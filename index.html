@@ -217,7 +217,6 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
 .pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
 .pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
-/* ADMIN: el botón flotante NO existe para visitantes; solo tras sesión verificada */
 .adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
 .adm-fab.on{display:flex}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
@@ -339,7 +338,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 
 <header id="hdr">
   <div class="nav">
-    <a href="#inicio" class="brand"><img id="brandLogo" src="./logo.png" alt="Plâtre Expert"><span><span class="w1">Plâtre</span> <span class="w2">Expert</span></span></a>
+    <a href="#inicio" class="brand"><img id="brandLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E" alt="Plâtre Expert"><span><span class="w1">Plâtre</span> <span class="w2">Expert</span></span></a>
     <nav class="menu" id="menu">
       <a href="#inicio" data-i18n="nav.home">Accueil</a>
       <a href="#servicios" data-i18n="nav.services">Services</a>
@@ -462,7 +461,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   <div class="container">
     <div class="foot">
       <div>
-        <div class="brand" style="color:#fff"><img id="footLogo" src="./logo.png" alt=""><span><span style="color:#ff8dc0">Plâtre</span> <span style="color:#7fd8ee">Expert</span></span></div>
+        <div class="brand" style="color:#fff"><img id="footLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span><span style="color:#ff8dc0">Plâtre</span> <span style="color:#7fd8ee">Expert</span></span></div>
         <p data-i18n="foot.desc">Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan et Casablanca.</p>
       </div>
       <div><h4 data-i18n="nav.services">Services</h4><ul id="footSvc"></ul></div>
@@ -575,6 +574,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           </div>
           <div class="row-btn">
             <button class="mini" id="logoRmBg">✂ Quitar fondo</button>
+            <button class="mini" id="logoUseFile">🔗 Usar /logo.png del servidor</button>
             <button class="mini go" id="logoApply">✓ Aplicar y guardar</button>
             <button class="mini danger" id="logoReset">↺ Logo original</button>
           </div>
@@ -765,7 +765,6 @@ async function sbUpsert(rows,tok){
   if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
 }
 
-/* ---- AUTH: el botón 🎨 solo existe tras verificación real con Supabase ---- */
 const AUTH={ok:false,email:''};
 let verifying=false;
 function setAuth(ok,email){
@@ -793,9 +792,23 @@ async function verifySession(){
     const u=await r.json();
     const cur=getSession()||{};cur.email=u.email||cur.email||'';LS.set('platre_session',cur);
     setAuth(true,cur.email);return true;
-  }catch(e){setAuth(false);return false;}
+  }catch(e){return AUTH.ok;}
   finally{verifying=false;}
 }
+
+/* ---- LOGO: sin 404 y sin bucles ---- */
+let logoBroken=false;
+function brandSrc(){
+  if(logoBroken)return FALLBACK_LOGO;
+  return (M&&M.logo&&M.logo.url)||FALLBACK_LOGO;
+}
+['brandLogo','footLogo'].forEach(id=>{
+  const im=document.getElementById(id);
+  im.addEventListener('error',()=>{
+    logoBroken=true;
+    if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;
+  });
+});
 
 const M={
   images:{},
@@ -855,7 +868,7 @@ function paint(){
       else{el.removeAttribute('src');el.classList.remove('has-img');}
     }else el.style.backgroundImage=u?'url("'+u+'")':'';
   });
-  const lg=(M.logo&&M.logo.url)||'./logo.png';
+  const lg=brandSrc();
   ['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);if(im&&im.getAttribute('src')!==lg)im.src=lg;});
   const size=(M.logo&&M.logo.size)||42, shape=(M.logo&&M.logo.shape)||'rounded';
   const radius=shape==='circle'?'50%':shape==='square'?'4px':'12px';
@@ -863,7 +876,6 @@ function paint(){
   const pv=$('#logoPv');
   if(pv){pv.innerHTML='';const im=document.createElement('img');im.src=lg;im.alt='';im.style.cssText='width:'+size+'px;height:'+size+'px;object-fit:cover;border-radius:'+radius;im.onerror=()=>{im.src=FALLBACK_LOGO;};pv.appendChild(im);}
 }
-['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);im.addEventListener('error',()=>{if(im.src!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;});});
 
 async function loadRemote(){
   try{
@@ -1171,13 +1183,11 @@ $('#loginBtn').addEventListener('click',async()=>{
     j.user=j.user||{email};
     saveSession(j);
     $('#pw').value='';
-    // Activar el botón flotante INMEDIATAMENTE, sin esperar verifySession
     setAuth(true, j.user.email || email);
     hint.className='hint ok';hint.textContent='Sesión iniciada ✓ Ya aparece el botón 🎨 flotante.';
     setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
     toast('Sesión iniciada ✓','ok');
     log('Sesión iniciada como '+(j.user.email||email));
-    // Verificación en segundo plano (no bloquea)
     verifySession().catch(()=>{});
   }catch(e){
     hint.className='hint err';
@@ -1185,16 +1195,11 @@ $('#loginBtn').addEventListener('click',async()=>{
   }
   $('#loginBtn').disabled=false;
 });
-
-// Sincronización entre pestañas: si inicias sesión en otra ventana, el botón aparece aquí también
 window.addEventListener('storage',e=>{
-  if(e.key==='platre_session' && e.newValue){
+  if(e.key==='platre_session'&&e.newValue){
     try{
       const s=JSON.parse(e.newValue);
-      if(s && s.access_token){
-        setAuth(true, s.email||'');
-        toast('Sesión detectada desde otra pestaña ✓','ok');
-      }
+      if(s&&s.access_token){setAuth(true,s.email||'');toast('Sesión detectada desde otra pestaña ✓','ok');}
     }catch(err){}
   }
 });
@@ -1332,7 +1337,7 @@ async function handleLogo(f){
   if(!f||!guard())return;
   try{
     const p=await processFile(f,512,.95);
-    logoOrig=p.url;
+    logoOrig=p.url;logoBroken=false;
     M.logo={url:p.url,name:f.name,size:+$('#logoSize').value,shape:$('#logoShape').value};
     paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Logo cargado ✓ Ajusta y pulsa «Aplicar y guardar».';
   }catch(e){$('#logoHint').className='hint err';$('#logoHint').textContent='No se pudo leer esa imagen.';}
@@ -1353,6 +1358,13 @@ $('#logoRmBg').addEventListener('click',async()=>{
     paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Fondo eliminado ✓ Pulsa «Aplicar y guardar».';
   }catch(e){$('#logoHint').className='hint err';$('#logoHint').textContent='No se pudo procesar el logo.';}
 });
+$('#logoUseFile').addEventListener('click',()=>{
+  if(!guard())return;
+  logoBroken=false;
+  M.logo={url:'./logo.png',name:'logo.png',size:+$('#logoSize').value,shape:$('#logoShape').value};
+  LS.set('platre_logo',M.logo);paint();
+  $('#logoHint').className='hint ok';$('#logoHint').textContent='Usando /logo.png del servidor. Si el archivo no existe se mostrará el monograma.';
+});
 $('#logoApply').addEventListener('click',()=>{
   if(!guard())return;
   if(!M.logo){$('#logoHint').className='hint err';$('#logoHint').textContent='Sube primero un logo.';return;}
@@ -1363,7 +1375,7 @@ $('#logoApply').addEventListener('click',()=>{
 });
 $('#logoReset').addEventListener('click',()=>{
   if(!guard())return;
-  M.logo=null;logoOrig=null;LS.del('platre_logo');paint();
+  M.logo=null;logoOrig=null;logoBroken=false;LS.del('platre_logo');paint();
   $('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
 });
 
@@ -1611,7 +1623,11 @@ $('#impFile').addEventListener('change',async()=>{
 });
 
 (async function boot(){
-  setAuth(false);
+  (function initialAuth(){
+    const s=getSession();
+    if(s&&s.access_token&&s.expires_at>Math.floor(Date.now()/1000))setAuth(true,s.email||'');
+    else setAuth(false);
+  })();
   if(window.PLATRE_MEDIA&&window.PLATRE_MEDIA.images){
     const P=window.PLATRE_MEDIA;
     Object.keys(P.images).forEach(id=>M.images[id]=P.images[id]);
