@@ -796,20 +796,7 @@ async function verifySession(){
   finally{verifying=false;}
 }
 
-/* ---- LOGO: sin 404 y sin bucles ---- */
 let logoBroken=false;
-function brandSrc(){
-  if(logoBroken)return FALLBACK_LOGO;
-  return (M&&M.logo&&M.logo.url)||FALLBACK_LOGO;
-}
-['brandLogo','footLogo'].forEach(id=>{
-  const im=document.getElementById(id);
-  im.addEventListener('error',()=>{
-    logoBroken=true;
-    if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;
-  });
-});
-
 const M={
   images:{},
   local:LS.get('platre_slots',{}),
@@ -820,6 +807,17 @@ const M={
   popLocal:LS.get('platre_pop',{}),
   popRemote:LS.get('platre_remote_pop',{})
 };
+function brandSrc(){
+  if(logoBroken)return FALLBACK_LOGO;
+  return (M.logo&&M.logo.url)||FALLBACK_LOGO;
+}
+['brandLogo','footLogo'].forEach(id=>{
+  const im=document.getElementById(id);
+  im.addEventListener('error',()=>{
+    logoBroken=true;
+    if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;
+  });
+});
 function normSlots(d){
   const o={};
   if(d&&typeof d==='object')Object.keys(d).forEach(k=>{
