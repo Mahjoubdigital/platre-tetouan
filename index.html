@@ -7,7 +7,7 @@
 <meta name="description" content="Plâtre Expert — experts en plâtre et staff à Tétouan : moulures, faux plafonds, enduits décoratifs, cloisons et ravalement de façades.">
 <title>Plâtre Expert – Plâtre & staff à Tétouan</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" id="favLink" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://ihtjowseaienwqvgqaat.supabase.co" crossorigin>
@@ -18,8 +18,8 @@
   --marble:#b98b5e; --sand:#e8d9c3; --plaster:#f8f4ed;
   --ink:#0d1b2e; --ink2:#12233d; --muted:#64748b; --line:#e7e0d4;
   --ok:#16a34a; --warn:#f59e0b; --danger:#e11d48; --info:#29b6d8;
-  --grad:linear-gradient(115deg,#f01879 0%,#ff5aa0 38%,#29b6d8 100%);
-  --grad2:linear-gradient(120deg,#b98b5e 0%,#f01879 55%,#1f6fd6 100%);
+  --grad:linear-gradient(115deg,var(--mag) 0%,var(--mag2) 38%,var(--cyan) 100%);
+  --grad2:linear-gradient(120deg,var(--marble) 0%,var(--mag) 55%,var(--cyan) 100%);
   --sh1:0 4px 16px rgba(13,27,46,.07); --sh2:0 18px 48px rgba(13,27,46,.13); --sh3:0 34px 90px rgba(13,27,46,.24);
   --nav:76px;
 }
@@ -59,7 +59,15 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .menu a:hover,.menu a[aria-current="true"]{opacity:1;color:var(--mag)}
 .menu a:hover::after,.menu a[aria-current="true"]::after{width:100%}
 .nav-tools{display:flex;align-items:center;gap:10px;margin-inline-start:8px}
-.lang{appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--ink2);cursor:pointer;box-shadow:var(--sh1)}
+.langwrap{position:relative}
+.langbtn{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--ink2);cursor:pointer;box-shadow:var(--sh1)}
+.langbtn img{width:22px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(13,27,46,.12)}
+.langmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);padding:6px;display:none;min-width:176px;z-index:130}
+.langmenu.on{display:block}
+.langmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.langmenu button:hover{background:#fff0f7}
+.langmenu button[aria-selected="true"]{background:#fff0f7;color:var(--mag)}
+.langmenu img{width:24px;height:16px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(13,27,46,.12)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;font-weight:800;font-size:14px;padding:12px 21px;transition:.2s;white-space:nowrap}
 .btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(240,24,121,.34)}
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(240,24,121,.44)}
@@ -97,8 +105,8 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .svc:hover{transform:translateY(-7px);box-shadow:var(--sh2);border-color:#f3c9dd}
 .svc:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 .svc-media{height:172px;background:var(--grad);background-size:cover;background-position:center;position:relative}
-.svc:nth-child(3n) .svc-media{background:linear-gradient(125deg,#29b6d8,#1f6fd6 55%,#f01879)}
-.svc:nth-child(4n) .svc-media{background:linear-gradient(140deg,#b98b5e,#f01879 60%,#ff5aa0)}
+.svc:nth-child(3n) .svc-media{background:linear-gradient(125deg,var(--cyan),var(--blue) 55%,var(--mag))}
+.svc:nth-child(4n) .svc-media{background:linear-gradient(140deg,var(--marble),var(--mag) 60%,var(--mag2))}
 .svc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(13,27,46,.26))}
 .svc-body{padding:19px 22px 24px}
 .svc h3{font-size:17.5px;font-weight:800;line-height:1.25;margin-bottom:8px}
@@ -171,20 +179,26 @@ footer a:hover{color:#fff}
 #lightbox{background:rgba(8,11,18,.94);cursor:zoom-out;flex-direction:column;gap:14px}
 #lightbox img{max-width:92vw;max-height:80vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #lightbox .cap{color:#fff;font-weight:700;font-size:15px;text-align:center}
-.fab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:150;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);color:#fff;font-size:25px;box-shadow:0 16px 36px rgba(240,24,121,.44);display:grid;place-items:center;transition:transform .2s}
+.fab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:150;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);color:#fff;font-size:25px;box-shadow:0 16px 36px rgba(240,24,121,.44);display:grid;place-items:center;transition:transform .2s;overflow:hidden}
 .fab:hover{transform:scale(1.07)}
 .fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:pulse 2.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,24,121,.45)}70%{box-shadow:0 0 0 18px rgba(240,24,121,0)}100%{box-shadow:0 0 0 0 rgba(240,24,121,0)}}
-.fab .dot{position:absolute;top:5px;inset-inline-end:5px;width:13px;height:13px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+.fab .fi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+.fab.has-img .fi{display:block}
+.fab.has-img #fabEmoji{display:none}
+#fabEmoji{position:relative;z-index:2}
+.fab .dot{position:absolute;top:5px;inset-inline-end:5px;width:13px;height:13px;border-radius:50%;background:var(--ok);border:2px solid #fff;z-index:3}
 .teaser{position:fixed;inset-inline-end:92px;bottom:34px;z-index:149;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12.6px;font-weight:700;box-shadow:var(--sh2);max-width:220px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
 .teaser.on{opacity:1;transform:none}
 .chat{position:fixed;inset-inline-end:20px;bottom:92px;z-index:151;width:min(384px,calc(100vw - 26px));height:min(566px,calc(100vh - 130px));background:#fff;border-radius:22px;box-shadow:var(--sh3);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transition:.26s}
 .chat.on{opacity:1;visibility:visible;transform:none}
 .chat-h{display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--grad);color:#fff}
-.chat-h .av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:19px}
+.chat-h .av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:19px;overflow:hidden}
+.chat-h .av img{width:100%;height:100%;object-fit:cover}
 .chat-h b{display:block;font-size:14.4px;font-weight:800}
 .chat-h small{font-size:11px;opacity:.92}
-.chat-h button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.chat-h .hbtns{margin-inline-start:auto;display:flex;gap:6px}
+.chat-h .hbtns button{background:none;border:0;color:#fff;font-size:19px;cursor:pointer;padding:2px 4px;line-height:1}
 .chat-b{flex:1;overflow:auto;padding:15px;background:#f8f4ed;display:flex;flex-direction:column;gap:9px}
 .msg{max-width:86%;padding:10px 13px;border-radius:15px;font-size:13.4px;line-height:1.55;white-space:pre-line}
 .msg.bot{background:#fff;border:1px solid var(--line);border-end-start-radius:5px}
@@ -194,8 +208,8 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .typing i{width:7px;height:7px;border-radius:50%;background:#b6c2d0;animation:tp 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;background:#fff;border-top:1px solid var(--line)}
-.chips button{background:#f6f8fb;border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:11.8px;font-weight:700;cursor:pointer;color:var(--ink2);transition:.16s}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+.chips button{background:#f6f8fb;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink2);transition:.16s}
 .chips button:hover{border-color:var(--mag);color:var(--mag)}
 .chips button.go{background:var(--grad);border-color:transparent;color:#fff}
 .chat-f{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
@@ -274,6 +288,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .stage{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;align-items:center;gap:12px;min-height:76px}
 .stage.dark{background:var(--ink);border-color:var(--ink)}
 .stage.checker{background:repeating-conic-gradient(#e9edf3 0 25%,#fff 0 50%) 0 0/14px 14px}
+.clr{width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;padding:3px}
 .toasts{position:fixed;inset-inline-end:18px;bottom:96px;z-index:300;display:flex;flex-direction:column;gap:9px;max-width:min(360px,92vw)}
 .toast{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--info);border-radius:13px;padding:11px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh2);animation:tin .26s ease}
 .toast.ok{border-inline-start-color:var(--ok)}.toast.err{border-inline-start-color:var(--danger)}.toast.warn{border-inline-start-color:var(--warn)}
@@ -309,8 +324,9 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   .stats{grid-template-columns:1fr;gap:10px}
   .grid2,.xrow .xg{grid-template-columns:1fr}
   .adm-fab{inset-inline-start:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:12.6px}
-  .fab{width:54px;height:54px;font-size:22px;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-  .chat{inset-inline-end:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));height:min(560px,calc(100vh - 104px))}
+  .fab{width:56px;height:56px;font-size:23px;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .chat{inset-inline-end:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));height:min(560px,calc(100vh - 106px))}
+  .chips button{font-size:14.5px;padding:11px 17px}
   .teaser{display:none}
   .toasts{inset-inline:12px;bottom:84px;max-width:none}
   .pwa{padding:9px 12px;gap:9px}
@@ -337,7 +353,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   .hero h1{letter-spacing:-1px}
   .gal figcaption{font-size:13px;padding:12px 14px}
   .btn{padding:11px 18px;font-size:13.5px}
-  .lang{padding:8px 10px}
+  .langbtn{padding:7px 10px}
   .lib{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .dz{padding:16px}
   .ov{padding:10px}
@@ -382,9 +398,10 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
       <a href="#contacto" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-tools">
-      <select class="lang" id="lang" aria-label="Langue">
-        <option value="fr">FR</option><option value="es">ES</option><option value="en">EN</option><option value="ar">AR</option>
-      </select>
+      <div class="langwrap">
+        <button class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><img id="langFlag" src="" alt=""><span id="langCode">FR</span><span aria-hidden="true">▾</span></button>
+        <div class="langmenu" id="langMenu" role="listbox"></div>
+      </div>
       <a class="btn btn-p" id="navCta" href="#" target="_blank" rel="noopener" data-i18n="cta.quote">Demander un devis</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
     </div>
@@ -496,7 +513,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   <div class="container">
     <div class="foot">
       <div>
-        <div class="brand" style="color:#fff"><img id="footLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span><span style="color:#ff8dc0">Plâtre</span> <span style="color:#7fd8ee">Expert</span></span></div>
+        <div class="brand" style="color:#fff"><img id="footLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span><span class="w1">Plâtre</span> <span class="w2">Expert</span></span></div>
         <p data-i18n="foot.desc">Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan.</p>
       </div>
       <div><h4 data-i18n="nav.services">Services</h4><ul id="footSvc"></ul></div>
@@ -529,9 +546,16 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 <div class="ov" id="lightbox" role="dialog" aria-modal="true"><img id="lbImg" src="" alt=""><div class="cap" id="lbCap"></div></div>
 
 <div class="teaser" id="teaser"></div>
-<button class="fab" id="fab" aria-label="Assistant">💬<span class="dot" id="fabDot"></span></button>
+<button class="fab" id="fab" aria-label="Assistant"><img class="fi" id="fabFi" alt=""><span id="fabEmoji">💬</span><span class="dot" id="fabDot"></span></button>
 <div class="chat" id="chat" role="dialog" aria-modal="false">
-  <div class="chat-h"><div class="av">🏛️</div><div><b id="chatTitle"></b><small id="chatSub"></small></div><button id="chatX" aria-label="Fermer">×</button></div>
+  <div class="chat-h">
+    <div class="av" id="chatAv">🏛️</div>
+    <div><b id="chatTitle"></b><small id="chatSub"></small></div>
+    <div class="hbtns">
+      <button id="chatReset" aria-label="Reiniciar conversación" title="Reiniciar conversación">↺</button>
+      <button id="chatX" aria-label="Fermer">×</button>
+    </div>
+  </div>
   <div class="chat-b" id="chatB"></div>
   <div class="chips" id="chips"></div>
   <div class="chat-f"><input id="chatIn" type="text"><button id="chatSend" aria-label="Envoyer">➤</button></div>
@@ -555,7 +579,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
     </div>
     <div class="adm-tabs" role="tablist">
       <button role="tab" data-tab="pub" aria-selected="true">🔐 Acceso</button>
-      <button role="tab" data-tab="logo" aria-selected="false">🎨 Logo</button>
+      <button role="tab" data-tab="logo" aria-selected="false">🎨 Logo y tema</button>
       <button role="tab" data-tab="lib" aria-selected="false">🖼 Biblioteca</button>
       <button role="tab" data-tab="ext" aria-selected="false">➕ Extras</button>
       <button role="tab" data-tab="pop" aria-selected="false">📝 Pop-ups</button>
@@ -583,18 +607,19 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="bar"><i id="pubBar"></i></div>
           <div class="log" id="pubLog">Listo.</div>
         </div>
-        <div class="note">Todo (imágenes, logo, extras y pop-ups) se guarda <b>dentro de la tabla <code>site_media</code></b>. <b>No hace falta bucket de Storage.</b> Ejecuta <code>supabase.sql</code> una vez en Supabase → SQL Editor → Run.</div>
+        <div class="note">Todo (imágenes, logo, favicon, tema, extras y pop-ups) se guarda <b>dentro de la tabla <code>site_media</code></b>. <b>No hace falta bucket de Storage.</b> Ejecuta <code>supabase.sql</code> una vez en Supabase → SQL Editor → Run.</div>
         <div class="sql" id="sqlBox"></div>
       </div>
 
       <div class="adm-pane" data-pane="logo">
-        <div class="locked" data-lock><b>🔒 Zona protegida</b><p>Entra en «Acceso» para gestionar el logo.</p></div>
+        <div class="locked" data-lock><b>🔒 Zona protegida</b><p>Entra en «Acceso» para gestionar logo, favicon y colores.</p></div>
         <div data-body style="display:none">
-          <div class="stage" id="logoStage"><span id="logoPv"></span><span style="font:900 19px/1 Inter,sans-serif"><b style="color:var(--mag)">Plâtre</b> <b style="color:var(--cyan)">Expert</b></span></div>
+          <p class="subhead" style="margin-top:0">Logo de la web</p>
+          <div class="stage" id="logoStage"><span id="logoPv"></span><span style="font:900 19px/1 Inter,sans-serif"><b class="w1" style="color:var(--mag)">Plâtre</b> <b class="w2" style="color:var(--cyan)">Expert</b></span></div>
           <div class="row-btn" style="margin-top:10px">
             <button class="mini" id="bgLight">Fondo claro</button><button class="mini" id="bgDark">Fondo oscuro</button><button class="mini" id="bgChecker">Transparente</button>
           </div>
-          <div class="dz" id="logoDz" tabindex="0" role="button" style="margin-top:14px"><b>Sube tu logo (PNG / SVG / JPG / WebP)</b><p>Se aplica a la cabecera y al pie</p></div>
+          <div class="dz" id="logoDz" tabindex="0" role="button" style="margin-top:14px"><b>➕ Añadir / cambiar logo (PNG · SVG · JPG · WebP)</b><p>Se aplica a la cabecera y al pie</p></div>
           <input type="file" id="logoFile" hidden accept="image/*">
           <div class="grid2" style="margin-top:16px">
             <div class="field"><label>Tamaño: <b id="logoSizeOut">42</b> px</label><input type="range" id="logoSize" min="28" max="76" value="42" style="width:100%;accent-color:var(--mag)"></div>
@@ -602,15 +627,49 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           </div>
           <div class="grid2">
             <div class="field"><label>Quitar fondo: tolerancia <b id="tolOut">18</b></label><input type="range" id="logoTol" min="0" max="60" value="18" style="width:100%;accent-color:var(--mag)"></div>
-            <div class="field"><label>Color de fondo a eliminar</label><input type="color" id="logoBg" value="#1a1a1a" style="width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer"></div>
+            <div class="field"><label>Color de fondo a eliminar</label><input type="color" id="logoBg" value="#1a1a1a" class="clr"></div>
           </div>
           <div class="row-btn">
             <button class="mini" id="logoRmBg">✂ Quitar fondo</button>
             <button class="mini" id="logoUseFile">🔗 Usar /logo.png del servidor</button>
             <button class="mini go" id="logoApply">✓ Aplicar y guardar</button>
-            <button class="mini danger" id="logoReset">↺ Logo original</button>
+            <button class="mini danger" id="logoReset">🗑 Quitar logo (volver al monograma)</button>
           </div>
           <p class="hint" id="logoHint"></p>
+
+          <p class="subhead">Icono de pestaña (favicon)</p>
+          <div class="row-btn">
+            <button class="mini" id="favUseLogo">🔗 Usar el logo actual</button>
+            <button class="mini" id="favUpload">⬆ Subir icono propio</button>
+            <button class="mini" id="favDefault">↺ Monograma por defecto</button>
+            <input type="file" id="favFile" hidden accept="image/*">
+          </div>
+          <p class="hint" id="favHint">Ahora mismo: siguiendo el logo / monograma.</p>
+
+          <p class="subhead">Color del texto del logo</p>
+          <div class="grid2">
+            <div class="field"><label>«Plâtre»</label><input type="color" id="lc1" value="#f01879" class="clr"></div>
+            <div class="field"><label>«Expert»</label><input type="color" id="lc2" value="#29b6d8" class="clr"></div>
+          </div>
+
+          <p class="subhead">Tema de la web (colores globales)</p>
+          <div class="grid2">
+            <div class="field"><label>Color principal</label><input type="color" id="thMag" value="#f01879" class="clr"></div>
+            <div class="field"><label>Color secundario</label><input type="color" id="thCyan" value="#29b6d8" class="clr"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Color terciario (mármol)</label><input type="color" id="thMarble" value="#b98b5e" class="clr"></div>
+            <div class="field" style="display:flex;align-items:flex-end"><button class="mini" id="thReset" style="width:100%">↺ Restaurar colores</button></div>
+          </div>
+          <p class="hint">Los colores se aplican al instante en esta pestaña; pulsa «☁ Publicar» para que los vean todos los visitantes.</p>
+
+          <p class="subhead">Botón flotante del asistente</p>
+          <div class="row-btn">
+            <button class="mini" id="fabUpload">⬆ Poner imagen en el botón</button>
+            <button class="mini" id="fabClear">🗑 Quitar imagen del botón</button>
+            <input type="file" id="fabFile" hidden accept="image/*">
+          </div>
+          <p class="hint" id="fabHint">Sin imagen: se muestra el icono 💬 con el degradado del tema.</p>
         </div>
       </div>
 
@@ -630,7 +689,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="lib" id="lib"></div>
           <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos o pulsa «🛟 Recuperar del panel anterior».</div>
           <p class="hint" id="libStat"></p>
-          <div class="note">Los cambios se ven al instante aquí. Para que los vean <b>todos los móviles</b>: «Acceso» → <b>☁ Publicar todo en la web</b> (solo se puede publicar desde un dispositivo con sesión iniciada).</div>
+          <div class="note">Los cambios se ven al instante aquí. Para que los vean <b>todos los móviles</b>: «Acceso» → <b>☁ Publicar todo en la web</b>.</div>
         </div>
       </div>
 
@@ -666,7 +725,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
       </div>
 
       <div class="adm-pane" data-pane="exp">
-        <p class="hint">Descarga la web con <b>imágenes, logo, extras y pop-ups incrustados</b>. Súbela como <code>index.html</code> a GitHub/Vercel: se verá todo en cualquier móvil sin depender de Supabase.</p>
+        <p class="hint">Descarga la web con <b>imágenes, logo, favicon, tema, extras y pop-ups incrustados</b>. Súbela como <code>index.html</code> a GitHub/Vercel: se verá todo en cualquier móvil sin depender de Supabase.</p>
         <div class="row-btn">
           <button class="mini go" id="expHtml">⬇ Descargar index.html completo</button>
           <button class="mini" id="expJson">⤓ Copia de seguridad (.json)</button>
@@ -687,6 +746,15 @@ const SB='https://ihtjowseaienwqvgqaat.supabase.co';
 const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodGpvd3NlYWllbndxdmdxYWF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjc5MDEsImV4cCI6MjExMTY0MzkwMX0.TSLjUE9JgVJO0SDXo-vWCrev3k6tmvPAc-Xhks_t3II';
 const WA='212670964030', MAIL='contact@professionnelsmaroc.click';
 const FALLBACK_LOGO="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E";
+const DEFAULT_FAV=FALLBACK_LOGO;
+const FLAGS={
+fr:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%230055a4'/%3E%3Crect x='1' width='1' height='2' fill='%23ffffff'/%3E%3Crect x='2' width='1' height='2' fill='%23ef4135'/%3E%3C/svg%3E",
+es:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23aa151b'/%3E%3Crect y='0.5' width='3' height='1' fill='%23f1bf00'/%3E%3C/svg%3E",
+en:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23012169'/%3E%3Cpath d='M0 0L3 2M3 0L0 2' stroke='%23ffffff' stroke-width='0.4'/%3E%3Cpath d='M0 0L3 2M3 0L0 2' stroke='%23C8102E' stroke-width='0.2'/%3E%3Cpath d='M1.5 0V2M0 1H3' stroke='%23ffffff' stroke-width='0.5'/%3E%3Cpath d='M1.5 0V2M0 1H3' stroke='%23C8102E' stroke-width='0.3'/%3E%3C/svg%3E",
+ar:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23c1272d'/%3E%3Cpath d='M1.5 0.45l0.28 0.57 0.63 0.09-0.46 0.44 0.11 0.62-0.56-0.3-0.56 0.3 0.11-0.62-0.46-0.44 0.63-0.09z' fill='none' stroke='%23006233' stroke-width='0.12'/%3E%3C/svg%3E"
+};
+const LANGS=[{code:'fr',name:'Français'},{code:'es',name:'Español'},{code:'en',name:'English'},{code:'ar',name:'العربية'}];
+const DEF_THEME={mag:'#f01879',cyan:'#29b6d8',marble:'#b98b5e',lc1:'#f01879',lc2:'#29b6d8'};
 const SQL=`create table if not exists public.site_media (
   id text primary key,
   data jsonb not null default '{}'::jsonb,
@@ -709,6 +777,8 @@ const waLink=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const byId=id=>document.getElementById(id);
 function on(id,ev,fn){const el=byId(id);if(el)el.addEventListener(ev,fn);return el;}
+function hexRgb(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return[255,255,255];const n=parseInt(m[1],16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function mix(a,b,t){const pa=hexRgb(a),pb=hexRgb(b);return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join('');}
 
 const T={
 fr:{"nav.home":"Accueil","nav.services":"Services","nav.gallery":"Galerie","nav.about":"À propos","nav.contact":"Contact","cta.quote":"Demander un devis","cta.free":"Devis gratuit","cta.services":"Voir nos services","hero.tag":"Experts en plâtre et staff","hero.title":"L'art du plâtre <em>et du staff</em> à Tétouan","hero.sub":"Moulures classiques, faux plafonds modernes, enduits décoratifs et ravalement de façades. Un savoir-faire marocain d'exception, des délais tenus.","hero.badge":"Plus de 15 ans d'expérience","hero.badgeSub":"Artisans qualifiés au Maroc","fact.projects":"Projets livrés","fact.years":"Ans d'expérience","fact.langs":"Langues parlées","fact.free":"Devis gratuit","svc.tag":"Nos services","svc.title":"Tout ce dont votre projet de plâtre a besoin","svc.sub":"Cliquez sur un service pour voir le détail et demander un devis.","svc.more":"Voir le détail →","svc.new":"Nouveau","gal.tag":"Galerie","gal.title":"Nos réalisations","gal.sub":"Une sélection de chantiers livrés par notre équipe.","gal.ph":"Photo à venir","about.tag":"À propos de nous","about.title":"Une équipe qui sculpte avec précision et confiance","about.ph":"Passion et précision","about.p1":"Entreprise marocaine spécialisée dans le plâtre et le staff pour maisons, bureaux et commerces à Tétouan et sa région.","about.p2":"Matériaux de qualité, devis clairs et une équipe formée pour livrer un résultat impeccable, dans les délais annoncés.","mat.title":"Des matériaux de qualité, des résultats qui durent","mat.sub":"Plâtre et staff de premières marques pour un rendu uniforme, net et durable.","ct.tag":"Contact","ct.title":"Parlons de votre projet","ct.sub":"Réponse rapide par WhatsApp ou via ce formulaire.","ct.address":"Adresse","ct.phone":"Téléphone","f.name":"Nom complet","f.phone":"Téléphone","f.service":"Service souhaité","f.message":"Message","f.send":"Envoyer le message","f.hint":"Votre message s'ouvre dans WhatsApp, pré-rempli.","f.any":"Autre / je ne sais pas encore","foot.desc":"Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan.","foot.links":"Liens","foot.rights":"Tous droits réservés.","modal.cta":"Demander un devis pour ce service","wa.hi":"Bonjour, je vous contacte depuis le site Plâtre Expert.","wa.quote":"Bonjour, je souhaite un devis gratuit.","wa.svc":"Bonjour, je souhaite un devis pour le service : ","pwa.t":"Installez Plâtre Expert","pwa.s":"Accès rapide depuis votre écran d'accueil.","pwa.b":"Installer","pwa.ios":"Sur iPhone : partagez (⬆) puis « Sur l'écran d'accueil ».","a.title":"Assistant Plâtre Expert","a.sub":"En ligne · réponse immédiate","a.ph":"Écrivez votre message…","a.teaser":"Une question ? Un devis gratuit ? 👋","a.hello":"Bonjour 👋 Je peux vous informer sur nos services, nos tarifs et nos zones, ou préparer votre devis gratuit. Que souhaitez-vous ?","a.c1":"ℹ️ Nos services","a.c2":"💰 Tarifs & devis","a.c3":"📍 Zones","a.c4":"🕒 Horaires","a.c5":"📝 Demander un devis","a.c6":"👤 Parler à un humain","a.services":"Nous réalisons : plâtre traditionnel, staff & moulures, faux plafonds, enduits décoratifs, cloisons, corniches, rosaces, isolation et ravalement de façades.","a.prices":"Le devis est 100 % gratuit et sans engagement ✅ Le prix dépend de la surface, de la finition et des matériaux. Après une visite ou vos photos, nous donnons un prix ferme sous 24 h.","a.zones":"Nous intervenons à Tétouan et dans tout le Maroc (Tanger, Rabat, Marrakech…). Déplacement et estimation gratuits.","a.hours":"Du lundi au samedi, 8 h – 19 h. Sur WhatsApp nous répondons 7 j/7, souvent en moins de 10 minutes.","a.human":"Vous pouvez joindre un artisan directement au +212 670 964 030 (appel ou WhatsApp), ou je prépare votre demande 👇","a.svc":"Parfait ! Quel service vous intéresse ?","a.city":"Dans quelle ville / quartier se trouve le chantier ?","a.name":"Merci ! Quel est votre nom ?","a.phone":"Merci {n} 🙏 Votre numéro de téléphone (WhatsApp de préférence) ?","a.msg":"Dernière étape : décrivez votre projet (surface, pièces, délai). Ou écrivez « skip ».","a.badphone":"Ce numéro semble incomplet 😅 Réécrivez-le avec l'indicatif, ex. +212 6…","a.sum":"✅ Demande prête :\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nComment l'envoyer ?","a.wa":"📤 Envoyer sur WhatsApp","a.mail":"✉️ Par email","a.edit":"↺ Modifier","a.sent":"C'est envoyé 🙏 Un artisan vous répond très vite. Autre chose ?","a.thanks":"Avec plaisir 🙏","a.fallback":"Je n'ai pas bien compris 🤔 Voici ce que je peux faire :","a.back":["ℹ️ Nos services","💰 Tarifs & devis","📝 Demander un devis","👤 Parler à un humain"],"a.body":"Bonjour, voici ma demande depuis le site :\n\n👤 Nom : {name}\n📞 Tél : {phone}\n🛠 Service : {service}\n📍 Ville : {city}\n📝 Projet : {msg}","a.subject":"Demande de devis – Plâtre Expert"},
@@ -806,6 +876,7 @@ async function refreshAuth(){
 }
 
 const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null),
+  brand:Object.assign({favMode:'logo',favUrl:null,theme:null,fabImg:null},LS.get('platre_brand',{})),
   xLocal:LS.get('platre_extras',{services:[],gallery:[]}),xRemote:LS.get('platre_remote_extras',{services:[],gallery:[]}),
   popLocal:LS.get('platre_pop',{}),popRemote:LS.get('platre_remote_pop',{})};
 let logoBroken=false;
@@ -822,6 +893,25 @@ const imgById=id=>{const r=id&&M.images[id];return r&&r.url?r.url:null;};
 function extras(){const l=M.xLocal||{services:[],gallery:[]};if((l.services&&l.services.length)||(l.gallery&&l.gallery.length))return l;return M.xRemote||{services:[],gallery:[]};}
 const popFor=id=>(M.popLocal&&M.popLocal[id])||(M.popRemote&&M.popRemote[id])||null;
 
+function applyTheme(){
+  const th=Object.assign({},DEF_THEME,M.brand.theme||{});
+  const r=document.documentElement.style;
+  r.setProperty('--mag',th.mag);r.setProperty('--cyan',th.cyan);r.setProperty('--marble',th.marble);
+  r.setProperty('--mag2',mix(th.mag,'#ffffff',.22));
+  r.setProperty('--blue',mix(th.cyan,'#0d1b2e',.35));
+  const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',th.mag);
+  document.querySelectorAll('.brand .w1').forEach(el=>el.style.color=th.lc1||'');
+  document.querySelectorAll('.brand .w2').forEach(el=>el.style.color=th.lc2||'');
+  const fav=byId('favLink');
+  const mode=M.brand.favMode||'logo';
+  const href=mode==='custom'&&M.brand.favUrl?M.brand.favUrl:(mode==='default'?DEFAULT_FAV:((M.logo&&M.logo.url)||DEFAULT_FAV));
+  if(fav&&fav.getAttribute('href')!==href)fav.setAttribute('href',href);
+  const fab=byId('fab'),fi=byId('fabFi'),av=byId('chatAv');
+  if(M.brand.fabImg){fab.classList.add('has-img');fi.src=M.brand.fabImg;if(av){av.textContent='';av.innerHTML='<img src="'+M.brand.fabImg+'" alt="">';}}
+  else{fab.classList.remove('has-img');fi.removeAttribute('src');if(av&&!av.textContent.trim())av.textContent='🏛️';}
+  const set=(id,v)=>{const el=byId(id);if(el&&el.value!==v)el.value=v;};
+  set('thMag',th.mag);set('thCyan',th.cyan);set('thMarble',th.marble);set('lc1',th.lc1);set('lc2',th.lc2);
+}
 function paint(){
   $$('[data-slot]').forEach(el=>{
     const u=urlFor(el.dataset.slot);
@@ -848,13 +938,15 @@ function paint(){
   $$('.brand img').forEach(im=>{im.style.width=size+'px';im.style.height=size+'px';im.style.borderRadius=radius;});
   const pv=byId('logoPv');
   if(pv){pv.innerHTML='';const im=document.createElement('img');im.src=lg;im.alt='';im.style.cssText='width:'+size+'px;height:'+size+'px;object-fit:cover;border-radius:'+radius;im.onerror=()=>{im.src=FALLBACK_LOGO;};pv.appendChild(im);}
+  applyTheme();
 }
 
 async function loadRemote(){
   try{
-    const rows=await sbRead(['slots','logo','extras_services','extras_gallery','svc_content']);
+    const rows=await sbRead(['slots','logo','brand','extras_services','extras_gallery','svc_content']);
     const map={};rows.forEach(r=>map[r.id]=r.data);
     const lg=normLogo(map.logo); if(lg){M.logo=lg;LS.set('platre_logo',lg);}
+    if(map.brand){M.brand=Object.assign({favMode:'logo',favUrl:null,theme:null,fabImg:null},map.brand);LS.set('platre_brand',M.brand);}
     if(map.slots){M.remote=normSlots(map.slots);LS.set('platre_remote_slots',M.remote);}
     const xr={services:Array.isArray(map.extras_services)?map.extras_services:[],gallery:Array.isArray(map.extras_gallery)?map.extras_gallery:[]};
     M.xRemote=xr;LS.set('platre_remote_extras',xr);
@@ -916,17 +1008,32 @@ function renderGallery(){
   GALLERY.forEach(it=>{const d=it[LANG]||it.fr;mk(d[0],d[1],{slot:it.id});});
   (extras().gallery||[]).forEach(it=>mk(it.title||'—',it.tag||'',{ximg:it.imgId||''}));
 }
+function buildLangMenu(){
+  const menu=byId('langMenu');if(!menu)return;menu.innerHTML='';
+  LANGS.forEach(L=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.code=L.code;
+    b.innerHTML='<img src="'+FLAGS[L.code]+'" alt=""><span>'+L.name+'</span>';
+    b.addEventListener('click',()=>{LANG=L.code;LS.set('platre_lang',LANG);closeLang();applyLang();});
+    menu.appendChild(b);
+  });
+}
+function openLang(){const m=byId('langMenu'),b=byId('langBtn');if(m)m.classList.add('on');if(b)b.setAttribute('aria-expanded','true');}
+function closeLang(){const m=byId('langMenu'),b=byId('langBtn');if(m)m.classList.remove('on');if(b)b.setAttribute('aria-expanded','false');}
+on('langBtn','click',e=>{e.stopPropagation();const m=byId('langMenu');m&&m.classList.contains('on')?closeLang():openLang();});
+document.addEventListener('click',e=>{if(!e.target.closest('.langwrap'))closeLang();});
 function applyLang(){
   document.documentElement.lang=LANG;
   document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
   $$('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==='string')el.innerHTML=v;});
-  const ls=byId('lang');if(ls)ls.value=LANG;
+  const lf=byId('langFlag'),lcEl=byId('langCode');
+  if(lf)lf.src=FLAGS[LANG];
+  if(lcEl)lcEl.textContent=LANG.toUpperCase();
+  $$('#langMenu button').forEach(b=>b.setAttribute('aria-selected',b.dataset.code===LANG?'true':'false'));
   document.title=LANG==='ar'?'Plâtre Expert – الجبس والإسكايولا في تطوان':LANG==='es'?'Plâtre Expert – Yeso y escayola en Tetuán':LANG==='en'?'Plâtre Expert – Plaster & staff in Tetouan':'Plâtre Expert – Plâtre & staff à Tétouan';
   const q=waLink(t('wa.quote'));
   ['navCta','heroCta','matCta','ctWa'].forEach(id=>{const a=byId(id);if(a)a.href=q;});
   renderServices();renderGallery();paint();observeReveals();chatLang();pwaLang();
 }
-on('lang','change',e=>{LANG=e.target.value;LS.set('platre_lang',LANG);applyLang();});
 
 function openService(o){
   const pop=popFor(o.id)||{};
@@ -944,7 +1051,7 @@ on('svcModal','click',e=>{if(e.target===byId('svcModal'))closeService();});
 function openLightbox(src,cap){byId('lbImg').src=src;byId('lbCap').textContent=cap;byId('lightbox').classList.add('on');document.body.style.overflow='hidden';}
 on('lightbox','click',()=>{byId('lightbox').classList.remove('on');document.body.style.overflow='';});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeService();const lb=byId('lightbox');if(lb){lb.classList.remove('on');document.body.style.overflow='';}closeAdm();closeChat();}
+  if(e.key==='Escape'){closeService();const lb=byId('lightbox');if(lb){lb.classList.remove('on');document.body.style.overflow='';}closeAdm();closeChat();closeLang();}
   if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){e.preventDefault();openAdm();}
 });
 on('ctForm','submit',e=>{
@@ -1046,8 +1153,14 @@ function openChat(){
   const ci=byId('chatIn');if(ci)ci.focus();
 }
 function closeChat(){const c=byId('chat');if(c)c.classList.remove('on');}
+function resetChat(){
+  chatB.innerHTML='';step=null;lead={};greeted=true;
+  say(t('a.hello'),mainChips());
+  toast('Conversación reiniciada','ok');
+}
 on('fab','click',()=>{const c=byId('chat');if(c)(c.classList.contains('on')?closeChat():openChat());});
 on('chatX','click',closeChat);
+on('chatReset','click',resetChat);
 function sendChat(){const v=byId('chatIn').value.trim();if(!v)return;byId('chatIn').value='';bubble('me',v);handle(v);}
 on('chatSend','click',sendChat);
 on('chatIn','keydown',e=>{if(e.key==='Enter')sendChat();});
@@ -1091,18 +1204,18 @@ async function processFile(file,max=1400,q=.82){
     return{url,w,h,size:Math.round(url.length*.75)};
   }finally{URL.revokeObjectURL(obj);}
 }
-function hexRgb(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return[255,255,255];const n=parseInt(m[1],16);return[(n>>16)&255,(n>>8)&255,n&255];}
-async function removeBG(src,tol,hex){
-  const im=await loadImg(src);
-  const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
-  const cx=cv.getContext('2d');cx.drawImage(im,0,0);
-  const d=cx.getImageData(0,0,cv.width,cv.height),a=d.data,tg=hexRgb(hex),thr=(tol/100)*441.673,fe=26;
-  for(let i=0;i<a.length;i+=4){
-    if(a[i+3]===0)continue;
-    const dr=a[i]-tg[0],dg=a[i+1]-tg[1],db=a[i+2]-tg[2],dist=Math.sqrt(dr*dr+dg*dg+db*db);
-    if(dist<=thr)a[i+3]=0;else if(dist<thr+fe)a[i+3]=Math.round(a[i+3]*(dist-thr)/fe);
-  }
-  cx.putImageData(d,0,0);return cv.toDataURL('image/png');
+function removeBG(src,tol,hex){
+  return loadImg(src).then(im=>{
+    const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+    const cx=cv.getContext('2d');cx.drawImage(im,0,0);
+    const d=cx.getImageData(0,0,cv.width,cv.height),a=d.data,tg=hexRgb(hex),thr=(tol/100)*441.673,fe=26;
+    for(let i=0;i<a.length;i+=4){
+      if(a[i+3]===0)continue;
+      const dr=a[i]-tg[0],dg=a[i+1]-tg[1],db=a[i+2]-tg[2],dist=Math.sqrt(dr*dr+dg*dg+db*db);
+      if(dist<=thr)a[i+3]=0;else if(dist<thr+fe)a[i+3]=Math.round(a[i+3]*(dist-thr)/fe);
+    }
+    cx.putImageData(d,0,0);return cv.toDataURL('image/png');
+  });
 }
 const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=()=>rej(r.error);r.readAsDataURL(f);});
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
@@ -1341,7 +1454,60 @@ on('logoApply','click',()=>{
 on('logoReset','click',()=>{
   if(!guard())return;
   M.logo=null;logoOrig=null;logoBroken=false;LS.del('platre_logo');paint();
-  const h=byId('logoHint');h.className='hint';h.textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
+  const h=byId('logoHint');h.className='hint';h.textContent='Logo quitado: se muestra el monograma por defecto.';toast('Logo quitado','warn');
+});
+
+/* ---- favicon ---- */
+function setFav(mode,url){
+  M.brand.favMode=mode;M.brand.favUrl=url||null;
+  LS.set('platre_brand',M.brand);paint();
+  const h=byId('favHint');
+  if(h){h.className='hint ok';h.textContent=mode==='custom'?'Favicon propio aplicado ✓':mode==='default'?'Monograma por defecto ✓':'Siguiendo el logo actual ✓';}
+}
+on('favUseLogo','click',()=>{if(guard())setFav('logo');});
+on('favDefault','click',()=>{if(guard())setFav('default');});
+on('favUpload','click',()=>{if(guard())byId('favFile').click();});
+on('favFile','change',async()=>{
+  const f=byId('favFile').files[0];byId('favFile').value='';
+  if(!f||!guard())return;
+  try{const p=await processFile(f,256,.9);setFav('custom',p.url);toast('Favicon propio aplicado ✓','ok');}
+  catch(e){const h=byId('favHint');h.className='hint err';h.textContent='No se pudo leer esa imagen.';}
+});
+/* ---- colores logo + tema ---- */
+['lc1','lc2','thMag','thCyan','thMarble'].forEach(id=>{
+  const el=byId(id);if(!el)return;
+  el.addEventListener('input',()=>{
+    M.brand.theme=Object.assign({},DEF_THEME,M.brand.theme);
+    M.brand.theme[id]=el.value;
+    applyTheme();
+  });
+  el.addEventListener('change',()=>{
+    LS.set('platre_brand',M.brand);
+    toast('Color guardado · pulsa «☁ Publicar» para verlo en todos','ok');
+  });
+});
+on('thReset','click',()=>{
+  if(!guard())return;
+  M.brand.theme=null;LS.set('platre_brand',M.brand);applyTheme();
+  toast('Colores restaurados a los originales','warn');
+});
+/* ---- imagen del botón asistente ---- */
+on('fabUpload','click',()=>{if(guard())byId('fabFile').click();});
+on('fabClear','click',()=>{
+  if(!guard())return;
+  M.brand.fabImg=null;LS.set('platre_brand',M.brand);paint();
+  const h=byId('fabHint');if(h){h.className='hint';h.textContent='Sin imagen: se muestra el icono 💬 con el degradado del tema.';}
+  toast('Imagen del botón quitada','warn');
+});
+on('fabFile','change',async()=>{
+  const f=byId('fabFile').files[0];byId('fabFile').value='';
+  if(!f||!guard())return;
+  try{
+    const p=await processFile(f,256,.9);
+    M.brand.fabImg=p.url;LS.set('platre_brand',M.brand);paint();
+    const h=byId('fabHint');if(h){h.className='hint ok';h.textContent='Imagen del botón aplicada ✓ Publícala para todos.';}
+    toast('Imagen del botón asistente aplicada ✓','ok');
+  }catch(e){const h=byId('fabHint');if(h){h.className='hint err';h.textContent='No se pudo leer esa imagen.';}}
 });
 
 let xTarget=null;
@@ -1474,7 +1640,7 @@ async function publish(opt){
     let tok=await token(false);
     if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false,'');setTab('pub');btn.disabled=false;return;}
     const ids=opt.only?[]:referenced();
-    const total=ids.length+(opt.only?2:4);
+    const total=opt.only==='extras'?2:opt.only==='pop'?1:ids.length+6;
     let done=0;
     for(const id of ids){
       const r=M.images[id];
@@ -1496,7 +1662,10 @@ async function publish(opt){
       await up('slots',slots,'huecos ('+Object.keys(slots).length+')');
       M.remote=normSlots(slots);LS.set('platre_remote_slots',M.remote);
     }
-    if(!opt.only)await up('logo',M.logo||{},'logo');
+    if(!opt.only){
+      await up('logo',M.logo||{},'logo');
+      await up('brand',M.brand||{},'marca (favicon, tema, botón asistente)');
+    }
     if(!opt.only||opt.only==='extras'){
       await up('extras_services',M.xLocal.services||[],'servicios extra');
       await up('extras_gallery',M.xLocal.gallery||[],'proyectos extra');
@@ -1508,7 +1677,7 @@ async function publish(opt){
     }
     bar(100);
     const pubOk=await verifyPublicRead();
-    if(pubOk){log('☁ Publicado ✓ y lectura pública verificada: móviles y visitantes verán las imágenes.');toast('Publicado y verificado ✓','ok');}
+    if(pubOk){log('☁ Publicado ✓ y lectura pública verificada: móviles y visitantes verán los cambios.');toast('Publicado y verificado ✓','ok');}
     else{log('☁ Publicado, pero la lectura PÚBLICA falla (RLS). Ejecuta supabase.sql en Supabase → SQL Editor → Run y vuelve a publicar.');toast('Falta ejecutar supabase.sql: los visitantes aún no verán imágenes','err');}
     paint();renderSlots();
   }catch(err){
@@ -1547,7 +1716,7 @@ const sqlBox=byId('sqlBox');if(sqlBox)sqlBox.textContent=SQL;
 function payload(){
   const images={};referenced().forEach(id=>{const r=M.images[id];images[id]={name:r.name,url:r.url,w:r.w,h:r.h,size:r.size,ts:r.ts||Date.now()};});
   const slots={};Object.keys(M.local).forEach(k=>{if(images[M.local[k]])slots[k]={id:M.local[k],ts:images[M.local[k]].ts};});
-  return{slots,images,logo:M.logo||null,extras:M.xLocal,pop:M.popLocal,ts:Date.now()};
+  return{slots,images,logo:M.logo||null,brand:M.brand||null,extras:M.xLocal,pop:M.popLocal,ts:Date.now()};
 }
 on('expHtml','click',async()=>{
   const hint=byId('expHint');hint.className='hint';hint.textContent='Generando…';
@@ -1558,7 +1727,7 @@ on('expHtml','click',async()=>{
     const tag='<script>window.PLATRE_MEDIA='+data+';<\/script>';
     html=html.indexOf('</head>')>-1?html.replace('</head>',tag+'\n</head>'):tag+html;
     blobDownload(html,'index.html','text/html');
-    hint.className='hint ok';hint.textContent='Descargado ✓ Sube este index.html a GitHub (reemplaza el actual) y Vercel lo publica con todas las imágenes.';
+    hint.className='hint ok';hint.textContent='Descargado ✓ Sube este index.html a GitHub (reemplaza el actual) y Vercel lo publica con todo.';
     toast('index.html descargado ✓','ok');
   }catch(e){
     blobDownload('window.PLATRE_MEDIA='+data+';','media.js','text/javascript');
@@ -1566,7 +1735,7 @@ on('expHtml','click',async()=>{
   }
 });
 on('expJson','click',()=>{
-  blobDownload(JSON.stringify({images:M.images,slots:M.local,logo:M.logo,extras:M.xLocal,pop:M.popLocal}),'platre-backup.json','application/json');
+  blobDownload(JSON.stringify({images:M.images,slots:M.local,logo:M.logo,brand:M.brand,extras:M.xLocal,pop:M.popLocal}),'platre-backup.json','application/json');
   const h=byId('expHint');h.className='hint ok';h.textContent='Copia de seguridad descargada ✓';
 });
 on('impJson','click',()=>{const f=byId('impFile');if(f)f.click();});
@@ -1580,6 +1749,7 @@ on('impFile','change',async()=>{
     if(AUTH.ok){
       M.local=j.slots||M.local;
       if(j.logo){M.logo=j.logo;LS.set('platre_logo',j.logo);}
+      if(j.brand){M.brand=Object.assign({favMode:'logo',favUrl:null,theme:null,fabImg:null},j.brand);LS.set('platre_brand',M.brand);}
       if(j.extras){M.xLocal=j.extras;saveExtrasLocal();}
       if(j.pop){M.popLocal=j.pop;LS.set('platre_pop',M.popLocal);}
     }
@@ -1599,9 +1769,11 @@ on('impFile','change',async()=>{
     Object.keys(P.images).forEach(id=>M.images[id]=P.images[id]);
     M.remote=normSlots(P.slots);
     const lg=normLogo(P.logo);if(lg)M.logo=lg;
+    if(P.brand)M.brand=Object.assign({favMode:'logo',favUrl:null,theme:null,fabImg:null},P.brand);
     if(P.extras)M.xRemote=P.extras;
     if(P.pop)M.popRemote=P.pop;
   }
+  buildLangMenu();
   applyLang();
   const mine=await dbAllFrom('platre-media');
   mine.forEach(r=>{if(r&&r.url)M.images[r.id]=r;});
