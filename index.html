@@ -20,9 +20,7 @@
   --ok:#16a34a; --warn:#f59e0b; --danger:#e11d48; --info:#29b6d8;
   --grad:linear-gradient(115deg,#f01879 0%,#ff5aa0 38%,#29b6d8 100%);
   --grad2:linear-gradient(120deg,#b98b5e 0%,#f01879 55%,#1f6fd6 100%);
-  --sh1:0 4px 16px rgba(13,27,46,.07);
-  --sh2:0 18px 48px rgba(13,27,46,.13);
-  --sh3:0 34px 90px rgba(13,27,46,.24);
+  --sh1:0 4px 16px rgba(13,27,46,.07); --sh2:0 18px 48px rgba(13,27,46,.13); --sh3:0 34px 90px rgba(13,27,46,.24);
   --nav:76px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,7 +38,6 @@ section{scroll-margin-top:calc(var(--nav) + 14px)}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:#efe7db}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--mag),var(--cyan));border-radius:20px;border:3px solid #efe7db}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--mag2),var(--blue))}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
 .aurora{position:fixed;inset:-25vh -10vw;z-index:0;pointer-events:none;filter:blur(70px);opacity:.5}
 .aurora i{position:absolute;display:block;border-radius:50%;animation:drift 26s ease-in-out infinite}
@@ -49,14 +46,13 @@ section{scroll-margin-top:calc(var(--nav) + 14px)}
 .aurora i:nth-child(3){width:34vw;height:34vw;left:38vw;top:52vh;background:radial-gradient(circle,rgba(185,139,94,.45),transparent 70%);animation-delay:-16s}
 @keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(5vw,4vh,0) scale(1.12)}66%{transform:translate3d(-4vw,-3vh,0) scale(.94)}}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 14px rgba(240,24,121,.6)}
-header{position:fixed;top:0;left:0;right:0;z-index:110;background:rgba(248,244,237,.82);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid rgba(231,224,212,.9);transition:box-shadow .3s,background .3s}
+header{position:fixed;top:0;left:0;right:0;z-index:110;background:rgba(248,244,237,.82);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid rgba(231,224,212,.9);transition:.3s}
 header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,237,.96)}
 .nav{display:flex;align-items:center;gap:18px;height:var(--nav);width:min(1200px,100%);margin:0 auto;padding:0 22px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.2px;flex:none}
 .brand>span{white-space:nowrap}
 .brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(13,27,46,.22);background:#0d1b2e}
-.brand .w1{color:var(--mag)}
-.brand .w2{color:var(--cyan)}
+.brand .w1{color:var(--mag)} .brand .w2{color:var(--cyan)}
 .menu{display:flex;gap:24px;margin-inline-start:auto}
 .menu a{position:relative;font-weight:600;font-size:14.5px;color:var(--ink2);padding:6px 0;opacity:.86}
 .menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:width .28s}
@@ -64,8 +60,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .menu a:hover::after,.menu a[aria-current="true"]::after{width:100%}
 .nav-tools{display:flex;align-items:center;gap:10px;margin-inline-start:8px}
 .lang{appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:800;font-size:13px;letter-spacing:.6px;color:var(--ink2);cursor:pointer;box-shadow:var(--sh1)}
-.lang:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;font-weight:800;font-size:14px;padding:12px 21px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;font-weight:800;font-size:14px;padding:12px 21px;transition:.2s;white-space:nowrap}
 .btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(240,24,121,.34)}
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(240,24,121,.44)}
 .btn-o{background:#fff;color:var(--ink2);border:1.5px solid var(--line);box-shadow:var(--sh1)}
@@ -111,7 +106,7 @@ header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,2
 .svc .more{margin-top:13px;font-size:12.5px;font-weight:800;color:var(--mag);display:inline-flex;gap:6px;align-items:center}
 .svc .badge-x{position:absolute;top:12px;inset-inline-end:12px;z-index:2;background:rgba(255,255,255,.94);color:var(--mag);font-size:10.4px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:var(--sh1)}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.gal{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,#e9e2d6,#d8cdbb);border:1px solid var(--line);transition:transform .26s,box-shadow .26s}
+.gal{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,#e9e2d6,#d8cdbb);border:1px solid var(--line);transition:.26s}
 .gal:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
 .gal img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .6s}
 .gal img.has-img{opacity:1}
@@ -209,7 +204,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .chat-f input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 15px;font-size:13.4px}
 .chat-f input:focus{outline:0;border-color:var(--mag)}
 .chat-f button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:16px;cursor:pointer}
-.pwa{position:fixed;top:calc(var(--nav) + 12px);left:50%;transform:translateX(-50%) translateY(-10px);z-index:148;display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--sh2);width:min(540px,calc(100vw - 24px));opacity:0;transition:opacity .3s,transform .3s}
+.pwa{position:fixed;top:calc(var(--nav) + 12px);left:50%;transform:translateX(-50%) translateY(-10px);z-index:148;display:none;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--sh2);width:min(540px,calc(100vw - 24px));opacity:0;transition:.3s}
 .pwa.on{display:flex;opacity:1;transform:translateX(-50%)}
 .pwa .ic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:17px}
 .pwa .tx{flex:1;min-width:0}
@@ -217,7 +212,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
 .pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
 .pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
-.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
+.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:.2s}
 .adm-fab.on{display:flex}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
 .adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
@@ -228,8 +223,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .adm-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .adm-top h3{font-size:17px;font-weight:900;margin-inline-end:auto}
 .pill{font-size:11.4px;font-weight:800;padding:6px 11px;border-radius:999px;background:#f1f5f9;color:var(--muted)}
-.pill.ok{background:#e8f7ee;color:var(--ok)}
-.pill.warn{background:#fef3c7;color:#b45309}
+.pill.ok{background:#e8f7ee;color:var(--ok)} .pill.warn{background:#fef3c7;color:#b45309}
 .adm-tabs{display:flex;gap:4px;padding:10px 18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .adm-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-size:12.8px;font-weight:800;color:var(--muted);cursor:pointer}
 .adm-tabs button[aria-selected="true"]{color:var(--mag);border-bottom-color:var(--mag)}
@@ -237,8 +231,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .adm-pane{display:none}.adm-pane.on{display:block}
 .dz{border:2px dashed #f3b9d3;border-radius:16px;padding:22px;text-align:center;background:#fffafc;cursor:pointer;transition:.2s}
 .dz:hover,.dz.drag{border-color:var(--mag);background:#fff0f7}
-.dz b{font-size:14.4px}
-.dz p{font-size:12.2px;color:var(--muted);margin-top:4px}
+.dz b{font-size:14.4px} .dz p{font-size:12.2px;color:var(--muted);margin-top:4px}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:13px;margin-top:14px}
 .item{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;transition:.18s}
 .item:hover{border-color:var(--mag);box-shadow:0 10px 24px rgba(240,24,121,.14)}
@@ -268,7 +261,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .mini.cloud{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;border-color:transparent}
 .empty{padding:30px;text-align:center;color:#94a3b8;border:1px dashed var(--line);border-radius:15px;font-size:13.2px;margin-top:14px}
 .note{background:#f8fafc;border-inline-start:3px solid var(--warn);border-radius:10px;padding:11px 13px;font-size:12.4px;color:#475569;margin-top:14px}
-.log{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:210px;overflow:auto;white-space:pre-wrap;margin-top:13px}
+.log{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:12px/1.65 ui-monospace,Menlo,monospace;max-height:210px;overflow:auto;white-space:pre-wrap;margin-top:13px}
 .bar{height:8px;border-radius:99px;background:#efe7db;overflow:hidden;margin-top:13px}
 .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
 .sql{background:#0d1b2e;color:#cfe3f2;border-radius:13px;padding:13px 15px;font:11.6px/1.6 ui-monospace,Menlo,monospace;max-height:200px;overflow:auto;white-space:pre;margin-top:11px}
@@ -530,7 +523,6 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
       <button role="tab" data-tab="exp" aria-selected="false">⬇ Exportar</button>
     </div>
     <div class="adm-body">
-
       <div class="adm-pane on" data-pane="pub">
         <div id="loginBox">
           <div class="grid2">
@@ -590,7 +582,6 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="row-btn">
             <button class="mini go" id="assignAll">✨ Completar huecos libres</button>
             <button class="mini" id="clearSlots">↺ Vaciar asignaciones</button>
-            <button class="mini" id="recover">🛟 Recuperar del panel anterior</button>
           </div>
           <p class="subhead">Huecos de la web</p>
           <div class="slotwrap" id="slotWrap"></div>
@@ -643,7 +634,6 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
         </div>
         <p class="hint" id="expHint"></p>
       </div>
-
     </div>
   </div>
 </div>
@@ -652,9 +642,9 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 
 <script>
 document.documentElement.classList.add('js');
+/* ================= CONFIG ================= */
 const SB='https://ihtjowseaienwqvgqaat.supabase.co';
 const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodGpvd3NlYWllbndxdmdxYWF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjc5MDEsImV4cCI6MjExMTY0MzkwMX0.TSLjUE9JgVJO0SDXo-vWCrev3k6tmvPAc-Xhks_t3II';
-const IMG_BASE=SB+'/storage/v1/object/public/site-images/';
 const WA='212670964030', MAIL='contact@professionnelsmaroc.click';
 const FALLBACK_LOGO="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23b98b5e'/%3E%3Cpath d='M14 52V24h7l11 16 11-16h7v28h-7V36l-11 15-11-15v16z' fill='%23fff'/%3E%3C/svg%3E";
 const SQL=`create table if not exists public.site_media (
@@ -663,33 +653,22 @@ const SQL=`create table if not exists public.site_media (
   updated_at timestamptz not null default now()
 );
 alter table public.site_media enable row level security;
-
 drop policy if exists "Public read" on public.site_media;
-create policy "Public read" on public.site_media
-  for select to anon, authenticated using (true);
-
-drop policy if exists "Auth write" on public.site_media;
+create policy "Public read" on public.site_media for select to anon, authenticated using (true);
 drop policy if exists "Auth insert" on public.site_media;
-create policy "Auth insert" on public.site_media
-  for insert to authenticated with check (true);
-
+create policy "Auth insert" on public.site_media for insert to authenticated with check (true);
 drop policy if exists "Auth update" on public.site_media;
-create policy "Auth update" on public.site_media
-  for update to authenticated using (true) with check (true);
-
+create policy "Auth update" on public.site_media for update to authenticated using (true) with check (true);
 drop policy if exists "Auth delete" on public.site_media;
-create policy "Auth delete" on public.site_media
-  for delete to authenticated using (true);
-
+create policy "Auth delete" on public.site_media for delete to authenticated using (true);
 grant usage on schema public to anon, authenticated;
 grant select on public.site_media to anon, authenticated;
 grant insert, update, delete on public.site_media to authenticated;
-
-insert into public.site_media (id, data) values ('slots','{}'::jsonb)
-on conflict (id) do nothing;`;
+insert into public.site_media (id, data) values ('slots','{}'::jsonb) on conflict (id) do nothing;`;
 const waLink=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 
+/* ================= I18N ================= */
 const T={
 fr:{"nav.home":"Accueil","nav.services":"Services","nav.gallery":"Galerie","nav.about":"À propos","nav.contact":"Contact","cta.quote":"Demander un devis","cta.free":"Devis gratuit","cta.services":"Voir nos services","hero.tag":"Experts en plâtre et staff","hero.title":"L'art du plâtre <em>et du staff</em> à Tétouan et Casablanca","hero.sub":"Moulures classiques, faux plafonds modernes, enduits décoratifs et ravalement de façades. Un savoir-faire marocain d'exception, des délais tenus.","hero.badge":"Plus de 15 ans d'expérience","hero.badgeSub":"Artisans qualifiés au Maroc","fact.projects":"Projets livrés","fact.years":"Ans d'expérience","fact.langs":"Langues parlées","fact.free":"Devis gratuit","svc.tag":"Nos services","svc.title":"Tout ce dont votre projet de plâtre a besoin","svc.sub":"Cliquez sur un service pour voir le détail et demander un devis.","svc.more":"Voir le détail →","svc.new":"Nouveau","gal.tag":"Galerie","gal.title":"Nos réalisations","gal.sub":"Une sélection de chantiers livrés par notre équipe.","gal.ph":"Photo à venir","about.tag":"À propos de nous","about.title":"Une équipe qui sculpte avec précision et confiance","about.ph":"Passion et précision","about.p1":"Entreprise marocaine spécialisée dans le plâtre et le staff pour maisons, bureaux et commerces à Tétouan, Casablanca et leurs régions.","about.p2":"Matériaux de qualité, devis clairs et une équipe formée pour livrer un résultat impeccable, dans les délais annoncés.","mat.title":"Des matériaux de qualité, des résultats qui durent","mat.sub":"Plâtre et staff de premières marques pour un rendu uniforme, net et durable.","ct.tag":"Contact","ct.title":"Parlons de votre projet","ct.sub":"Réponse rapide par WhatsApp ou via ce formulaire.","ct.address":"Adresse","ct.phone":"Téléphone","f.name":"Nom complet","f.phone":"Téléphone","f.service":"Service souhaité","f.message":"Message","f.send":"Envoyer le message","f.hint":"Votre message s'ouvre dans WhatsApp, pré-rempli.","f.any":"Autre / je ne sais pas encore","foot.desc":"Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan et Casablanca.","foot.links":"Liens","foot.rights":"Tous droits réservés.","foot.pro":"Espace professionnel","modal.cta":"Demander un devis pour ce service","wa.hi":"Bonjour, je vous contacte depuis le site Plâtre Expert.","wa.quote":"Bonjour, je souhaite un devis gratuit.","wa.svc":"Bonjour, je souhaite un devis pour le service : ","pwa.t":"Installez Plâtre Expert","pwa.s":"Accès rapide depuis votre écran d'accueil.","pwa.b":"Installer","pwa.ios":"Sur iPhone : partagez (⬆) puis « Sur l'écran d'accueil ».","a.title":"Assistant Plâtre Expert","a.sub":"En ligne · réponse immédiate","a.ph":"Écrivez votre message…","a.teaser":"Une question ? Un devis gratuit ? 👋","a.hello":"Bonjour 👋 Je peux vous informer sur nos services, nos tarifs et nos zones, ou préparer votre devis gratuit. Que souhaitez-vous ?","a.c1":"ℹ️ Nos services","a.c2":"💰 Tarifs & devis","a.c3":"📍 Zones","a.c4":"🕒 Horaires","a.c5":"📝 Demander un devis","a.c6":"👤 Parler à un humain","a.services":"Nous réalisons : plâtre traditionnel, staff & moulures, faux plafonds, enduits décoratifs, cloisons, corniches, rosaces, isolation et ravalement de façades.","a.prices":"Le devis est 100 % gratuit et sans engagement ✅ Le prix dépend de la surface, de la finition et des matériaux. Après une visite ou vos photos, nous donnons un prix ferme sous 24 h.","a.zones":"Nous intervenons à Tétouan, Casablanca et dans tout le Maroc (Tanger, Rabat, Marrakech…). Déplacement et estimation gratuits.","a.hours":"Du lundi au samedi, 8 h – 19 h. Sur WhatsApp nous répondons 7 j/7, souvent en moins de 10 minutes.","a.human":"Vous pouvez joindre un artisan directement au +212 670 964 030 (appel ou WhatsApp), ou je prépare votre demande 👇","a.svc":"Parfait ! Quel service vous intéresse ?","a.city":"Dans quelle ville / quartier se trouve le chantier ?","a.name":"Merci ! Quel est votre nom ?","a.phone":"Merci {n} 🙏 Votre numéro de téléphone (WhatsApp de préférence) ?","a.msg":"Dernière étape : décrivez votre projet (surface, pièces, délai). Ou écrivez « skip ».","a.badphone":"Ce numéro semble incomplet 😅 Réécrivez-le avec l'indicatif, ex. +212 6…","a.sum":"✅ Demande prête :\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nComment l'envoyer ?","a.wa":"📤 Envoyer sur WhatsApp","a.mail":"✉️ Par email","a.edit":"↺ Modifier","a.sent":"C'est envoyé 🙏 Un artisan vous répond très vite. Autre chose ?","a.thanks":"Avec plaisir 🙏","a.fallback":"Je n'ai pas bien compris 🤔 Voici ce que je peux faire :","a.back":["ℹ️ Nos services","💰 Tarifs & devis","📝 Demander un devis","👤 Parler à un humain"],"a.body":"Bonjour, voici ma demande depuis le site :\n\n👤 Nom : {name}\n📞 Tél : {phone}\n🛠 Service : {service}\n📍 Ville : {city}\n📝 Projet : {msg}","a.subject":"Demande de devis – Plâtre Expert"},
 es:{"nav.home":"Inicio","nav.services":"Servicios","nav.gallery":"Galería","nav.about":"Nosotros","nav.contact":"Contacto","cta.quote":"Pide tu presupuesto","cta.free":"Presupuesto gratis","cta.services":"Ver servicios","hero.tag":"Expertos en yeso y escayola","hero.title":"El arte del yeso <em>y la escayola</em> en Tetuán y Casablanca","hero.sub":"Molduras clásicas, falsos techos modernos, enlucidos decorativos y rehabilitación de fachadas. Saber hacer marroquí de excepción y plazos cumplidos.","hero.badge":"Más de 15 años de experiencia","hero.badgeSub":"Artesanos cualificados en Marruecos","fact.projects":"Proyectos entregados","fact.years":"Años de experiencia","fact.langs":"Idiomas de atención","fact.free":"Presupuesto gratis","svc.tag":"Nuestros servicios","svc.title":"Todo lo que tu proyecto de yeso necesita","svc.sub":"Haz clic en un servicio para ver el detalle y pedir presupuesto.","svc.more":"Ver detalle →","svc.new":"Nuevo","gal.tag":"Galería","gal.title":"Nuestros trabajos","gal.sub":"Una muestra de obras entregadas por nuestro equipo.","gal.ph":"Foto próximamente","about.tag":"Sobre nosotros","about.title":"Un equipo que esculpe con precisión y confianza","about.ph":"Pasión y precisión","about.p1":"Empresa marroquí especializada en yeso y escayola para casas, oficinas y comercios en Tetuán, Casablanca y alrededores.","about.p2":"Materiales de calidad, presupuestos claros y un equipo formado para dejar tu espacio impecable, en el plazo acordado.","mat.title":"Materiales de calidad, resultados que duran","mat.sub":"Yeso y escayola de primeras marcas para un acabado uniforme, limpio y duradero.","ct.tag":"Contacto","ct.title":"Hablemos de tu proyecto","ct.sub":"Respondemos rápido por WhatsApp o con este formulario.","ct.address":"Dirección","ct.phone":"Teléfono","f.name":"Nombre completo","f.phone":"Teléfono","f.service":"Servicio deseado","f.message":"Mensaje","f.send":"Enviar mensaje","f.hint":"Tu mensaje se abre en WhatsApp, ya rellenado.","f.any":"Otro / aún no lo sé","foot.desc":"Expertos en yeso, escayola, molduras, falsos techos y enlucidos decorativos en Tetuán y Casablanca.","foot.links":"Enlaces","foot.rights":"Todos los derechos reservados.","foot.pro":"Área profesional","modal.cta":"Pedir presupuesto para este servicio","wa.hi":"Hola, les contacto desde la web Plâtre Expert.","wa.quote":"Hola, quiero un presupuesto gratis.","wa.svc":"Hola, quiero un presupuesto para el servicio: ","pwa.t":"Instala Plâtre Expert","pwa.s":"Acceso rápido desde tu pantalla de inicio.","pwa.b":"Instalar","pwa.ios":"En iPhone: comparte (⬆) y elige «En pantalla de inicio».","a.title":"Asistente Plâtre Expert","a.sub":"En línea · respuesta inmediata","a.ph":"Escribe tu mensaje…","a.teaser":"¿Una duda? ¿Presupuesto gratis? 👋","a.hello":"Hola 👋 Puedo informarte de servicios, precios y zonas, o preparar tu presupuesto gratis. ¿Qué necesitas?","a.c1":"ℹ️ Nuestros servicios","a.c2":"💰 Precios y presupuesto","a.c3":"📍 Zonas","a.c4":"🕒 Horarios","a.c5":"📝 Pedir presupuesto","a.c6":"👤 Hablar con una persona","a.services":"Realizamos: yeso tradicional, escayola y molduras, falsos techos, enlucidos decorativos, tabiques, cornisas, rosetones, aislamiento y rehabilitación de fachadas.","a.prices":"El presupuesto es 100 % gratis y sin compromiso ✅ El precio depende de la superficie, el acabado y los materiales. Con una visita o tus fotos, damos precio cerrado en 24 h.","a.zones":"Trabajamos en Tetuán, Casablanca y todo Marruecos (Tánger, Rabat, Marrakech…). Visita y estimación gratuitas.","a.hours":"De lunes a sábado, 8:00 – 19:00. Por WhatsApp respondemos los 7 días, normalmente en menos de 10 minutos.","a.human":"Puedes hablar con un artesano en el +212 670 964 030 (llamada o WhatsApp), o preparo tu solicitud 👇","a.svc":"¡Perfecto! ¿Qué servicio te interesa?","a.city":"¿En qué ciudad / barrio está la obra?","a.name":"¡Gracias! ¿Cuál es tu nombre?","a.phone":"Gracias {n} 🙏 ¿Tu teléfono (mejor WhatsApp)?","a.msg":"Último paso: describe tu proyecto (superficie, estancias, plazo). O escribe «skip».","a.badphone":"Ese número parece incompleto 😅 Escríbelo con prefijo, ej. +212 6…","a.sum":"✅ Solicitud lista:\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\n¿Cómo la enviamos?","a.wa":"📤 Enviar por WhatsApp","a.mail":"✉️ Por email","a.edit":"↺ Modificar","a.sent":"Enviado 🙏 Un artesano te responde enseguida. ¿Algo más?","a.thanks":"¡Un placer 🙏!","a.fallback":"No te he entendido bien 🤔 Esto es lo que puedo hacer:","a.back":["ℹ️ Nuestros servicios","💰 Precios y presupuesto","📝 Pedir presupuesto","👤 Hablar con una persona"],"a.body":"Hola, esta es mi solicitud desde la web:\n\n👤 Nombre: {name}\n📞 Tel: {phone}\n🛠 Servicio: {service}\n📍 Ciudad: {city}\n📝 Proyecto: {msg}","a.subject":"Solicitud de presupuesto – Plâtre Expert"},
@@ -700,6 +679,7 @@ let LANG=localStorage.getItem('platre_lang')||'fr'; if(!T[LANG])LANG='fr';
 const t=k=>(T[LANG]&&T[LANG][k])||T.fr[k]||k;
 const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
 
+/* ================= CONTENIDO ================= */
 const SERVICES=[
 {id:'platre_traditionnel',fr:['Plâtre traditionnel','Enduits lisses et finitions classiques pour murs et plafonds.',['Préparation soignée des supports','Enduit en plusieurs couches','Finition lisse ou talochée']],es:['Yeso tradicional','Enlucidos lisos y acabados clásicos para paredes y techos.',['Preparación cuidadosa de soportes','Enlucido en varias capas','Acabado liso o fratasado']],en:['Traditional plaster','Smooth coats and classic finishes for walls and ceilings.',['Careful substrate preparation','Multi-coat plastering','Smooth or floated finish']],ar:['الجبس التقليدي','طلاءات ناعمة وتشطيبات كلاسيكية للجدران والأسقف.',['تحضير دقيق للأسطح','طلاء على عدة طبقات','تشطيب ناعم أو مموه']]},
 {id:'staff_moulures',fr:['Staff et moulures','Corniches, rosaces et ornements sculptés sur mesure.',['Création sur mesure','Corniches classiques et modernes','Pose par artisans experts']],es:['Escayola y molduras','Cornisas, rosetones y ornamentos esculpidos a medida.',['Creación a medida','Cornisas clásicas y modernas','Colocación por artesanos expertos']],en:['Staff & moldings','Cornices, rosettes and custom carved ornaments.',['Custom design','Classic and modern cornices','Installed by expert artisans']],ar:['الإسكايولا والقوالب','كورنيش وزخارف ومنحوتات حسب الطلب.',['تصميم حسب الطلب','كورنيش كلاسيكي وعصري','تركيب بأيدي حرفيين خبراء']]},
@@ -723,37 +703,24 @@ const SLOTS=[{id:'hero',label:'Portada (hero)',hint:'1200×1200'},{id:'painter',
 .concat(SERVICES.map(s=>({id:s.id,label:'Servicio · '+s.es[0],hint:'1600×800'})))
 .concat(GALLERY.map(g=>({id:g.id,label:'Galería · '+g.es[0],hint:'1600×1200'})));
 
+/* ================= ALMACÉN ================= */
 const STORE='images';
-function openDb(name){
-  return new Promise((res,rej)=>{
-    if(!('indexedDB'in window))return rej(new Error('idb'));
-    const r=indexedDB.open(name,1);
-    r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'});};
-    r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
-  });
-}
-const dbAllFrom=name=>openDb(name).then(d=>new Promise(res=>{try{const q=d.transaction(STORE,'readonly').objectStore(STORE).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}})).catch(()=>[]);
-const dbPut=recs=>openDb('platre-media').then(d=>new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');(Array.isArray(recs)?recs:[recs]).forEach(r=>tx.objectStore(STORE).put(r));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);})).catch(()=>{});
+function openDb(name){return new Promise((res,rej)=>{if(!('indexedDB'in window))return rej(new Error('idb'));const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+const dbAllFrom=n=>openDb(n).then(d=>new Promise(res=>{try{const q=d.transaction(STORE,'readonly').objectStore(STORE).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}})).catch(()=>[]);
+const dbPut=r=>openDb('platre-media').then(d=>new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');(Array.isArray(r)?r:[r]).forEach(x=>tx.objectStore(STORE).put(x));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);})).catch(()=>{});
 const dbDel=ids=>openDb('platre-media').then(d=>new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');(Array.isArray(ids)?ids:[ids]).forEach(i=>tx.objectStore(STORE).delete(i));tx.oncomplete=res;tx.onerror=()=>rej(tx.error);})).catch(()=>{});
 const LS={get(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v;}catch(e){return f;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 
+/* ================= SUPABASE ================= */
 const getSession=()=>LS.get('platre_session',null);
-function saveSession(j){
-  const prev=getSession()||{};
-  const s={access_token:j.access_token,refresh_token:j.refresh_token||prev.refresh_token||'',expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||prev.email||''};
-  LS.set('platre_session',s);return s;
-}
+function saveSession(j){const p=getSession()||{};const s={access_token:j.access_token,refresh_token:j.refresh_token||p.refresh_token||'',expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||p.email||''};LS.set('platre_session',s);return s;}
 const hdr=(tok,json)=>{const h={apikey:ANON,Authorization:'Bearer '+(tok||ANON)};if(json)h['Content-Type']='application/json';return h;};
 async function token(force){
   const s=getSession(); if(!s||!s.access_token)return null;
   const now=Math.floor(Date.now()/1000);
   if(!force&&s.expires_at>now+120)return s.access_token;
   if(!s.refresh_token)return s.expires_at>now?s.access_token:null;
-  try{
-    const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:hdr(null,true),body:JSON.stringify({refresh_token:s.refresh_token})});
-    if(!r.ok)return null;
-    return saveSession(await r.json()).access_token;
-  }catch(e){return null;}
+  try{const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:hdr(null,true),body:JSON.stringify({refresh_token:s.refresh_token})});if(!r.ok)return null;return saveSession(await r.json()).access_token;}catch(e){return null;}
 }
 async function sbRead(ids){
   const r=await fetch(SB+'/rest/v1/site_media?select=id,data&id=in.('+ids.map(i=>'"'+i+'"').join(',')+')',{headers:hdr(),cache:'no-store'});
@@ -765,6 +732,7 @@ async function sbUpsert(rows,tok){
   if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
 }
 
+/* ================= AUTH / PANEL GATE ================= */
 const AUTH={ok:false,email:''};
 let verifying=false;
 function setAuth(ok,email){
@@ -777,7 +745,7 @@ function setAuth(ok,email){
   const pill=$('#sesPill');
   pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';
   pill.className='pill '+(AUTH.ok?'ok':'warn');
-  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · logo, biblioteca, extras y pop-ups se publican en site_media.';
+  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · todo se publica en la tabla site_media.';
 }
 async function verifySession(){
   if(verifying)return AUTH.ok;
@@ -796,57 +764,24 @@ async function verifySession(){
   finally{verifying=false;}
 }
 
+/* ================= ESTADO DE MEDIOS ================= */
+const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null),
+  xLocal:LS.get('platre_extras',{services:[],gallery:[]}),xRemote:LS.get('platre_remote_extras',{services:[],gallery:[]}),
+  popLocal:LS.get('platre_pop',{}),popRemote:LS.get('platre_remote_pop',{})};
 let logoBroken=false;
-const M={
-  images:{},
-  local:LS.get('platre_slots',{}),
-  remote:LS.get('platre_remote_slots',{}),
-  logo:LS.get('platre_logo',null),
-  xLocal:LS.get('platre_extras',{services:[],gallery:[]}),
-  xRemote:LS.get('platre_remote_extras',{services:[],gallery:[]}),
-  popLocal:LS.get('platre_pop',{}),
-  popRemote:LS.get('platre_remote_pop',{})
-};
-function brandSrc(){
-  if(logoBroken)return FALLBACK_LOGO;
-  return (M.logo&&M.logo.url)||FALLBACK_LOGO;
-}
-['brandLogo','footLogo'].forEach(id=>{
-  const im=document.getElementById(id);
-  im.addEventListener('error',()=>{
-    logoBroken=true;
-    if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;
-  });
-});
-function normSlots(d){
-  const o={};
-  if(d&&typeof d==='object')Object.keys(d).forEach(k=>{
-    const v=d[k];if(!v)return;
-    if(typeof v==='string'){o[k]={id:v,ts:0};return;}
-    const e={id:v.id||null,ts:v.ts||v.v||0};
-    if(v.path)e.url=IMG_BASE+v.path+'?v='+(v.v||v.ts||1);
-    o[k]=e;
-  });
-  return o;
-}
-function normLogo(d){
-  if(!d||typeof d!=='object')return null;
-  const url=d.url||d.img; if(!url)return null;
-  return{url,name:d.name||'logo',size:d.size||d.h||42,shape:d.shape||(d.circle?'circle':'rounded')};
-}
+const brandSrc=()=>logoBroken?FALLBACK_LOGO:((M.logo&&M.logo.url)||FALLBACK_LOGO);
+['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);im.addEventListener('error',()=>{logoBroken=true;if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;});});
+function normSlots(d){const o={};if(d&&typeof d==='object')Object.keys(d).forEach(k=>{const v=d[k];if(!v)return;if(typeof v==='string'){o[k]={id:v,ts:0};return;}const e={id:v.id||null,ts:v.ts||v.v||0};o[k]=e;});return o;}
+function normLogo(d){if(!d||typeof d!=='object')return null;const url=d.url||d.img;if(!url)return null;return{url,name:d.name||'logo',size:d.size||d.h||42,shape:d.shape||(d.circle?'circle':'rounded')};}
 function urlFor(slot){
   const l=M.local[slot]; if(l&&M.images[l]&&M.images[l].url)return M.images[l].url;
-  const r=M.remote[slot];
-  if(r){if(r.url)return r.url;if(r.id&&M.images[r.id]&&M.images[r.id].url)return M.images[r.id].url;}
+  const r=M.remote[slot]; if(r&&r.id&&M.images[r.id]&&M.images[r.id].url)return M.images[r.id].url;
   return null;
 }
-function imgById(id){const r=id&&M.images[id];return r&&r.url?r.url:null;}
-function extras(){
-  const l=M.xLocal||{services:[],gallery:[]};
-  if((l.services&&l.services.length)||(l.gallery&&l.gallery.length))return l;
-  return M.xRemote||{services:[],gallery:[]};
-}
-function popFor(id){return (M.popLocal&&M.popLocal[id])||(M.popRemote&&M.popRemote[id])||null;}
+const imgById=id=>{const r=id&&M.images[id];return r&&r.url?r.url:null;};
+function extras(){const l=M.xLocal||{services:[],gallery:[]};if((l.services&&l.services.length)||(l.gallery&&l.gallery.length))return l;return M.xRemote||{services:[],gallery:[]};}
+const popFor=id=>(M.popLocal&&M.popLocal[id])||(M.popRemote&&M.popRemote[id])||null;
+
 function paint(){
   $$('[data-slot]').forEach(el=>{
     const u=urlFor(el.dataset.slot);
@@ -877,21 +812,15 @@ function paint(){
 
 async function loadRemote(){
   try{
-    const rows=await sbRead(['slots','logo','library','extras_services','extras_gallery','svc_content']);
+    const rows=await sbRead(['slots','logo','extras_services','extras_gallery','svc_content']);
     const map={};rows.forEach(r=>map[r.id]=r.data);
     const lg=normLogo(map.logo); if(lg){M.logo=lg;LS.set('platre_logo',lg);}
-    const libMap={};
-    if(Array.isArray(map.library))map.library.forEach(r=>{if(r&&r.id&&r.path)libMap[r.id]=IMG_BASE+r.path+'?v='+(r.v||r.ts||1);});
-    if(map.slots){
-      M.remote=normSlots(map.slots);
-      Object.keys(M.remote).forEach(k=>{const e=M.remote[k];if(!e.url&&e.id&&libMap[e.id])e.url=libMap[e.id];});
-      LS.set('platre_remote_slots',M.remote);
-    }
+    if(map.slots){M.remote=normSlots(map.slots);LS.set('platre_remote_slots',M.remote);}
     const xr={services:Array.isArray(map.extras_services)?map.extras_services:[],gallery:Array.isArray(map.extras_gallery)?map.extras_gallery:[]};
     M.xRemote=xr;LS.set('platre_remote_extras',xr);
     if(map.svc_content&&typeof map.svc_content==='object'){M.popRemote=map.svc_content;LS.set('platre_remote_pop',map.svc_content);}
     const need=new Set();
-    Object.keys(M.remote).forEach(k=>{const e=M.remote[k];if(!e.url&&e.id&&(!M.images[e.id]||M.images[e.id].ts!==e.ts))need.add(e.id);});
+    Object.keys(M.remote).forEach(k=>{const e=M.remote[k];if(e&&e.id&&(!M.images[e.id]||M.images[e.id].ts!==e.ts))need.add(e.id);});
     xr.services.concat(xr.gallery).forEach(it=>{if(it.imgId&&!M.images[it.imgId])need.add(it.imgId);});
     if(need.size){
       const imgs=await sbRead([...need]);const recs=[];
@@ -903,7 +832,8 @@ async function loadRemote(){
   }catch(e){return false;}
 }
 
-function svcData(s){return s[LANG]||s.fr;}
+/* ================= RENDER PÚBLICO ================= */
+const svcData=s=>s[LANG]||s.fr;
 function renderServices(){
   const g=$('#svcGrid');g.innerHTML='';
   SERVICES.forEach(s=>{
@@ -943,10 +873,7 @@ function renderGallery(){
     const cap=document.createElement('figcaption');cap.innerHTML='<span></span><small></small>';
     cap.querySelector('span').textContent=title;cap.querySelector('small').textContent=city;
     f.append(im,ph,cap);
-    f.addEventListener('click',()=>{
-      const u=attrs.slot?urlFor(attrs.slot):imgById(attrs.ximg);
-      if(u)openLightbox(u,title+(city?' — '+city:''));
-    });
+    f.addEventListener('click',()=>{const u=attrs.slot?urlFor(attrs.slot):imgById(attrs.ximg);if(u)openLightbox(u,title+(city?' — '+city:''));});
     g.appendChild(f);
   };
   GALLERY.forEach(it=>{const d=it[LANG]||it.fr;mk(d[0],d[1],{slot:it.id});});
@@ -963,12 +890,11 @@ function applyLang(){
 }
 $('#lang').addEventListener('change',e=>{LANG=e.target.value;LS.set('platre_lang',LANG);applyLang();});
 
+/* ================= MODAL / LIGHTBOX / NAV ================= */
 function openService(o){
   const pop=popFor(o.id)||{};
-  const desc=pop.desc||o.desc||'';
-  const bullets=(pop.bullets&&pop.bullets.length)?pop.bullets:(o.bullets||[]);
-  $('#mTitle').textContent=o.title;$('#mDesc').textContent=desc;
-  const ul=$('#mList');ul.innerHTML='';bullets.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+  $('#mTitle').textContent=o.title;$('#mDesc').textContent=pop.desc||o.desc||'';
+  const ul=$('#mList');ul.innerHTML='';((pop.bullets&&pop.bullets.length)?pop.bullets:(o.bullets||[])).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
   const u=o.slot?urlFor(o.slot):imgById(o.imgId);
   $('#mHero').style.backgroundImage=u?'url("'+u+'")':'';
   $('#mCta').href=waLink(t('wa.svc')+o.title);
@@ -987,7 +913,7 @@ $('#ctForm').addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target);
   const body=t('a.body').replace('{name}',f.get('name')||'').replace('{phone}',f.get('phone')||'').replace('{service}',f.get('service')||'').replace('{city}','—').replace('{msg}',f.get('message')||'—');
   window.open(waLink(body),'_blank','noopener');
-  toast(LANG==='fr'?'Message ouvert dans WhatsApp':LANG==='es'?'Mensaje abierto en WhatsApp':LANG==='en'?'Message opened in WhatsApp':'تم فتح الرسالة في واتساب','ok');
+  toast(LANG==='es'?'Mensaje abierto en WhatsApp':LANG==='en'?'Message opened in WhatsApp':LANG==='ar'?'تم فتح الرسالة في واتساب':'Message ouvert dans WhatsApp','ok');
 });
 $('#burger').addEventListener('click',()=>{const m=$('#menu'),on=m.classList.toggle('on');$('#burger').setAttribute('aria-expanded',on);});
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>{$('#menu').classList.remove('on');$('#burger').setAttribute('aria-expanded','false');}));
@@ -1023,6 +949,7 @@ function toast(msg,type,undo){
   box.appendChild(el);setTimeout(kill,undo?8000:4200);
 }
 
+/* ================= ASISTENTE ================= */
 let step=null,lead={},greeted=false;
 const chatB=$('#chatB'),chips=$('#chips');
 function bubble(who,txt){const d=document.createElement('div');d.className='msg '+who;d.textContent=txt;chatB.appendChild(d);chatB.scrollTop=chatB.scrollHeight;}
@@ -1085,6 +1012,7 @@ $('#chatSend').addEventListener('click',sendChat);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
 setTimeout(()=>{if(!$('#chat').classList.contains('on')){$('#teaser').classList.add('on');setTimeout(()=>$('#teaser').classList.remove('on'),9000);}},5000);
 
+/* ================= PWA ================= */
 let deferred=null,pwaTimer=null;
 function pwaLang(){$('#pwaT').textContent=t('pwa.t');$('#pwaS').textContent=t('pwa.s');$('#pwaGo').textContent=t('pwa.b');}
 const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1106,6 +1034,7 @@ $('#pwaGo').addEventListener('click',async()=>{
 });
 $('#pwaX').addEventListener('click',()=>pwaHide(true));
 
+/* ================= IMÁGENES (proceso) ================= */
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=src;});
 const uid=()=>'img-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
 async function processFile(file,max=1400,q=.82){
@@ -1140,6 +1069,7 @@ const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function blobDownload(text,name,mime){const b=new Blob([text],{type:mime||'text/plain'});const u=URL.createObjectURL(b);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),5000);}
 
+/* ================= PANEL ================= */
 const adm=$('#adm');
 function setTab(name){
   $$('.adm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false'));
@@ -1149,7 +1079,7 @@ function openAdm(){
   adm.classList.add('on');document.body.style.overflow='hidden';
   renderLib();renderSlots();renderExtrasAdmin();fillPop();paint();
   setTab(AUTH.ok?'lib':'pub');
-  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok){setTab('lib');renderExtrasAdmin();fillPop();}});}
+  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok)setTab('lib');});}
 }
 function closeAdm(){if(!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
 $('#admX').addEventListener('click',closeAdm);
@@ -1173,32 +1103,21 @@ $('#loginBtn').addEventListener('click',async()=>{
     if(!r.ok){
       let msg='No se pudo entrar ('+r.status+')';
       try{const j=JSON.parse(txt);msg+=': '+(j.error_description||j.msg||j.error||txt.slice(0,120));}catch(e){msg+=': '+txt.slice(0,120);}
-      hint.className='hint err';hint.textContent=msg;
-      $('#loginBtn').disabled=false;
-      return;
+      hint.className='hint err';hint.textContent=msg;$('#loginBtn').disabled=false;return;
     }
-    const j=JSON.parse(txt);
-    j.user=j.user||{email};
-    saveSession(j);
+    const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
     $('#pw').value='';
-    setAuth(true, j.user.email || email);
+    setAuth(true,j.user.email||email);
     hint.className='hint ok';hint.textContent='Sesión iniciada ✓ Ya aparece el botón 🎨 flotante.';
     setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
     toast('Sesión iniciada ✓','ok');
-    log('Sesión iniciada como '+(j.user.email||email));
     verifySession().catch(()=>{});
-  }catch(e){
-    hint.className='hint err';
-    hint.textContent='Error de red: '+e.message+' (revisa que el proyecto Supabase no esté pausado)';
-  }
+  }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
   $('#loginBtn').disabled=false;
 });
 window.addEventListener('storage',e=>{
   if(e.key==='platre_session'&&e.newValue){
-    try{
-      const s=JSON.parse(e.newValue);
-      if(s&&s.access_token){setAuth(true,s.email||'');toast('Sesión detectada desde otra pestaña ✓','ok');}
-    }catch(err){}
+    try{const s=JSON.parse(e.newValue);if(s&&s.access_token){setAuth(true,s.email||'');toast('Sesión detectada desde otra pestaña ✓','ok');}}catch(err){}
   }
 });
 $('#logoutBtn').addEventListener('click',async()=>{
@@ -1211,9 +1130,7 @@ function usedSlots(id){return Object.keys(M.local).filter(k=>M.local[k]===id);}
 function imgOptions(sel,current,emptyLabel){
   sel.innerHTML='';
   const o0=document.createElement('option');o0.value='';o0.textContent=emptyLabel||'— Sin imagen —';sel.appendChild(o0);
-  Object.values(M.images).filter(r=>r&&r.url).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(r=>{
-    const o=document.createElement('option');o.value=r.id;o.textContent=r.name||r.id;sel.appendChild(o);
-  });
+  Object.values(M.images).filter(r=>r&&r.url).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name||r.id;sel.appendChild(o);});
   sel.value=current||'';
 }
 function renderSlots(){
@@ -1311,18 +1228,8 @@ $('#clearSlots').addEventListener('click',()=>{
   M.local={};afterAssign();
   toast('Asignaciones vaciadas','warn',()=>{M.local=backup;afterAssign();});
 });
-$('#recover').addEventListener('click',async()=>{
-  if(!guard())return;
-  const old=await dbAllFrom('arij-media');
-  let n=0;const recs=[];
-  old.forEach(r=>{if(r&&r.url&&!M.images[r.id]){M.images[r.id]=r;recs.push(r);n++;}});
-  if(recs.length)await dbPut(recs);
-  const legacy=LS.get('arij_slots',{});
-  Object.keys(legacy).forEach(k=>{if(SLOTS.some(s=>s.id===k)&&!M.local[k]&&M.images[legacy[k]])M.local[k]=legacy[k];});
-  afterAssign();renderExtrasAdmin();
-  toast(n?n+' imágenes recuperadas ✓':'No hay imágenes antiguas',n?'ok':'warn');
-});
 
+/* ---- logo ---- */
 const logoDz=$('#logoDz'),logoFile=$('#logoFile');
 let logoOrig=null;
 logoDz.addEventListener('click',()=>{if(guard())logoFile.click();});
@@ -1361,7 +1268,7 @@ $('#logoUseFile').addEventListener('click',()=>{
   logoBroken=false;
   M.logo={url:'./logo.png',name:'logo.png',size:+$('#logoSize').value,shape:$('#logoShape').value};
   LS.set('platre_logo',M.logo);paint();
-  $('#logoHint').className='hint ok';$('#logoHint').textContent='Usando /logo.png del servidor. Si el archivo no existe se mostrará el monograma.';
+  $('#logoHint').className='hint ok';$('#logoHint').textContent='Usando /logo.png del servidor. Si no existe, se muestra el monograma.';
 });
 $('#logoApply').addEventListener('click',()=>{
   if(!guard())return;
@@ -1377,6 +1284,7 @@ $('#logoReset').addEventListener('click',()=>{
   $('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
 });
 
+/* ---- extras ---- */
 let xTarget=null;
 const xFile=$('#xFile');
 xFile.addEventListener('change',async()=>{
@@ -1398,7 +1306,7 @@ function renderExtrasAdmin(){
   svcBox.innerHTML='';galBox.innerHTML='';
   (M.xLocal.services||[]).forEach((it,i)=>svcBox.appendChild(xRow('svc',it,i)));
   (M.xLocal.gallery||[]).forEach((it,i)=>galBox.appendChild(xRow('gal',it,i)));
-  if(!(M.xLocal.services||[]).length)svcBox.innerHTML='<div class="empty">Sin servicios extra. Añade uno para verlo al final de la sección Servicios.</div>';
+  if(!(M.xLocal.services||[]).length)svcBox.innerHTML='<div class="empty">Sin servicios extra. Añade uno para verlo al final de Servicios.</div>';
   if(!(M.xLocal.gallery||[]).length)galBox.innerHTML='<div class="empty">Sin proyectos extra. Añade uno para verlo al final de la Galería.</div>';
 }
 function xRow(kind,it,idx){
@@ -1452,6 +1360,7 @@ $('#saveExt').addEventListener('click',async()=>{
   await publish({only:'extras'});
 });
 
+/* ---- pop-ups ---- */
 function fillPop(){
   const sel=$('#popSel');if(!sel)return;
   const cur=sel.value;sel.innerHTML='';
@@ -1460,7 +1369,7 @@ function fillPop(){
   if(cur&&Array.from(sel.options).some(o=>o.value===cur))sel.value=cur;
   loadPop();
 }
-function baseService(id){return SERVICES.find(s=>s.id===id);}
+const baseService=id=>SERVICES.find(s=>s.id===id);
 function loadPop(){
   const id=$('#popSel').value;const p=popFor(id)||{};const b=baseService(id);
   $('#popDesc').value=p.desc!=null?p.desc:(b?b.es[1]:'');
@@ -1492,6 +1401,7 @@ $('#popPreview').addEventListener('click',()=>{
   openService({id,title:b?svcData(b)[0]:(ex?ex.title:'—'),desc:p.desc||(b?svcData(b)[1]:(ex?ex.desc:'')),bullets:(p.bullets&&p.bullets.length)?p.bullets:(b?svcData(b)[2]:[]),slot:b?id:null,imgId:ex?ex.imgId:null});
 });
 
+/* ---- publicar ---- */
 function referenced(){
   const ids=new Set();
   Object.keys(M.local).forEach(k=>{const id=M.local[k];if(id&&M.images[id])ids.add(id);});
@@ -1576,6 +1486,7 @@ $('#diagBtn').addEventListener('click',async()=>{
 });
 $('#sqlBox').textContent=SQL;
 
+/* ---- exportar ---- */
 function payload(){
   const images={};referenced().forEach(id=>{const r=M.images[id];images[id]={name:r.name,url:r.url,w:r.w,h:r.h,size:r.size,ts:r.ts||Date.now()};});
   const slots={};Object.keys(M.local).forEach(k=>{if(images[M.local[k]])slots[k]={id:M.local[k],ts:images[M.local[k]].ts};});
@@ -1620,6 +1531,7 @@ $('#impFile').addEventListener('change',async()=>{
   }catch(e){toast('Archivo de copia no válido','err');}
 });
 
+/* ================= ARRANQUE ================= */
 (async function boot(){
   (function initialAuth(){
     const s=getSession();
