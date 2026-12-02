@@ -155,7 +155,9 @@ footer li{list-style:none;margin-bottom:9px}
 footer a{font-size:14px;transition:.2s}
 footer a:hover{color:#fff}
 .foot p{font-size:14px;margin-top:14px;max-width:330px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:center;font-size:12.8px;color:#7e93a9}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.8px;color:#7e93a9}
+.pro-link{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cfe0ef;border-radius:999px;padding:8px 15px;font-size:12.6px;font-weight:700;cursor:pointer;transition:.2s}
+.pro-link:hover{border-color:var(--mag2);color:#fff;background:rgba(240,24,121,.16)}
 .ov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(13,27,46,.66);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.25s}
 .ov.on{opacity:1;visibility:visible}
 .ov .box{background:#fff;border-radius:24px;width:min(600px,100%);max-height:88vh;overflow:auto;box-shadow:var(--sh3);transform:translateY(18px) scale(.98);transition:.3s;position:relative}
@@ -210,7 +212,6 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
 .pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
 .pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
-/* ÚNICO acceso admin: botón flotante, solo con sesión verificada */
 .adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:.2s}
 .adm-fab.on{display:flex}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
@@ -469,7 +470,10 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
         <li><a>Casablanca, Maroc</a></li>
       </ul></div>
     </div>
-    <div class="foot-bottom">© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></div>
+    <div class="foot-bottom">
+      <span>© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
+      <button class="pro-link" id="adminEntry" title="Ctrl + Shift + A">🔐 <span data-i18n="foot.pro">Espace professionnel</span></button>
+    </div>
   </div>
 </footer>
 
@@ -527,7 +531,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
             <div class="field"><label>Contraseña</label><input type="password" id="pw" autocomplete="current-password"></div>
           </div>
           <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button><button class="mini" id="sqlBtn2">📋 Copiar SQL</button></div>
-          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. Al entrar aparecerá el botón 🎨 (único acceso al panel).</p>
+          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. Al entrar, este enlace del pie se oculta y aparece el botón flotante 🎨 como único acceso.</p>
         </div>
         <div id="pubBox" style="display:none">
           <p class="hint ok" id="sesLine"></p>
@@ -663,6 +667,8 @@ grant insert, update, delete on public.site_media to authenticated;
 insert into public.site_media (id, data) values ('slots','{}'::jsonb) on conflict (id) do nothing;`;
 const waLink=x=>'https://wa.me/'+WA+'?text='+encodeURIComponent(x);
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const byId=id=>document.getElementById(id);
+function on(id,ev,fn){const el=byId(id);if(el)el.addEventListener(ev,fn);return el;}
 
 const T={
 fr:{"nav.home":"Accueil","nav.services":"Services","nav.gallery":"Galerie","nav.about":"À propos","nav.contact":"Contact","cta.quote":"Demander un devis","cta.free":"Devis gratuit","cta.services":"Voir nos services","hero.tag":"Experts en plâtre et staff","hero.title":"L'art du plâtre <em>et du staff</em> à Tétouan et Casablanca","hero.sub":"Moulures classiques, faux plafonds modernes, enduits décoratifs et ravalement de façades. Un savoir-faire marocain d'exception, des délais tenus.","hero.badge":"Plus de 15 ans d'expérience","hero.badgeSub":"Artisans qualifiés au Maroc","fact.projects":"Projets livrés","fact.years":"Ans d'expérience","fact.langs":"Langues parlées","fact.free":"Devis gratuit","svc.tag":"Nos services","svc.title":"Tout ce dont votre projet de plâtre a besoin","svc.sub":"Cliquez sur un service pour voir le détail et demander un devis.","svc.more":"Voir le détail →","svc.new":"Nouveau","gal.tag":"Galerie","gal.title":"Nos réalisations","gal.sub":"Une sélection de chantiers livrés par notre équipe.","gal.ph":"Photo à venir","about.tag":"À propos de nous","about.title":"Une équipe qui sculpte avec précision et confiance","about.ph":"Passion et précision","about.p1":"Entreprise marocaine spécialisée dans le plâtre et le staff pour maisons, bureaux et commerces à Tétouan, Casablanca et leurs régions.","about.p2":"Matériaux de qualité, devis clairs et une équipe formée pour livrer un résultat impeccable, dans les délais annoncés.","mat.title":"Des matériaux de qualité, des résultats qui durent","mat.sub":"Plâtre et staff de premières marques pour un rendu uniforme, net et durable.","ct.tag":"Contact","ct.title":"Parlons de votre projet","ct.sub":"Réponse rapide par WhatsApp ou via ce formulaire.","ct.address":"Adresse","ct.phone":"Téléphone","f.name":"Nom complet","f.phone":"Téléphone","f.service":"Service souhaité","f.message":"Message","f.send":"Envoyer le message","f.hint":"Votre message s'ouvre dans WhatsApp, pré-rempli.","f.any":"Autre / je ne sais pas encore","foot.desc":"Experts en plâtre, staff, moulures, faux plafonds et enduits décoratifs à Tétouan et Casablanca.","foot.links":"Liens","foot.rights":"Tous droits réservés.","foot.pro":"Espace professionnel","modal.cta":"Demander un devis pour ce service","wa.hi":"Bonjour, je vous contacte depuis le site Plâtre Expert.","wa.quote":"Bonjour, je souhaite un devis gratuit.","wa.svc":"Bonjour, je souhaite un devis pour le service : ","pwa.t":"Installez Plâtre Expert","pwa.s":"Accès rapide depuis votre écran d'accueil.","pwa.b":"Installer","pwa.ios":"Sur iPhone : partagez (⬆) puis « Sur l'écran d'accueil ».","a.title":"Assistant Plâtre Expert","a.sub":"En ligne · réponse immédiate","a.ph":"Écrivez votre message…","a.teaser":"Une question ? Un devis gratuit ? 👋","a.hello":"Bonjour 👋 Je peux vous informer sur nos services, nos tarifs et nos zones, ou préparer votre devis gratuit. Que souhaitez-vous ?","a.c1":"ℹ️ Nos services","a.c2":"💰 Tarifs & devis","a.c3":"📍 Zones","a.c4":"🕒 Horaires","a.c5":"📝 Demander un devis","a.c6":"👤 Parler à un humain","a.services":"Nous réalisons : plâtre traditionnel, staff & moulures, faux plafonds, enduits décoratifs, cloisons, corniches, rosaces, isolation et ravalement de façades.","a.prices":"Le devis est 100 % gratuit et sans engagement ✅ Le prix dépend de la surface, de la finition et des matériaux. Après une visite ou vos photos, nous donnons un prix ferme sous 24 h.","a.zones":"Nous intervenons à Tétouan, Casablanca et dans tout le Maroc (Tanger, Rabat, Marrakech…). Déplacement et estimation gratuits.","a.hours":"Du lundi au samedi, 8 h – 19 h. Sur WhatsApp nous répondons 7 j/7, souvent en moins de 10 minutes.","a.human":"Vous pouvez joindre un artisan directement au +212 670 964 030 (appel ou WhatsApp), ou je prépare votre demande 👇","a.svc":"Parfait ! Quel service vous intéresse ?","a.city":"Dans quelle ville / quartier se trouve le chantier ?","a.name":"Merci ! Quel est votre nom ?","a.phone":"Merci {n} 🙏 Votre numéro de téléphone (WhatsApp de préférence) ?","a.msg":"Dernière étape : décrivez votre projet (surface, pièces, délai). Ou écrivez « skip ».","a.badphone":"Ce numéro semble incomplet 😅 Réécrivez-le avec l'indicatif, ex. +212 6…","a.sum":"✅ Demande prête :\n\n👤 {name}\n📞 {phone}\n🛠 {service}\n📍 {city}\n📝 {msg}\n\nComment l'envoyer ?","a.wa":"📤 Envoyer sur WhatsApp","a.mail":"✉️ Par email","a.edit":"↺ Modifier","a.sent":"C'est envoyé 🙏 Un artisan vous répond très vite. Autre chose ?","a.thanks":"Avec plaisir 🙏","a.fallback":"Je n'ai pas bien compris 🤔 Voici ce que je peux faire :","a.back":["ℹ️ Nos services","💰 Tarifs & devis","📝 Demander un devis","👤 Parler à un humain"],"a.body":"Bonjour, voici ma demande depuis le site :\n\n👤 Nom : {name}\n📞 Tél : {phone}\n🛠 Service : {service}\n📍 Ville : {city}\n📝 Projet : {msg}","a.subject":"Demande de devis – Plâtre Expert"},
@@ -730,28 +736,34 @@ async function verifyPublicRead(){
   }catch(e){return false;}
 }
 
-/* ---- AUTH estable: el estado depende del token local, no de verificaciones que puedan tumbarlo ---- */
 const AUTH={ok:false,email:''};
+let refreshing=false;
 function setAuth(ok,email){
   ok=!!ok;
-  if(ok===AUTH.ok&&(email===undefined||email===AUTH.email))return;
-  AUTH.ok=ok;AUTH.email=email||AUTH.email||'';
-  $('#admFab').classList.toggle('on',AUTH.ok);
-  $('#loginBox').style.display=AUTH.ok?'none':'block';
-  $('#pubBox').style.display=AUTH.ok?'block':'none';
+  AUTH.ok=ok; if(email!==undefined)AUTH.email=email||'';
+  const fab=byId('admFab'), entry=byId('adminEntry');
+  if(fab)fab.classList.toggle('on',AUTH.ok);
+  if(entry)entry.style.display=AUTH.ok?'none':'inline-flex';
+  const lb=byId('loginBox'),pb=byId('pubBox');
+  if(lb)lb.style.display=AUTH.ok?'none':'block';
+  if(pb)pb.style.display=AUTH.ok?'block':'none';
   $$('.adm-pane [data-lock]').forEach(n=>n.style.display=AUTH.ok?'none':'block');
   $$('.adm-pane [data-body]').forEach(n=>n.style.display=AUTH.ok?'block':'none');
-  const pill=$('#sesPill');
-  pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';
-  pill.className='pill '+(AUTH.ok?'ok':'warn');
-  if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · todo se publica en la tabla site_media.';
+  const pill=byId('sesPill');
+  if(pill){pill.textContent=AUTH.ok?'Sesión activa':'Sin sesión';pill.className='pill '+(AUTH.ok?'ok':'warn');}
+  const sl=byId('sesLine');
+  if(sl&&AUTH.ok)sl.textContent='Conectado como '+(AUTH.email||'admin')+' · todo se publica en la tabla site_media.';
 }
 async function refreshAuth(){
-  const s=getSession();
-  if(!s||!s.access_token){setAuth(false,'');return false;}
-  const tok=await token(false);
-  if(tok){setAuth(true,s.email||'');return true;}
-  setAuth(false,'');return false;
+  if(refreshing)return AUTH.ok;
+  refreshing=true;
+  try{
+    const s=getSession();
+    if(!s||!s.access_token){setAuth(false,'');return false;}
+    const tok=await token(false);
+    if(tok){setAuth(true,s.email||'');return true;}
+    setAuth(false,'');return false;
+  }finally{refreshing=false;}
 }
 
 const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null),
@@ -759,7 +771,7 @@ const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_
   popLocal:LS.get('platre_pop',{}),popRemote:LS.get('platre_remote_pop',{})};
 let logoBroken=false;
 const brandSrc=()=>logoBroken?FALLBACK_LOGO:((M.logo&&M.logo.url)||FALLBACK_LOGO);
-['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);im.addEventListener('error',()=>{logoBroken=true;if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;});});
+['brandLogo','footLogo'].forEach(id=>{const im=byId(id);if(im)im.addEventListener('error',()=>{logoBroken=true;if(im.getAttribute('src')!==FALLBACK_LOGO)im.src=FALLBACK_LOGO;});});
 function normSlots(d){const o={};if(d&&typeof d==='object')Object.keys(d).forEach(k=>{const v=d[k];if(!v)return;if(typeof v==='string'){o[k]={id:v,ts:0};return;}o[k]={id:v.id||null,ts:v.ts||v.v||0};});return o;}
 function normLogo(d){if(!d||typeof d!=='object')return null;const url=d.url||d.img;if(!url)return null;return{url,name:d.name||'logo',size:d.size||d.h||42,shape:d.shape||(d.circle?'circle':'rounded')};}
 function urlFor(slot){
@@ -791,11 +803,11 @@ function paint(){
     }else el.style.backgroundImage=u?'url("'+u+'")':'';
   });
   const lg=brandSrc();
-  ['brandLogo','footLogo'].forEach(id=>{const im=document.getElementById(id);if(im&&im.getAttribute('src')!==lg)im.src=lg;});
+  ['brandLogo','footLogo'].forEach(id=>{const im=byId(id);if(im&&im.getAttribute('src')!==lg)im.src=lg;});
   const size=(M.logo&&M.logo.size)||42, shape=(M.logo&&M.logo.shape)||'rounded';
   const radius=shape==='circle'?'50%':shape==='square'?'4px':'12px';
   $$('.brand img').forEach(im=>{im.style.width=size+'px';im.style.height=size+'px';im.style.borderRadius=radius;});
-  const pv=$('#logoPv');
+  const pv=byId('logoPv');
   if(pv){pv.innerHTML='';const im=document.createElement('img');im.src=lg;im.alt='';im.style.cssText='width:'+size+'px;height:'+size+'px;object-fit:cover;border-radius:'+radius;im.onerror=()=>{im.src=FALLBACK_LOGO;};pv.appendChild(im);}
 }
 
@@ -823,7 +835,7 @@ async function loadRemote(){
 
 const svcData=s=>s[LANG]||s.fr;
 function renderServices(){
-  const g=$('#svcGrid');g.innerHTML='';
+  const g=byId('svcGrid');if(!g)return;g.innerHTML='';
   SERVICES.forEach(s=>{
     const d=svcData(s);
     const b=document.createElement('button');
@@ -842,16 +854,11 @@ function renderServices(){
     b.addEventListener('click',()=>openService({id:it.id,title:it.title||'—',desc:it.desc||'',bullets:[],imgId:it.imgId}));
     g.appendChild(b);
   });
-  const fs=$('#footSvc');fs.innerHTML='';
-  SERVICES.slice(0,5).forEach(s=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#servicios';a.textContent=svcData(s)[0];li.appendChild(a);fs.appendChild(li);});
-  const sel=$('#ctService');const cur=sel.value;sel.innerHTML='';
-  SERVICES.forEach(s=>{const o=document.createElement('option');o.value=svcData(s)[0];o.textContent=svcData(s)[0];sel.appendChild(o);});
-  (extras().services||[]).forEach(it=>{if(!it.title)return;const o=document.createElement('option');o.value=it.title;o.textContent=it.title;sel.appendChild(o);});
-  const o=document.createElement('option');o.value=t('f.any');o.textContent=t('f.any');sel.appendChild(o);
-  if(cur)sel.value=cur;
+  const fs=byId('footSvc');if(fs){fs.innerHTML='';SERVICES.slice(0,5).forEach(s=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#servicios';a.textContent=svcData(s)[0];li.appendChild(a);fs.appendChild(li);});}
+  const sel=byId('ctService');if(sel){const cur=sel.value;sel.innerHTML='';SERVICES.forEach(s=>{const o=document.createElement('option');o.value=svcData(s)[0];o.textContent=svcData(s)[0];sel.appendChild(o);});(extras().services||[]).forEach(it=>{if(!it.title)return;const o=document.createElement('option');o.value=it.title;o.textContent=it.title;sel.appendChild(o);});const o=document.createElement('option');o.value=t('f.any');o.textContent=t('f.any');sel.appendChild(o);if(cur)sel.value=cur;}
 }
 function renderGallery(){
-  const g=$('#galGrid');g.innerHTML='';
+  const g=byId('galGrid');if(!g)return;g.innerHTML='';
   const mk=(title,city,attrs)=>{
     const f=document.createElement('figure');f.className='gal rv';
     const im=document.createElement('img');im.alt=title;im.loading='lazy';im.decoding='async';
@@ -874,54 +881,56 @@ function applyLang(){
   document.documentElement.lang=LANG;
   document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
   $$('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==='string')el.innerHTML=v;});
-  $('#lang').value=LANG;
+  const ls=byId('lang');if(ls)ls.value=LANG;
   document.title=LANG==='ar'?'Plâtre Expert – الجبس والإسكايولا في تطوان':LANG==='es'?'Plâtre Expert – Yeso y escayola en Tetuán':LANG==='en'?'Plâtre Expert – Plaster & staff in Tetouan':'Plâtre Expert – Plâtre & staff à Tétouan';
-  $('#navCta').href=waLink(t('wa.quote'));$('#heroCta').href=waLink(t('wa.quote'));$('#matCta').href=waLink(t('wa.quote'));$('#ctWa').href=waLink(t('wa.quote'));
+  const q=waLink(t('wa.quote'));
+  ['navCta','heroCta','matCta','ctWa'].forEach(id=>{const a=byId(id);if(a)a.href=q;});
   renderServices();renderGallery();paint();observeReveals();chatLang();pwaLang();
 }
-$('#lang').addEventListener('change',e=>{LANG=e.target.value;LS.set('platre_lang',LANG);applyLang();});
+on('lang','change',e=>{LANG=e.target.value;LS.set('platre_lang',LANG);applyLang();});
 
 function openService(o){
   const pop=popFor(o.id)||{};
-  $('#mTitle').textContent=o.title;$('#mDesc').textContent=pop.desc||o.desc||'';
-  const ul=$('#mList');ul.innerHTML='';((pop.bullets&&pop.bullets.length)?pop.bullets:(o.bullets||[])).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+  const mt=byId('mTitle'),md=byId('mDesc');if(!mt)return;
+  mt.textContent=o.title;md.textContent=pop.desc||o.desc||'';
+  const ul=byId('mList');ul.innerHTML='';((pop.bullets&&pop.bullets.length)?pop.bullets:(o.bullets||[])).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
   const u=o.slot?urlFor(o.slot):imgById(o.imgId);
-  $('#mHero').style.backgroundImage=u?'url("'+u+'")':'';
-  $('#mCta').href=waLink(t('wa.svc')+o.title);
-  $('#svcModal').classList.add('on');document.body.style.overflow='hidden';
+  byId('mHero').style.backgroundImage=u?'url("'+u+'")':'';
+  byId('mCta').href=waLink(t('wa.svc')+o.title);
+  byId('svcModal').classList.add('on');document.body.style.overflow='hidden';
 }
-function closeService(){$('#svcModal').classList.remove('on');document.body.style.overflow='';}
-$('#svcClose').addEventListener('click',closeService);
-$('#svcModal').addEventListener('click',e=>{if(e.target===$('#svcModal'))closeService();});
-function openLightbox(src,cap){$('#lbImg').src=src;$('#lbCap').textContent=cap;$('#lightbox').classList.add('on');document.body.style.overflow='hidden';}
-$('#lightbox').addEventListener('click',()=>{$('#lightbox').classList.remove('on');document.body.style.overflow='';});
+function closeService(){const m=byId('svcModal');if(m){m.classList.remove('on');document.body.style.overflow='';}}
+on('svcClose','click',closeService);
+on('svcModal','click',e=>{if(e.target===byId('svcModal'))closeService();});
+function openLightbox(src,cap){byId('lbImg').src=src;byId('lbCap').textContent=cap;byId('lightbox').classList.add('on');document.body.style.overflow='hidden';}
+on('lightbox','click',()=>{byId('lightbox').classList.remove('on');document.body.style.overflow='';});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeService();$('#lightbox').classList.remove('on');document.body.style.overflow='';closeAdm();closeChat();}
+  if(e.key==='Escape'){closeService();const lb=byId('lightbox');if(lb){lb.classList.remove('on');document.body.style.overflow='';}closeAdm();closeChat();}
   if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){e.preventDefault();openAdm();}
 });
-$('#ctForm').addEventListener('submit',e=>{
+on('ctForm','submit',e=>{
   e.preventDefault();const f=new FormData(e.target);
   const body=t('a.body').replace('{name}',f.get('name')||'').replace('{phone}',f.get('phone')||'').replace('{service}',f.get('service')||'').replace('{city}','—').replace('{msg}',f.get('message')||'—');
   window.open(waLink(body),'_blank','noopener');
   toast(LANG==='es'?'Mensaje abierto en WhatsApp':LANG==='en'?'Message opened in WhatsApp':LANG==='ar'?'تم فتح الرسالة في واتساب':'Message ouvert dans WhatsApp','ok');
 });
-$('#burger').addEventListener('click',()=>{const m=$('#menu'),on=m.classList.toggle('on');$('#burger').setAttribute('aria-expanded',on);});
-$$('#menu a').forEach(a=>a.addEventListener('click',()=>{$('#menu').classList.remove('on');$('#burger').setAttribute('aria-expanded','false');}));
+on('burger','click',()=>{const m=byId('menu');if(!m)return;const onNow=m.classList.toggle('on');byId('burger').setAttribute('aria-expanded',onNow);});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{const m=byId('menu');if(m)m.classList.remove('on');const b=byId('burger');if(b)b.setAttribute('aria-expanded','false');}));
 let ticking=false;
 function onScroll(){
   if(ticking)return;ticking=true;
   requestAnimationFrame(()=>{
     const y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
-    $('#progress').style.width=(h>0?(y/h)*100:0)+'%';
-    $('#hdr').classList.toggle('stuck',y>16);
-    const art=$('#heroArt');
+    const p=byId('progress');if(p)p.style.width=(h>0?(y/h)*100:0)+'%';
+    const hd=byId('hdr');if(hd)hd.classList.toggle('stuck',y>16);
+    const art=byId('heroArt');
     if(art&&innerWidth>980&&y<900)art.style.transform='translateY('+(y*-.045)+'px)';
     ticking=false;
   });
 }
 addEventListener('scroll',onScroll,{passive:true});
 const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('#menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false'));});},{rootMargin:'-45% 0px -50% 0px'});
-['inicio','servicios','galeria','sobre','contacto'].forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el);});
+['inicio','servicios','galeria','sobre','contacto'].forEach(id=>{const el=byId(id);if(el)secObs.observe(el);});
 let rvObs=null;
 function observeReveals(){
   if(rvObs)rvObs.disconnect();
@@ -929,7 +938,7 @@ function observeReveals(){
   $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*55)+'ms';rvObs.observe(el);});
 }
 function toast(msg,type,undo){
-  const box=$('#toasts');
+  const box=byId('toasts');if(!box)return;
   while(box.children.length>3)box.firstChild.remove();
   const el=document.createElement('div');el.className='toast '+(type||'');
   const s=document.createElement('span');s.textContent=msg;el.appendChild(s);
@@ -940,11 +949,11 @@ function toast(msg,type,undo){
 }
 
 let step=null,lead={},greeted=false;
-const chatB=$('#chatB'),chips=$('#chips');
 function bubble(who,txt){const d=document.createElement('div');d.className='msg '+who;d.textContent=txt;chatB.appendChild(d);chatB.scrollTop=chatB.scrollHeight;}
 function typing(){const d=document.createElement('div');d.className='msg bot typing';d.innerHTML='<i></i><i></i><i></i>';chatB.appendChild(d);chatB.scrollTop=chatB.scrollHeight;return d;}
 function say(txt,cs,acts){const ty=typing();setTimeout(()=>{ty.remove();bubble('bot',txt);setChips(cs,acts);},520+Math.random()*320);}
 function setChips(cs,acts){
+  const chips=byId('chips');if(!chips)return;
   chips.innerHTML='';
   if(acts){acts.forEach(a=>{const b=document.createElement('button');b.textContent=a.label;if(a.go)b.className='go';b.onclick=a.fn;chips.appendChild(b);});chips.style.display='flex';return;}
   const list=cs||[];
@@ -983,44 +992,47 @@ function handle(txt){
 }
 const mainChips=()=>[t('a.c1'),t('a.c2'),t('a.c3'),t('a.c4'),t('a.c5'),t('a.c6')];
 function chatLang(){
-  $('#chatTitle').textContent=t('a.title');$('#chatSub').textContent=t('a.sub');
-  $('#chatIn').placeholder=t('a.ph');$('#teaser').textContent=t('a.teaser');
+  const ct=byId('chatTitle'),cs=byId('chatSub'),ci=byId('chatIn'),te=byId('teaser');
+  if(ct)ct.textContent=t('a.title');if(cs)cs.textContent=t('a.sub');
+  if(ci)ci.placeholder=t('a.ph');if(te)te.textContent=t('a.teaser');
   if(greeted&&!step)setChips(mainChips());
 }
 function openChat(){
-  $('#chat').classList.add('on');$('#teaser').classList.remove('on');$('#fabDot').style.display='none';
-  $('#chat').dir=LANG==='ar'?'rtl':'ltr';
+  const c=byId('chat');if(!c)return;
+  c.classList.add('on');const te=byId('teaser');if(te)te.classList.remove('on');
+  const d=byId('fabDot');if(d)d.style.display='none';
+  c.dir=LANG==='ar'?'rtl':'ltr';
   if(!greeted){greeted=true;say(t('a.hello'),mainChips());}
-  $('#chatIn').focus();
+  const ci=byId('chatIn');if(ci)ci.focus();
 }
-function closeChat(){$('#chat').classList.remove('on');}
-$('#fab').addEventListener('click',()=>{$('#chat').classList.contains('on')?closeChat():openChat();});
-$('#chatX').addEventListener('click',closeChat);
-function sendChat(){const v=$('#chatIn').value.trim();if(!v)return;$('#chatIn').value='';bubble('me',v);handle(v);}
-$('#chatSend').addEventListener('click',sendChat);
-$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
-setTimeout(()=>{if(!$('#chat').classList.contains('on')){$('#teaser').classList.add('on');setTimeout(()=>$('#teaser').classList.remove('on'),9000);}},5000);
+function closeChat(){const c=byId('chat');if(c)c.classList.remove('on');}
+on('fab','click',()=>{const c=byId('chat');if(c)(c.classList.contains('on')?closeChat():openChat());});
+on('chatX','click',closeChat);
+function sendChat(){const v=byId('chatIn').value.trim();if(!v)return;byId('chatIn').value='';bubble('me',v);handle(v);}
+on('chatSend','click',sendChat);
+on('chatIn','keydown',e=>{if(e.key==='Enter')sendChat();});
+setTimeout(()=>{const c=byId('chat'),te=byId('teaser');if(c&&te&&!c.classList.contains('on')){te.classList.add('on');setTimeout(()=>te.classList.remove('on'),9000);}},5000);
 
 let deferred=null,pwaTimer=null;
-function pwaLang(){$('#pwaT').textContent=t('pwa.t');$('#pwaS').textContent=t('pwa.s');$('#pwaGo').textContent=t('pwa.b');}
+function pwaLang(){const a=byId('pwaT'),b=byId('pwaS'),c=byId('pwaGo');if(a)a.textContent=t('pwa.t');if(b)b.textContent=t('pwa.s');if(c)c.textContent=t('pwa.b');}
 const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function pwaHide(save){$('#pwa').classList.remove('on');clearTimeout(pwaTimer);if(save)LS.set('platre_pwa_off',true);}
+function pwaHide(save){const p=byId('pwa');if(p)p.classList.remove('on');clearTimeout(pwaTimer);if(save)LS.set('platre_pwa_off',true);}
 function pwaMaybe(){
   if(installed()||LS.get('platre_pwa_off',false))return;
   setTimeout(()=>{
     if(installed()||LS.get('platre_pwa_off',false))return;
-    $('#pwa').classList.add('on');
+    const p=byId('pwa');if(p)p.classList.add('on');
     pwaTimer=setTimeout(()=>pwaHide(false),14000);
   },6500);
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
 addEventListener('appinstalled',()=>pwaHide(true));
-$('#pwaGo').addEventListener('click',async()=>{
+on('pwaGo','click',async()=>{
   clearTimeout(pwaTimer);
   if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;pwaHide(true);}
-  else{$('#pwaS').textContent=t('pwa.ios');pwaTimer=setTimeout(()=>pwaHide(false),14000);}
+  else{const s=byId('pwaS');if(s)s.textContent=t('pwa.ios');pwaTimer=setTimeout(()=>pwaHide(false),14000);}
 });
-$('#pwaX').addEventListener('click',()=>pwaHide(true));
+on('pwaX','click',()=>pwaHide(true));
 
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=src;});
 const uid=()=>'img-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
@@ -1056,53 +1068,56 @@ const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function blobDownload(text,name,mime){const b=new Blob([text],{type:mime||'text/plain'});const u=URL.createObjectURL(b);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),5000);}
 
-const adm=$('#adm');
+const adm=byId('adm');
 function setTab(name){
   $$('.adm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false'));
   $$('.adm-pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
 }
 function openAdm(){
+  if(!adm)return;
   adm.classList.add('on');document.body.style.overflow='hidden';
   renderLib();renderSlots();renderExtrasAdmin();fillPop();paint();
   if(AUTH.ok){setTab('lib');}
   else{
     setTab('pub');
-    setTimeout(()=>$('#em').focus(),260);
+    const em=byId('em');if(em)setTimeout(()=>em.focus(),260);
     refreshAuth().then(ok=>{if(ok){setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();}});
   }
 }
-function closeAdm(){if(!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
-$('#admX').addEventListener('click',closeAdm);
-adm.addEventListener('click',e=>{if(e.target===adm)closeAdm();});
-$('#admFab').addEventListener('click',openAdm);
+function closeAdm(){if(!adm||!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
+on('admX','click',closeAdm);
+if(adm)adm.addEventListener('click',e=>{if(e.target===adm)closeAdm();});
+on('adminEntry','click',openAdm);
+on('admFab','click',openAdm);
 $$('.adm-tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function guard(){if(AUTH.ok)return true;setTab('pub');toast('Inicia sesión para usar el panel','warn');return false;}
 function afterAssign(){LS.set('platre_slots',M.local);paint();renderLib();renderSlots();}
-function log(line){const el=$('#pubLog');el.textContent+='\n'+line;el.scrollTop=el.scrollHeight;}
-function logReset(txt){$('#pubLog').textContent=txt;}
-function bar(p){$('#pubBar').style.width=Math.max(0,Math.min(100,p))+'%';}
+function log(line){const el=byId('pubLog');if(el){el.textContent+='\n'+line;el.scrollTop=el.scrollHeight;}}
+function logReset(txt){const el=byId('pubLog');if(el)el.textContent=txt;}
+function bar(p){const el=byId('pubBar');if(el)el.style.width=Math.max(0,Math.min(100,p))+'%';}
 
-$('#loginBtn').addEventListener('click',async()=>{
-  const email=$('#em').value.trim(),password=$('#pw').value,hint=$('#loginHint');
+on('loginBtn','click',async()=>{
+  const em=byId('em'),pwEl=byId('pw'),hint=byId('loginHint'),btn=byId('loginBtn');
+  const email=(em&&em.value||'').trim(),password=pwEl&&pwEl.value||'';
   if(!email||!password){hint.className='hint err';hint.textContent='Escribe email y contraseña.';return;}
-  hint.className='hint';hint.textContent='Conectando…';$('#loginBtn').disabled=true;
+  hint.className='hint';hint.textContent='Conectando…';btn.disabled=true;
   try{
     const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:hdr(null,true),body:JSON.stringify({email,password})});
     const txt=await r.text();
     if(!r.ok){
       let msg='No se pudo entrar ('+r.status+')';
       try{const j=JSON.parse(txt);msg+=': '+(j.error_description||j.msg||j.error||txt.slice(0,120));}catch(e){msg+=': '+txt.slice(0,120);}
-      hint.className='hint err';hint.textContent=msg;$('#loginBtn').disabled=false;return;
+      hint.className='hint err';hint.textContent=msg;btn.disabled=false;return;
     }
     const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
-    $('#pw').value='';
+    pwEl.value='';
     setAuth(true,j.user.email||email);
-    hint.className='hint ok';hint.textContent='Sesión iniciada ✓ El botón 🎨 ya es tu único acceso al panel.';
+    hint.className='hint ok';hint.textContent='Sesión iniciada ✓ El botón flotante 🎨 ya es tu único acceso.';
     setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
     toast('Sesión iniciada ✓','ok');
     verifyPublicRead().then(ok=>{if(!ok)toast('Aviso: la lectura pública falla. Ejecuta supabase.sql en Supabase y vuelve a publicar.','warn');});
   }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
-  $('#loginBtn').disabled=false;
+  btn.disabled=false;
 });
 window.addEventListener('storage',e=>{
   if(e.key==='platre_session'){
@@ -1110,7 +1125,7 @@ window.addEventListener('storage',e=>{
     else setAuth(false,'');
   }
 });
-$('#logoutBtn').addEventListener('click',async()=>{
+on('logoutBtn','click',async()=>{
   const s=getSession();
   if(s){try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:hdr(s.access_token)});}catch(e){}}
   LS.del('platre_session');setAuth(false,'');setTab('pub');toast('Sesión cerrada','warn');
@@ -1124,7 +1139,7 @@ function imgOptions(sel,current,emptyLabel){
   sel.value=current||'';
 }
 function renderSlots(){
-  const wrap=$('#slotWrap');if(!wrap)return;
+  const wrap=byId('slotWrap');if(!wrap)return;
   wrap.innerHTML='';
   SLOTS.forEach(s=>{
     const card=document.createElement('div');card.className='slotcard';
@@ -1149,8 +1164,8 @@ function renderSlots(){
 }
 function renderLib(){
   const list=Object.values(M.images).filter(r=>r&&r.url).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  const grid=$('#lib');grid.innerHTML='';
-  $('#libEmpty').style.display=list.length?'none':'block';
+  const grid=byId('lib');if(!grid)return;grid.innerHTML='';
+  const empty=byId('libEmpty');if(empty)empty.style.display=list.length?'none':'block';
   list.forEach(r=>{
     const card=document.createElement('div');card.className='item';
     const th=document.createElement('img');th.className='th';th.src=r.url;th.alt=r.name||'';th.loading='lazy';card.appendChild(th);
@@ -1182,7 +1197,7 @@ function renderLib(){
     row.append(dl,del);bd.appendChild(row);card.appendChild(bd);grid.appendChild(card);
   });
   const assigned=Object.keys(M.local).filter(k=>M.local[k]&&M.images[M.local[k]]).length;
-  $('#libStat').textContent=list.length+' imágenes · '+assigned+'/'+SLOTS.length+' huecos con imagen · vista previa inmediata.';
+  const st=byId('libStat');if(st)st.textContent=list.length+' imágenes · '+assigned+'/'+SLOTS.length+' huecos con imagen · vista previa inmediata.';
 }
 async function addFiles(files){
   if(!guard())return;
@@ -1198,84 +1213,90 @@ async function addFiles(files){
   renderLib();renderSlots();renderExtrasAdmin();paint();
   toast(ok+' imagen'+(ok>1?'es':'')+' añadida'+(ok>1?'s':'')+' ✓'+(bad?' · '+bad+' no compatibles':''),ok?'ok':'err');
 }
-const dz=$('#dz'),files=$('#files');
-dz.addEventListener('click',()=>{if(guard())files.click();});
-dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())files.click();}});
-['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
-['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
-dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-files.addEventListener('change',()=>{addFiles(files.files);files.value='';});
-$('#assignAll').addEventListener('click',()=>{
+const dz=byId('dz'),files=byId('files');
+if(dz&&files){
+  dz.addEventListener('click',()=>{if(guard())files.click();});
+  dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())files.click();}});
+  ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
+  dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+  files.addEventListener('change',()=>{addFiles(files.files);files.value='';});
+}
+on('assignAll','click',()=>{
   if(!guard())return;
   const free=Object.values(M.images).filter(r=>r&&!usedSlots(r.id).length).sort((a,b)=>(a.ts||0)-(b.ts||0));
   let i=0,n=0;
   SLOTS.forEach(s=>{if(!M.local[s.id]&&i<free.length){M.local[s.id]=free[i++].id;n++;}});
   afterAssign();toast(n?n+' huecos completados ✓':'No hay imágenes libres',n?'ok':'warn');
 });
-$('#clearSlots').addEventListener('click',()=>{
+on('clearSlots','click',()=>{
   if(!guard())return;
   const backup=Object.assign({},M.local);
   M.local={};afterAssign();
   toast('Asignaciones vaciadas','warn',()=>{M.local=backup;afterAssign();});
 });
 
-const logoDz=$('#logoDz'),logoFile=$('#logoFile');
+const logoDz=byId('logoDz'),logoFile=byId('logoFile');
 let logoOrig=null;
-logoDz.addEventListener('click',()=>{if(guard())logoFile.click();});
-logoDz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())logoFile.click();}});
-['dragover','dragenter'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.add('drag');}));
-['dragleave','drop'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.remove('drag');}));
-logoDz.addEventListener('drop',e=>{if(guard())handleLogo(e.dataTransfer.files[0]);});
-logoFile.addEventListener('change',()=>{handleLogo(logoFile.files[0]);logoFile.value='';});
+if(logoDz&&logoFile){
+  logoDz.addEventListener('click',()=>{if(guard())logoFile.click();});
+  logoDz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(guard())logoFile.click();}});
+  ['dragover','dragenter'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>logoDz.addEventListener(ev,e=>{e.preventDefault();logoDz.classList.remove('drag');}));
+  logoDz.addEventListener('drop',e=>{if(guard())handleLogo(e.dataTransfer.files[0]);});
+  logoFile.addEventListener('change',()=>{handleLogo(logoFile.files[0]);logoFile.value='';});
+}
 async function handleLogo(f){
   if(!f||!guard())return;
   try{
     const p=await processFile(f,512,.95);
     logoOrig=p.url;logoBroken=false;
-    M.logo={url:p.url,name:f.name,size:+$('#logoSize').value,shape:$('#logoShape').value};
-    paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Logo cargado ✓ Ajusta y pulsa «Aplicar y guardar».';
-  }catch(e){$('#logoHint').className='hint err';$('#logoHint').textContent='No se pudo leer esa imagen.';}
+    M.logo={url:p.url,name:f.name,size:+(byId('logoSize').value||42),shape:byId('logoShape').value};
+    paint();const h=byId('logoHint');h.className='hint ok';h.textContent='Logo cargado ✓ Ajusta y pulsa «Aplicar y guardar».';
+  }catch(e){const h=byId('logoHint');h.className='hint err';h.textContent='No se pudo leer esa imagen.';}
 }
-$('#logoSize').addEventListener('input',e=>{$('#logoSizeOut').textContent=e.target.value;if(M.logo){M.logo.size=+e.target.value;paint();}});
-$('#logoShape').addEventListener('change',e=>{if(M.logo){M.logo.shape=e.target.value;paint();}});
-$('#logoTol').addEventListener('input',e=>{$('#tolOut').textContent=e.target.value;});
-$('#bgLight').addEventListener('click',()=>{$('#logoStage').className='stage';});
-$('#bgDark').addEventListener('click',()=>{$('#logoStage').className='stage dark';});
-$('#bgChecker').addEventListener('click',()=>{$('#logoStage').className='stage checker';});
-$('#logoRmBg').addEventListener('click',async()=>{
+on('logoSize','input',e=>{const o=byId('logoSizeOut');if(o)o.textContent=e.target.value;if(M.logo){M.logo.size=+e.target.value;paint();}});
+on('logoShape','change',e=>{if(M.logo){M.logo.shape=e.target.value;paint();}});
+on('logoTol','input',e=>{const o=byId('tolOut');if(o)o.textContent=e.target.value;});
+on('bgLight','click',()=>{const s=byId('logoStage');if(s)s.className='stage';});
+on('bgDark','click',()=>{const s=byId('logoStage');if(s)s.className='stage dark';});
+on('bgChecker','click',()=>{const s=byId('logoStage');if(s)s.className='stage checker';});
+on('logoRmBg','click',async()=>{
   if(!guard())return;
   const src=logoOrig||(M.logo&&M.logo.url);
-  if(!src){$('#logoHint').className='hint err';$('#logoHint').textContent='Sube primero un logo.';return;}
+  const h=byId('logoHint');
+  if(!src){h.className='hint err';h.textContent='Sube primero un logo.';return;}
   try{
-    const out=await removeBG(src,+$('#logoTol').value,$('#logoBg').value);
-    M.logo=Object.assign({},M.logo,{url:out,size:+$('#logoSize').value,shape:$('#logoShape').value});
-    paint();$('#logoHint').className='hint ok';$('#logoHint').textContent='Fondo eliminado ✓ Pulsa «Aplicar y guardar».';
-  }catch(e){$('#logoHint').className='hint err';$('#logoHint').textContent='No se pudo procesar el logo.';}
+    const out=await removeBG(src,+(byId('logoTol').value||18),byId('logoBg').value);
+    M.logo=Object.assign({},M.logo,{url:out,size:+(byId('logoSize').value||42),shape:byId('logoShape').value});
+    paint();h.className='hint ok';h.textContent='Fondo eliminado ✓ Pulsa «Aplicar y guardar».';
+  }catch(e){h.className='hint err';h.textContent='No se pudo procesar el logo.';}
 });
-$('#logoUseFile').addEventListener('click',()=>{
+on('logoUseFile','click',()=>{
   if(!guard())return;
   logoBroken=false;
-  M.logo={url:'./logo.png',name:'logo.png',size:+$('#logoSize').value,shape:$('#logoShape').value};
+  M.logo={url:'./logo.png',name:'logo.png',size:+(byId('logoSize').value||42),shape:byId('logoShape').value};
   LS.set('platre_logo',M.logo);paint();
-  $('#logoHint').className='hint ok';$('#logoHint').textContent='Usando /logo.png del servidor. Si no existe, se muestra el monograma.';
+  const h=byId('logoHint');h.className='hint ok';h.textContent='Usando /logo.png del servidor. Si no existe, se muestra el monograma.';
 });
-$('#logoApply').addEventListener('click',()=>{
+on('logoApply','click',()=>{
   if(!guard())return;
-  if(!M.logo){$('#logoHint').className='hint err';$('#logoHint').textContent='Sube primero un logo.';return;}
-  M.logo.size=+$('#logoSize').value;M.logo.shape=$('#logoShape').value;
+  const h=byId('logoHint');
+  if(!M.logo){h.className='hint err';h.textContent='Sube primero un logo.';return;}
+  M.logo.size=+(byId('logoSize').value||42);M.logo.shape=byId('logoShape').value;
   LS.set('platre_logo',M.logo);paint();
-  $('#logoHint').className='hint ok';$('#logoHint').textContent='Logo guardado ✓ Publícalo en «Acceso» para que lo vean todos.';
+  h.className='hint ok';h.textContent='Logo guardado ✓ Publícalo en «Acceso» para que lo vean todos.';
   toast('Logo aplicado ✓','ok');
 });
-$('#logoReset').addEventListener('click',()=>{
+on('logoReset','click',()=>{
   if(!guard())return;
   M.logo=null;logoOrig=null;logoBroken=false;LS.del('platre_logo');paint();
-  $('#logoHint').className='hint';$('#logoHint').textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
+  const h=byId('logoHint');h.className='hint';h.textContent='Logo original restaurado.';toast('Logo original restaurado','warn');
 });
 
 let xTarget=null;
-const xFile=$('#xFile');
-xFile.addEventListener('change',async()=>{
+const xFile=byId('xFile');
+if(xFile)xFile.addEventListener('change',async()=>{
   const f=xFile.files[0];xFile.value='';
   if(!f||!xTarget||!guard())return;
   try{
@@ -1289,7 +1310,7 @@ xFile.addEventListener('change',async()=>{
 });
 function saveExtrasLocal(){LS.set('platre_extras',M.xLocal);}
 function renderExtrasAdmin(){
-  const svcBox=$('#xSvc'),galBox=$('#xGal');
+  const svcBox=byId('xSvc'),galBox=byId('xGal');
   if(!svcBox||!galBox)return;
   svcBox.innerHTML='';galBox.innerHTML='';
   (M.xLocal.services||[]).forEach((it,i)=>svcBox.appendChild(xRow('svc',it,i)));
@@ -1330,26 +1351,26 @@ function xRow(kind,it,idx){
   foot.append(up,del);w.appendChild(foot);
   return w;
 }
-$('#addSvc').addEventListener('click',()=>{
+on('addSvc','click',()=>{
   if(!guard())return;
   M.xLocal.services=M.xLocal.services||[];
   M.xLocal.services.push({id:'x-'+uid(),title:'Nuevo servicio',desc:'Describe el servicio en una frase.',imgId:null});
   saveExtrasLocal();renderExtrasAdmin();renderServices();paint();observeReveals();
 });
-$('#addGal').addEventListener('click',()=>{
+on('addGal','click',()=>{
   if(!guard())return;
   M.xLocal.gallery=M.xLocal.gallery||[];
   M.xLocal.gallery.push({id:'x-'+uid(),title:'Nuevo proyecto',tag:'Casablanca',imgId:null});
   saveExtrasLocal();renderExtrasAdmin();renderGallery();paint();observeReveals();
 });
-$('#saveExt').addEventListener('click',async()=>{
+on('saveExt','click',async()=>{
   if(!guard())return;
   saveExtrasLocal();
   await publish({only:'extras'});
 });
 
 function fillPop(){
-  const sel=$('#popSel');if(!sel)return;
+  const sel=byId('popSel');if(!sel)return;
   const cur=sel.value;sel.innerHTML='';
   SERVICES.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.es[0];sel.appendChild(o);});
   (M.xLocal.services||[]).forEach(it=>{const o=document.createElement('option');o.value=it.id;o.textContent='(Extra) '+(it.title||'sin título');sel.appendChild(o);});
@@ -1358,31 +1379,32 @@ function fillPop(){
 }
 const baseService=id=>SERVICES.find(s=>s.id===id);
 function loadPop(){
-  const id=$('#popSel').value;const p=popFor(id)||{};const b=baseService(id);
-  $('#popDesc').value=p.desc!=null?p.desc:(b?b.es[1]:'');
-  $('#popBul').value=((p.bullets&&p.bullets.length)?p.bullets:(b?b.es[2]:[])).join('\n');
+  const sel=byId('popSel');if(!sel)return;
+  const id=sel.value;const p=popFor(id)||{};const b=baseService(id);
+  byId('popDesc').value=p.desc!=null?p.desc:(b?b.es[1]:'');
+  byId('popBul').value=((p.bullets&&p.bullets.length)?p.bullets:(b?b.es[2]:[])).join('\n');
 }
-$('#popSel').addEventListener('change',loadPop);
+on('popSel','change',loadPop);
 function collectPop(){
-  const id=$('#popSel').value;if(!id)return null;
-  M.popLocal[id]={desc:$('#popDesc').value,bullets:$('#popBul').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+  const id=byId('popSel').value;if(!id)return null;
+  M.popLocal[id]={desc:byId('popDesc').value,bullets:byId('popBul').value.split('\n').map(s=>s.trim()).filter(Boolean)};
   LS.set('platre_pop',M.popLocal);
   return id;
 }
-$('#popSave').addEventListener('click',async()=>{
+on('popSave','click',async()=>{
   if(!guard())return;
   const id=collectPop();if(!id)return;
   renderServices();
   await publish({only:'pop'});
-  $('#popHint').className='hint ok';$('#popHint').textContent='Pop-up guardado ✓';
+  const h=byId('popHint');h.className='hint ok';h.textContent='Pop-up guardado ✓';
 });
-$('#popRestore').addEventListener('click',()=>{
+on('popRestore','click',()=>{
   if(!guard())return;
-  const id=$('#popSel').value;delete M.popLocal[id];LS.set('platre_pop',M.popLocal);
+  const id=byId('popSel').value;delete M.popLocal[id];LS.set('platre_pop',M.popLocal);
   loadPop();renderServices();toast('Texto original restaurado','warn');
 });
-$('#popPreview').addEventListener('click',()=>{
-  const id=$('#popSel').value;const b=baseService(id);
+on('popPreview','click',()=>{
+  const id=byId('popSel').value;const b=baseService(id);
   const p=popFor(id)||{};
   const ex=(M.xLocal.services||[]).find(i=>i.id===id);
   openService({id,title:b?svcData(b)[0]:(ex?ex.title:'—'),desc:p.desc||(b?svcData(b)[1]:(ex?ex.desc:'')),bullets:(p.bullets&&p.bullets.length)?p.bullets:(b?svcData(b)[2]:[]),slot:b?id:null,imgId:ex?ex.imgId:null});
@@ -1397,7 +1419,7 @@ function referenced(){
 async function publish(opt){
   opt=opt||{};
   if(!guard())return;
-  const btn=$('#pubBtn');btn.disabled=true;bar(0);logReset(opt.only?'Publicando '+opt.only+'…':'Publicando todo…');
+  const btn=byId('pubBtn');btn.disabled=true;bar(0);logReset(opt.only?'Publicando '+opt.only+'…':'Publicando todo…');
   try{
     let tok=await token(false);
     if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false,'');setTab('pub');btn.disabled=false;return;}
@@ -1450,14 +1472,14 @@ async function publish(opt){
   }
   btn.disabled=false;
 }
-$('#pubBtn').addEventListener('click',()=>publish());
+on('pubBtn','click',()=>publish());
 const copySQL=async()=>{
   try{await navigator.clipboard.writeText(SQL);toast('SQL copiado ✓ Pégalo en Supabase → SQL Editor y pulsa Run','ok');}
   catch(e){blobDownload(SQL,'supabase.sql','text/plain');toast('SQL descargado','ok');}
 };
-$('#sqlBtn').addEventListener('click',copySQL);
-$('#sqlBtn2').addEventListener('click',copySQL);
-$('#diagBtn').addEventListener('click',async()=>{
+on('sqlBtn','click',copySQL);
+on('sqlBtn2','click',copySQL);
+on('diagBtn','click',async()=>{
   logReset('Diagnóstico…');
   const readOk=await verifyPublicRead();
   log(readOk?'✅ Lectura pública correcta: los móviles pueden ver el contenido.':'❌ Lectura pública BLOQUEADA: ejecuta supabase.sql en Supabase → SQL Editor → Run.');
@@ -1470,15 +1492,15 @@ $('#diagBtn').addEventListener('click',async()=>{
   }
   log('ℹ️ No se usa bucket de Storage: solo la tabla site_media.');
 });
-$('#sqlBox').textContent=SQL;
+const sqlBox=byId('sqlBox');if(sqlBox)sqlBox.textContent=SQL;
 
 function payload(){
   const images={};referenced().forEach(id=>{const r=M.images[id];images[id]={name:r.name,url:r.url,w:r.w,h:r.h,size:r.size,ts:r.ts||Date.now()};});
   const slots={};Object.keys(M.local).forEach(k=>{if(images[M.local[k]])slots[k]={id:M.local[k],ts:images[M.local[k]].ts};});
   return{slots,images,logo:M.logo||null,extras:M.xLocal,pop:M.popLocal,ts:Date.now()};
 }
-$('#expHtml').addEventListener('click',async()=>{
-  const hint=$('#expHint');hint.className='hint';hint.textContent='Generando…';
+on('expHtml','click',async()=>{
+  const hint=byId('expHint');hint.className='hint';hint.textContent='Generando…';
   const data=JSON.stringify(payload()).replace(/</g,'\\u003c');
   try{
     const r=await fetch(location.href.split('#')[0],{cache:'no-store'});
@@ -1493,13 +1515,13 @@ $('#expHtml').addEventListener('click',async()=>{
     hint.className='hint warn';hint.textContent='Se descargó media.js. Súbelo junto a index.html.';
   }
 });
-$('#expJson').addEventListener('click',()=>{
+on('expJson','click',()=>{
   blobDownload(JSON.stringify({images:M.images,slots:M.local,logo:M.logo,extras:M.xLocal,pop:M.popLocal}),'platre-backup.json','application/json');
-  $('#expHint').className='hint ok';$('#expHint').textContent='Copia de seguridad descargada ✓';
+  const h=byId('expHint');h.className='hint ok';h.textContent='Copia de seguridad descargada ✓';
 });
-$('#impJson').addEventListener('click',()=>$('#impFile').click());
-$('#impFile').addEventListener('change',async()=>{
-  const f=$('#impFile').files[0];$('#impFile').value='';if(!f)return;
+on('impJson','click',()=>{const f=byId('impFile');if(f)f.click();});
+on('impFile','change',async()=>{
+  const inp=byId('impFile');const f=inp&&inp.files[0];if(inp)inp.value='';if(!f)return;
   try{
     const raw=await readFile(f);
     const j=JSON.parse(decodeURIComponent(raw.replace(/^data:[^,]*,/,'')));
