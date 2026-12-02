@@ -1,4 +1,4 @@
-const CACHE = 'platre-expert-v12';
+const CACHE = 'platre-expert-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -25,25 +25,17 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js')) return;
-
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then((r) => {
-          if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); }
-          return r;
-        })
+        .then((r) => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); } return r; })
         .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
-
   e.respondWith(
     fetch(req)
-      .then((r) => {
-        if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); }
-        return r;
-      })
+      .then((r) => { if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req))
   );
 });
