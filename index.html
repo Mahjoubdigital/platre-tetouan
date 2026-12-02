@@ -282,13 +282,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .js .rv{opacity:0;transform:translateY(20px)}
 .js .rv.in{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
-
-/* ================= RESPONSIVE ================= */
-@media (max-width:1100px){
-  .menu{gap:18px}
-  .nav{gap:14px}
-  .hero-grid{gap:40px}
-}
+@media (max-width:1100px){ .menu{gap:18px} .nav{gap:14px} .hero-grid{gap:40px} }
 @media (max-width:980px){
   .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
   .hero-art,.about-art{max-width:470px;width:100%;margin:0 auto}
@@ -576,7 +570,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
             <div class="field"><label>Contraseña</label><input type="password" id="pw" autocomplete="current-password"></div>
           </div>
           <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button><button class="mini" id="sqlBtn2">📋 Copiar SQL</button></div>
-          <p class="hint" id="loginHint">Acceso privado: también puedes entrar por <b>admin.html</b>. Al iniciar sesión aparecerá el botón flotante 🎨 como único acceso al panel.</p>
+          <p class="hint" id="loginHint">Acceso privado: también puedes entrar por <b>admin.html</b>. Al iniciar sesión aparecerá el botón flotante 🎨 como único acceso.</p>
         </div>
         <div id="pubBox" style="display:none">
           <p class="hint ok" id="sesLine"></p>
@@ -626,6 +620,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="dz" id="dz" tabindex="0" role="button"><b>Arrastra fotos aquí o haz clic para subir varias</b><p>JPG · PNG · WebP · SVG — se optimizan solas (máx. 1400 px)</p></div>
           <input type="file" id="files" hidden multiple accept="image/*">
           <div class="row-btn">
+            <button class="mini" id="recover">🛟 Recuperar del panel anterior</button>
             <button class="mini go" id="assignAll">✨ Completar huecos libres</button>
             <button class="mini" id="clearSlots">↺ Vaciar asignaciones</button>
           </div>
@@ -633,9 +628,9 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
           <div class="slotwrap" id="slotWrap"></div>
           <p class="subhead">Biblioteca</p>
           <div class="lib" id="lib"></div>
-          <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos para asignarlas.</div>
+          <div class="empty" id="libEmpty"><b style="display:block;font-size:26px">🖼</b>Todavía no hay imágenes. Sube fotos o pulsa «🛟 Recuperar del panel anterior».</div>
           <p class="hint" id="libStat"></p>
-          <div class="note">Los cambios se ven al instante aquí. Para que los vean <b>todos los móviles</b>: «Acceso» → <b>☁ Publicar todo en la web</b>.</div>
+          <div class="note">Los cambios se ven al instante aquí. Para que los vean <b>todos los móviles</b>: «Acceso» → <b>☁ Publicar todo en la web</b> (solo se puede publicar desde un dispositivo con sesión iniciada).</div>
         </div>
       </div>
 
@@ -1266,6 +1261,17 @@ if(dz&&files){
   dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
   files.addEventListener('change',()=>{addFiles(files.files);files.value='';});
 }
+on('recover','click',async()=>{
+  if(!guard())return;
+  const old=await dbAllFrom('arij-media');
+  let n=0;const recs=[];
+  old.forEach(r=>{if(r&&r.url&&!M.images[r.id]){M.images[r.id]=r;recs.push(r);n++;}});
+  if(recs.length)await dbPut(recs);
+  const legacy=LS.get('arij_slots',{});
+  Object.keys(legacy).forEach(k=>{if(SLOTS.some(s=>s.id===k)&&!M.local[k]&&M.images[legacy[k]])M.local[k]=legacy[k];});
+  afterAssign();renderExtrasAdmin();
+  toast(n?n+' imágenes recuperadas del panel anterior ✓':'No hay imágenes antiguas que recuperar',n?'ok':'warn');
+});
 on('assignAll','click',()=>{
   if(!guard())return;
   const free=Object.values(M.images).filter(r=>r&&!usedSlots(r.id).length).sort((a,b)=>(a.ts||0)-(b.ts||0));
