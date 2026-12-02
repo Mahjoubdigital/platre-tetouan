@@ -53,7 +53,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:110;background:rgba(248,244,2
 header.stuck{box-shadow:0 10px 34px rgba(13,27,46,.09);background:rgba(248,244,237,.96)}
 .nav{display:flex;align-items:center;gap:18px;height:var(--nav);width:min(1200px,100%);margin:0 auto;padding:0 22px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.2px;flex:none}
-.brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(13,27,46,.22)}
+.brand>span{white-space:nowrap}
+.brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(13,27,46,.22);background:#0d1b2e}
 .brand .w1{color:var(--mag)}
 .brand .w2{color:var(--cyan)}
 .menu{display:flex;gap:24px;margin-inline-start:auto}
@@ -216,10 +217,11 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
 .pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
 .pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
-.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
+/* ADMIN: el botón flotante NO existe para visitantes; solo tras sesión verificada */
+.adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:transform .2s,box-shadow .2s}
+.adm-fab.on{display:flex}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
-.adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn)}
-.adm-fab.ok i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.adm-fab i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .adm{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,27,46,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.24s}
 .adm.on{opacity:1;visibility:visible}
 .adm-panel{background:#fff;border-radius:22px;width:min(1040px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh3);transform:translateY(16px) scale(.985);transition:.28s}
@@ -478,7 +480,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
     </div>
     <div class="foot-bottom">
       <span>© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
-      <button class="pro-link" id="openAdmin" title="Ctrl + Shift + A">🎨 <span data-i18n="foot.pro">Espace professionnel</span></button>
+      <button class="pro-link" id="openAdmin" title="Ctrl + Shift + A">🔐 <span data-i18n="foot.pro">Espace professionnel</span></button>
     </div>
   </div>
 </footer>
@@ -511,7 +513,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
   <button class="xx" id="pwaX" aria-label="Fermer">×</button>
 </div>
 
-<button class="adm-fab" id="admFab" title="Panel · logo, biblioteca, extras y pop-ups">🎨 <span id="admFabLabel">Panel</span> <i></i></button>
+<button class="adm-fab" id="admFab" title="Panel de administración">🎨 <span>Panel</span> <i></i></button>
 
 <div class="adm" id="adm" role="dialog" aria-modal="true">
   <div class="adm-panel">
@@ -632,7 +634,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
       </div>
 
       <div class="adm-pane" data-pane="exp">
-        <p class="hint">Descarga la web con <b>imágenes, logo, extras y pop-ups incrustados</b>. Súbela como <code>index.html</code>: se verá todo en cualquier móvil sin depender de Supabase.</p>
+        <p class="hint">Descarga la web con <b>imágenes, logo, extras y pop-ups incrustados</b>. Súbela como <code>index.html</code> a GitHub/Vercel: se verá todo en cualquier móvil sin depender de Supabase.</p>
         <div class="row-btn">
           <button class="mini go" id="expHtml">⬇ Descargar index.html completo</button>
           <button class="mini" id="expJson">⤓ Copia de seguridad (.json)</button>
@@ -763,12 +765,12 @@ async function sbUpsert(rows,tok){
   if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
 }
 
+/* ---- AUTH: el botón 🎨 solo existe tras verificación real con Supabase ---- */
 const AUTH={ok:false,email:''};
 let verifying=false;
 function setAuth(ok,email){
   AUTH.ok=!!ok;AUTH.email=email||'';
-  $('#admFab').classList.toggle('ok',AUTH.ok);
-  $('#admFabLabel').textContent=AUTH.ok?'Panel':'Acceso';
+  $('#admFab').classList.toggle('on',AUTH.ok);
   $('#loginBox').style.display=AUTH.ok?'none':'block';
   $('#pubBox').style.display=AUTH.ok?'block':'none';
   $$('.adm-pane [data-lock]').forEach(n=>n.style.display=AUTH.ok?'none':'block');
@@ -833,9 +835,7 @@ function extras(){
   if((l.services&&l.services.length)||(l.gallery&&l.gallery.length))return l;
   return M.xRemote||{services:[],gallery:[]};
 }
-function popFor(id){
-  return (M.popLocal&&M.popLocal[id])||(M.popRemote&&M.popRemote[id])||null;
-}
+function popFor(id){return (M.popLocal&&M.popLocal[id])||(M.popRemote&&M.popRemote[id])||null;}
 function paint(){
   $$('[data-slot]').forEach(el=>{
     const u=urlFor(el.dataset.slot);
@@ -1424,7 +1424,7 @@ function baseService(id){return SERVICES.find(s=>s.id===id);}
 function loadPop(){
   const id=$('#popSel').value;const p=popFor(id)||{};const b=baseService(id);
   $('#popDesc').value=p.desc!=null?p.desc:(b?b.es[1]:'');
-  $('#popBul').value=(p.bullets&&p.bullets.length?p.bullets:(b?b.es[2]:[])).join('\n');
+  $('#popBul').value=((p.bullets&&p.bullets.length)?p.bullets:(b?b.es[2]:[])).join('\n');
 }
 $('#popSel').addEventListener('change',loadPop);
 function collectPop(){
@@ -1466,7 +1466,7 @@ async function publish(opt){
     let tok=await token(false);
     if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false);setTab('pub');btn.disabled=false;return;}
     const ids=opt.only?[]:referenced();
-    const total=ids.length+(opt.only?1:4);
+    const total=ids.length+(opt.only?2:4);
     let done=0;
     for(const id of ids){
       const r=M.images[id];
@@ -1504,16 +1504,16 @@ async function publish(opt){
     const m=String(err.message||err);
     log('❌ '+m);
     if(/404|42P01|relation/.test(m))log('→ Falta la tabla: pulsa «Copiar SQL» y ejecútalo en Supabase → SQL Editor.');
-    else if(/401|403|JWT|permission|row-level/.test(m))log('→ Sesión o políticas: vuelve a entrar y ejecuta el SQL (políticas + grants).');
+    else if(/401|403|JWT|permission|row-level/.test(m))log('→ Sesión o políticas: ejecuta el SQL (políticas + grants) y vuelve a entrar.');
     else if(/Failed to fetch|NetworkError|load failed/i.test(m))log('→ Sin conexión con Supabase (proyecto pausado o red). Reintenta.');
-    log('→ Alternativa: pestaña ⬇ Exportar → «Descargar index.html completo».');
+    log('→ Alternativa inmediata: pestaña ⬇ Exportar → «Descargar index.html completo» y súbelo a GitHub.');
     toast('No se pudo publicar en Supabase','err');
   }
   btn.disabled=false;
 }
 $('#pubBtn').addEventListener('click',()=>publish());
 const copySQL=async()=>{
-  try{await navigator.clipboard.writeText(SQL);toast('SQL copiado ✓ Pégalo en Supabase → SQL Editor','ok');}
+  try{await navigator.clipboard.writeText(SQL);toast('SQL copiado ✓ Pégalo en Supabase → SQL Editor y pulsa Run','ok');}
   catch(e){blobDownload(SQL,'supabase.sql','text/plain');toast('SQL descargado','ok');}
 };
 $('#sqlBtn').addEventListener('click',copySQL);
@@ -1523,14 +1523,14 @@ $('#diagBtn').addEventListener('click',async()=>{
   try{
     const r=await fetch(SB+'/rest/v1/site_media?select=id&id=eq.slots',{headers:hdr(),cache:'no-store'});
     if(r.ok)log('✅ Lectura pública correcta: los móviles pueden ver el contenido.');
-    else log('❌ Lectura: '+r.status+' '+(await r.text()).slice(0,140)+' → ejecuta el SQL.');
+    else log('❌ Lectura: '+r.status+' '+(await r.text()).slice(0,140)+' → ejecuta el SQL (políticas).');
   }catch(e){log('❌ Red: '+e.message);}
   const ok=await verifySession();
   log(ok?'✅ Sesión verificada.':'❌ Sesión no válida: entra con email y contraseña.');
   if(ok){
     const tok=await token(false);
     try{await sbUpsert([{id:'healthcheck',data:{ts:Date.now()},updated_at:new Date().toISOString()}],tok);log('✅ Escritura permitida. Ya puedes publicar.');}
-    catch(e){log('❌ Escritura: '+e.message);}
+    catch(e){log('❌ Escritura: '+e.message+' → ejecuta el SQL (grants).');}
   }
   log('ℹ️ No se usa bucket de Storage: solo la tabla site_media.');
 });
@@ -1550,7 +1550,7 @@ $('#expHtml').addEventListener('click',async()=>{
     const tag='<script>window.PLATRE_MEDIA='+data+';<\/script>';
     html=html.indexOf('</head>')>-1?html.replace('</head>',tag+'\n</head>'):tag+html;
     blobDownload(html,'index.html','text/html');
-    hint.className='hint ok';hint.textContent='Descargado ✓ Sube ese index.html: todo se verá en cualquier móvil.';
+    hint.className='hint ok';hint.textContent='Descargado ✓ Sube este index.html a GitHub (reemplaza el actual) y Vercel lo publica con todas las imágenes.';
     toast('index.html descargado ✓','ok');
   }catch(e){
     blobDownload('window.PLATRE_MEDIA='+data+';','media.js','text/javascript');
