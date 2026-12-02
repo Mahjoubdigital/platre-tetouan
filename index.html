@@ -155,9 +155,7 @@ footer li{list-style:none;margin-bottom:9px}
 footer a{font-size:14px;transition:.2s}
 footer a:hover{color:#fff}
 .foot p{font-size:14px;margin-top:14px;max-width:330px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.8px;color:#7e93a9}
-.pro-link{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cfe0ef;border-radius:999px;padding:8px 15px;font-size:12.6px;font-weight:700;cursor:pointer;transition:.2s}
-.pro-link:hover{border-color:var(--mag2);color:#fff;background:rgba(240,24,121,.16)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:center;font-size:12.8px;color:#7e93a9}
 .ov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(13,27,46,.66);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.25s}
 .ov.on{opacity:1;visibility:visible}
 .ov .box{background:#fff;border-radius:24px;width:min(600px,100%);max-height:88vh;overflow:auto;box-shadow:var(--sh3);transform:translateY(18px) scale(.98);transition:.3s;position:relative}
@@ -212,6 +210,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
 .pwa small{display:block;font-size:11.2px;color:var(--muted);line-height:1.35}
 .pwa .in{background:var(--grad);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;flex:none}
 .pwa .xx{background:none;border:0;color:#94a3b8;font-size:17px;cursor:pointer;flex:none}
+/* ÚNICO acceso admin: botón flotante, solo con sesión verificada */
 .adm-fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:152;display:none;align-items:center;gap:9px;background:#fff;border:1px solid #f6cfe1;border-radius:999px;padding:12px 18px;font-size:13.6px;font-weight:800;color:var(--ink2);cursor:pointer;box-shadow:0 12px 30px rgba(240,24,121,.26);transition:.2s}
 .adm-fab.on{display:flex}
 .adm-fab:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(240,24,121,.36)}
@@ -470,10 +469,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
         <li><a>Casablanca, Maroc</a></li>
       </ul></div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></span>
-      <button class="pro-link" id="openAdmin" title="Ctrl + Shift + A">🔐 <span data-i18n="foot.pro">Espace professionnel</span></button>
-    </div>
+    <div class="foot-bottom">© 2026 Plâtre Expert. <span data-i18n="foot.rights">Tous droits réservés.</span></div>
   </div>
 </footer>
 
@@ -523,6 +519,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
       <button role="tab" data-tab="exp" aria-selected="false">⬇ Exportar</button>
     </div>
     <div class="adm-body">
+
       <div class="adm-pane on" data-pane="pub">
         <div id="loginBox">
           <div class="grid2">
@@ -530,7 +527,7 @@ html[dir="rtl"] .msg.me{align-self:flex-start}
             <div class="field"><label>Contraseña</label><input type="password" id="pw" autocomplete="current-password"></div>
           </div>
           <div class="row-btn"><button class="mini go" id="loginBtn">Entrar</button><button class="mini" id="sqlBtn2">📋 Copiar SQL</button></div>
-          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. Tras entrar se desbloquean Logo, Biblioteca, Extras y Pop-ups.</p>
+          <p class="hint" id="loginHint">Usuario de Supabase → Authentication → Users. Al entrar aparecerá el botón 🎨 (único acceso al panel).</p>
         </div>
         <div id="pubBox" style="display:none">
           <p class="hint ok" id="sesLine"></p>
@@ -733,10 +730,12 @@ async function verifyPublicRead(){
   }catch(e){return false;}
 }
 
+/* ---- AUTH estable: el estado depende del token local, no de verificaciones que puedan tumbarlo ---- */
 const AUTH={ok:false,email:''};
-let verifying=false;
 function setAuth(ok,email){
-  AUTH.ok=!!ok;AUTH.email=email||'';
+  ok=!!ok;
+  if(ok===AUTH.ok&&(email===undefined||email===AUTH.email))return;
+  AUTH.ok=ok;AUTH.email=email||AUTH.email||'';
   $('#admFab').classList.toggle('on',AUTH.ok);
   $('#loginBox').style.display=AUTH.ok?'none':'block';
   $('#pubBox').style.display=AUTH.ok?'block':'none';
@@ -747,21 +746,12 @@ function setAuth(ok,email){
   pill.className='pill '+(AUTH.ok?'ok':'warn');
   if(AUTH.ok)$('#sesLine').textContent='Conectado como '+(AUTH.email||'admin')+' · todo se publica en la tabla site_media.';
 }
-async function verifySession(){
-  if(verifying)return AUTH.ok;
-  verifying=true;
-  try{
-    const s=getSession();
-    if(!s||!s.access_token){setAuth(false);return false;}
-    const tok=await token(false);
-    if(!tok){setAuth(false);return false;}
-    const r=await fetch(SB+'/auth/v1/user',{headers:hdr(tok),cache:'no-store'});
-    if(!r.ok){setAuth(false);return false;}
-    const u=await r.json();
-    const cur=getSession()||{};cur.email=u.email||cur.email||'';LS.set('platre_session',cur);
-    setAuth(true,cur.email);return true;
-  }catch(e){return AUTH.ok;}
-  finally{verifying=false;}
+async function refreshAuth(){
+  const s=getSession();
+  if(!s||!s.access_token){setAuth(false,'');return false;}
+  const tok=await token(false);
+  if(tok){setAuth(true,s.email||'');return true;}
+  setAuth(false,'');return false;
 }
 
 const M={images:{},local:LS.get('platre_slots',{}),remote:LS.get('platre_remote_slots',{}),logo:LS.get('platre_logo',null),
@@ -871,7 +861,10 @@ function renderGallery(){
     const cap=document.createElement('figcaption');cap.innerHTML='<span></span><small></small>';
     cap.querySelector('span').textContent=title;cap.querySelector('small').textContent=city;
     f.append(im,ph,cap);
-    f.addEventListener('click',()=>{const u=attrs.slot?urlFor(attrs.slot):imgById(attrs.ximg);if(u)openLightbox(u,title+(city?' — '+city:''));});
+    f.addEventListener('click',()=>{
+      const u=attrs.slot?urlFor(attrs.slot):imgById(attrs.ximg);
+      if(u)openLightbox(u,title+(city?' — '+city:''));
+    });
     g.appendChild(f);
   };
   GALLERY.forEach(it=>{const d=it[LANG]||it.fr;mk(d[0],d[1],{slot:it.id});});
@@ -1071,13 +1064,16 @@ function setTab(name){
 function openAdm(){
   adm.classList.add('on');document.body.style.overflow='hidden';
   renderLib();renderSlots();renderExtrasAdmin();fillPop();paint();
-  setTab(AUTH.ok?'lib':'pub');
-  if(!AUTH.ok){setTimeout(()=>$('#em').focus(),260);verifySession().then(ok=>{if(ok)setTab('lib');});}
+  if(AUTH.ok){setTab('lib');}
+  else{
+    setTab('pub');
+    setTimeout(()=>$('#em').focus(),260);
+    refreshAuth().then(ok=>{if(ok){setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();}});
+  }
 }
 function closeAdm(){if(!adm.classList.contains('on'))return;adm.classList.remove('on');document.body.style.overflow='';}
 $('#admX').addEventListener('click',closeAdm);
 adm.addEventListener('click',e=>{if(e.target===adm)closeAdm();});
-$('#openAdmin').addEventListener('click',openAdm);
 $('#admFab').addEventListener('click',openAdm);
 $$('.adm-tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function guard(){if(AUTH.ok)return true;setTab('pub');toast('Inicia sesión para usar el panel','warn');return false;}
@@ -1101,23 +1097,23 @@ $('#loginBtn').addEventListener('click',async()=>{
     const j=JSON.parse(txt);j.user=j.user||{email};saveSession(j);
     $('#pw').value='';
     setAuth(true,j.user.email||email);
-    hint.className='hint ok';hint.textContent='Sesión iniciada ✓ Ya aparece el botón 🎨 flotante.';
+    hint.className='hint ok';hint.textContent='Sesión iniciada ✓ El botón 🎨 ya es tu único acceso al panel.';
     setTab('lib');renderLib();renderSlots();renderExtrasAdmin();fillPop();
     toast('Sesión iniciada ✓','ok');
-    verifySession().catch(()=>{});
     verifyPublicRead().then(ok=>{if(!ok)toast('Aviso: la lectura pública falla. Ejecuta supabase.sql en Supabase y vuelve a publicar.','warn');});
   }catch(e){hint.className='hint err';hint.textContent='Error de red: '+e.message;}
   $('#loginBtn').disabled=false;
 });
 window.addEventListener('storage',e=>{
-  if(e.key==='platre_session'&&e.newValue){
-    try{const s=JSON.parse(e.newValue);if(s&&s.access_token){setAuth(true,s.email||'');toast('Sesión detectada desde otra pestaña ✓','ok');}}catch(err){}
+  if(e.key==='platre_session'){
+    if(e.newValue){try{const s=JSON.parse(e.newValue);if(s&&s.access_token){setAuth(true,s.email||'');toast('Sesión detectada desde otra pestaña ✓','ok');}}catch(err){}}
+    else setAuth(false,'');
   }
 });
 $('#logoutBtn').addEventListener('click',async()=>{
   const s=getSession();
   if(s){try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:hdr(s.access_token)});}catch(e){}}
-  LS.del('platre_session');setAuth(false);setTab('pub');toast('Sesión cerrada','warn');
+  LS.del('platre_session');setAuth(false,'');setTab('pub');toast('Sesión cerrada','warn');
 });
 
 function usedSlots(id){return Object.keys(M.local).filter(k=>M.local[k]===id);}
@@ -1404,7 +1400,7 @@ async function publish(opt){
   const btn=$('#pubBtn');btn.disabled=true;bar(0);logReset(opt.only?'Publicando '+opt.only+'…':'Publicando todo…');
   try{
     let tok=await token(false);
-    if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false);setTab('pub');btn.disabled=false;return;}
+    if(!tok){log('⚠ Sin sesión válida. Entra de nuevo.');setAuth(false,'');setTab('pub');btn.disabled=false;return;}
     const ids=opt.only?[]:referenced();
     const total=ids.length+(opt.only?2:4);
     let done=0;
@@ -1465,12 +1461,12 @@ $('#diagBtn').addEventListener('click',async()=>{
   logReset('Diagnóstico…');
   const readOk=await verifyPublicRead();
   log(readOk?'✅ Lectura pública correcta: los móviles pueden ver el contenido.':'❌ Lectura pública BLOQUEADA: ejecuta supabase.sql en Supabase → SQL Editor → Run.');
-  const ok=await verifySession();
-  log(ok?'✅ Sesión verificada.':'❌ Sesión no válida: entra con email y contraseña.');
+  const ok=await refreshAuth();
+  log(ok?'✅ Sesión válida.':'❌ Sesión no válida: entra con email y contraseña.');
   if(ok){
     const tok=await token(false);
     try{await sbUpsert([{id:'healthcheck',data:{ts:Date.now()},updated_at:new Date().toISOString()}],tok);log('✅ Escritura permitida. Ya puedes publicar.');}
-    catch(e){log('❌ Escritura: '+e.message+' → ejecuta supabase.sql (políticas + grants).');}
+    catch(e){log('❌ Escritura: '+e.message+' → ejecuta supabase.sql (grants).');}
   }
   log('ℹ️ No se usa bucket de Storage: solo la tabla site_media.');
 });
@@ -1523,8 +1519,8 @@ $('#impFile').addEventListener('change',async()=>{
 (async function boot(){
   (function initialAuth(){
     const s=getSession();
-    if(s&&s.access_token&&s.expires_at>Math.floor(Date.now()/1000))setAuth(true,s.email||'');
-    else setAuth(false);
+    if(s&&s.access_token)setAuth(true,s.email||'');
+    else setAuth(false,'');
   })();
   if(window.PLATRE_MEDIA&&window.PLATRE_MEDIA.images){
     const P=window.PLATRE_MEDIA;
@@ -1539,13 +1535,12 @@ $('#impFile').addEventListener('change',async()=>{
   mine.forEach(r=>{if(r&&r.url)M.images[r.id]=r;});
   renderServices();renderGallery();paint();renderLib();renderSlots();renderExtrasAdmin();fillPop();
   await loadRemote();
-  verifySession();
-  if(AUTH.ok)verifyPublicRead().then(ok=>{if(!ok)toast('Aviso: la lectura pública de Supabase falla. Ejecuta supabase.sql y vuelve a publicar.','warn');});
+  refreshAuth();
   [1200,3000,6000].forEach(ms=>setTimeout(paint,ms));
-  addEventListener('pageshow',()=>{paint();loadRemote();verifySession();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();loadRemote();verifySession();}});
+  addEventListener('pageshow',()=>{paint();loadRemote();refreshAuth();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();loadRemote();}});
   setInterval(loadRemote,180000);
-  setInterval(verifySession,240000);
+  setInterval(()=>{if(AUTH.ok)refreshAuth();},240000);
   observeReveals();onScroll();pwaLang();pwaMaybe();
   if(location.hash==='#admin')setTimeout(openAdm,350);
   if('serviceWorker'in navigator){
